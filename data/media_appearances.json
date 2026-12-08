@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-08 12:41 UTC",
-  "total_count": 13,
-  "tv_count": 4,
+  "updated_at": "2026-12-08 13:32 UTC",
+  "total_count": 14,
+  "tv_count": 5,
   "podcast_count": 2,
   "online_count": 7,
   "appearances": [
@@ -40,6 +40,16 @@
       "title": "Post šéfa Pirátů obhájil Hřib. „Míříme do příští vlády,“ řekl po zvolení",
       "topic": "Commentary on intra-party leadership competition and organizational trajectory of the Czech Pirate Party",
       "url": "https://ct24.ceskatelevize.cz/clanek/domaci/hrib-bude-obhajovat-kreslo-predsedy-piratu-vyzve-ho-witosz-369309"
+    },
+    {
+      "date": "2025-11-12",
+      "outlet": "Česká televize",
+      "format": "tv",
+      "language": "cs",
+      "title": "Předsedou TOP 09 se stal Matěj Ondřej Havel; Sundavání ukrajinských vlajek ze státních budov; Kritika návrhu státního rozpočtu ze strany ANO - 10. listopadu 2025 05:59 - Studio 6",
+      "topic": "Automated media mention tracked via Google News RSS",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOYk1qT211bThwOWJDemNqb2tZaklTUXp5U0NpN0lELWsybmpyTU0wZ3hzWlV5RVpBSzhjbzRTUXZDTmlXdVVGMmpJNTZmQ25sNFM1dmF5dFJyMTAybWo2Q3VGSGRNeUlzSTBoclJVODFqQnhFcTVsU0pmRFJmaVlxY0FOYmQ4cUZhSFZ6dENn?oc=5",
+      "auto_discovered": true
     },
     {
       "date": "2025-11-10",

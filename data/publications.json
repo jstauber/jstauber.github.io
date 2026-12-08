@@ -1,6 +1,6 @@
 {
   "summary": {
-    "updated_at": "2026-12-08 08:20 UTC",
+    "updated_at": "2026-12-08 13:31 UTC",
     "orcid": "0000-0002-5548-5178",
     "openalex_id": "https://openalex.org/A5004056923",
     "total_publications": 17,
@@ -8,32 +8,9 @@
     "total_citations": 135,
     "h_index": 6,
     "i10_index": 3,
-    "open_access_count": 11,
-    "total_works": 17
+    "open_access_count": 11
   },
   "publications": [
-    {
-      "title": "Activating populist attitudes in times of crisis: evidence from the Czech COVID-19 experience",
-      "year": 2026,
-      "venue": "In: Guasti P and Zulianello M (eds) Understanding Populism: Between Myth and Reality. Prague: Karolinum Press",
-      "doi": null,
-      "category": "chapter",
-      "source": "orcid",
-      "pages": "285–287",
-      "authors": [
-        "Jakub Stauber"
-      ],
-      "tags": [
-        "Populism",
-        "COVID-19",
-        "Czechia"
-      ],
-      "cited_by_count": 0,
-      "is_oa": false,
-      "featured": false,
-      "cite_key": "stauber2026activating",
-      "bibtex": "@incollection{stauber2026activating,\n  author = {Jakub Stauber},\n  title = {Activating populist attitudes in times of crisis: evidence from the Czech COVID-19 experience},\n  year = {2026},\n  booktitle = {In: Guasti P and Zulianello M (eds) Understanding Populism: Between Myth and Reality. Prague: Karolinum Press},\n  pages = {285--287},\n}"
-    },
     {
       "title": "Don’t count on the U.S.: can Russia achieve a rapid breakthrough in central Europe?",
       "authors": [
@@ -66,38 +43,6 @@
       ],
       "cite_key": "kofro2026dont",
       "bibtex": "@article{kofro2026dont,\n  author = {Jan Kofroň and Jakub Stauber},\n  title = {Don’t count on the U.S.: can Russia achieve a rapid breakthrough in central Europe?},\n  year = {2026},\n  journal = {European Security},\n  volume = {35},\n  number = {1},\n  pages = {23--48},\n  doi = {10.1080/09662839.2025.2523031},\n  url = {https://doi.org/10.1080/09662839.2025.2523031},\n}"
-    },
-    {
-      "title": "Geography, alliances, and European military spending after 2014 and 2022: a retest",
-      "authors": [
-        "Jan Kofroň",
-        "Jakub Stauber"
-      ],
-      "year": 2026,
-      "venue": "SocArXiv Preprint",
-      "volume": "",
-      "issue": "",
-      "pages": "",
-      "doi": "10.31235/osf.io/9se5c_v1",
-      "oa_url": "https://doi.org/10.31235/osf.io/9se5c_v1",
-      "is_oa": true,
-      "cited_by_count": 1,
-      "abstract": "Russia’s annexation of Crimea and its intervention in Donbas in 2014 fundamentally challenged assumptions about the stability of Europe’s post-Cold War security order and prompted renewed attention to conventional military threats. Previous research by the authors found that only about one-third of European states increased defense spending after 2014, and that physical distance from Russia was the only robust predictor of variation across countries. This paper reexamines those findings in light of Russia’s full-scale invasion of Ukraine in 2022, a more extensive and severe security shock. Using quantitative analysis, primarily OLS regression and supplementary robustness checks, the study compares changes in military expenditure as a share of GDP across European states after both 2014 and 2022 and examines whether the explanatory power of key variables remained stable across the two episodes. The results show that the 2022 invasion produced a much broader rise in defense spending than the 2014 shock, while confirming geographic distance (no matter how operationalized) from Russia as the most robust predictor of variation in national responses. Overall, the findings suggest that European threat perceptions remain strongly shaped by geography, even though we can argue that a consensus has emerged on the need to increase defense spending.",
-      "category": "working-paper",
-      "openalex_id": "https://openalex.org/W7149650870",
-      "auto_topics": [
-        "Defense, Military, and Policy Studies",
-        "European and Russian Geopolitical Military Strategies",
-        "European Politics and Security"
-      ],
-      "tags": [
-        "European Security",
-        "Military Expenditures",
-        "Preprint"
-      ],
-      "featured": false,
-      "cite_key": "kofro2026geography",
-      "bibtex": "@article{kofro2026geography,\n  author = {Jan Kofroň and Jakub Stauber},\n  title = {Geography, alliances, and European military spending after 2014 and 2022: a retest},\n  year = {2026},\n  journal = {SocArXiv Preprint},\n  doi = {10.31235/osf.io/9se5c_v1},\n  url = {https://doi.org/10.31235/osf.io/9se5c_v1},\n}"
     },
     {
       "title": "Party Preferences as a Polarizing Factor During the COVID-19 crisis? The Evidence From Panel Survey",
@@ -164,8 +109,61 @@
       "bibtex": "@misc{stauber2026united,\n  author = {Jakub Stauber},\n  title = {United Nations General Assembly Voting Alignment with the United States, 2004-2025},\n  year = {2026},\n  howpublished = {Open Science Framework (OSF)},\n  doi = {10.17605/osf.io/6j9ts},\n  url = {https://doi.org/10.17605/osf.io/6j9ts},\n}"
     },
     {
+      "title": "Geography, alliances, and European military spending after 2014 and 2022: a retest",
+      "authors": [
+        "Jan Kofroň",
+        "Jakub Stauber"
+      ],
+      "year": 2026,
+      "venue": "SocArXiv Preprint",
+      "volume": "",
+      "issue": "",
+      "pages": "",
+      "doi": "10.31235/osf.io/9se5c_v1",
+      "oa_url": "https://doi.org/10.31235/osf.io/9se5c_v1",
+      "is_oa": true,
+      "cited_by_count": 1,
+      "abstract": "Russia’s annexation of Crimea and its intervention in Donbas in 2014 fundamentally challenged assumptions about the stability of Europe’s post-Cold War security order and prompted renewed attention to conventional military threats. Previous research by the authors found that only about one-third of European states increased defense spending after 2014, and that physical distance from Russia was the only robust predictor of variation across countries. This paper reexamines those findings in light of Russia’s full-scale invasion of Ukraine in 2022, a more extensive and severe security shock. Using quantitative analysis, primarily OLS regression and supplementary robustness checks, the study compares changes in military expenditure as a share of GDP across European states after both 2014 and 2022 and examines whether the explanatory power of key variables remained stable across the two episodes. The results show that the 2022 invasion produced a much broader rise in defense spending than the 2014 shock, while confirming geographic distance (no matter how operationalized) from Russia as the most robust predictor of variation in national responses. Overall, the findings suggest that European threat perceptions remain strongly shaped by geography, even though we can argue that a consensus has emerged on the need to increase defense spending.",
+      "category": "working-paper",
+      "openalex_id": "https://openalex.org/W7149650870",
+      "auto_topics": [
+        "Defense, Military, and Policy Studies",
+        "European and Russian Geopolitical Military Strategies",
+        "European Politics and Security"
+      ],
+      "tags": [
+        "European Security",
+        "Military Expenditures",
+        "Preprint"
+      ],
+      "featured": false,
+      "cite_key": "kofro2026geography",
+      "bibtex": "@article{kofro2026geography,\n  author = {Jan Kofroň and Jakub Stauber},\n  title = {Geography, alliances, and European military spending after 2014 and 2022: a retest},\n  year = {2026},\n  journal = {SocArXiv Preprint},\n  doi = {10.31235/osf.io/9se5c_v1},\n  url = {https://doi.org/10.31235/osf.io/9se5c_v1},\n}"
+    },
+    {
+      "title": "Activating populist attitudes in times of crisis: evidence from the Czech COVID-19 experience",
+      "year": 2026,
+      "venue": "In: Guasti P and Zulianello M (eds) Understanding Populism: Between Myth and Reality. Prague: Karolinum Press",
+      "doi": null,
+      "category": "chapter",
+      "source": "orcid",
+      "pages": "285–287",
+      "authors": [
+        "Jakub Stauber"
+      ],
+      "tags": [
+        "Populism",
+        "COVID-19",
+        "Czechia"
+      ],
+      "cited_by_count": 0,
+      "is_oa": false,
+      "featured": false,
+      "cite_key": "stauber2026activating",
+      "bibtex": "@incollection{stauber2026activating,\n  author = {Jakub Stauber},\n  title = {Activating populist attitudes in times of crisis: evidence from the Czech COVID-19 experience},\n  year = {2026},\n  booktitle = {In: Guasti P and Zulianello M (eds) Understanding Populism: Between Myth and Reality. Prague: Karolinum Press},\n  pages = {285--287},\n}"
+    },
+    {
       "id": "ring-et-al-2025-v4-ai-news-media",
-      "cite_key": "ring2025artificial",
       "title": "Artificial Intelligence–Based Analysis of News Media in the Visegrad Countries",
       "authors": [
         "Orsolya Ring",
@@ -174,58 +172,20 @@
       ],
       "year": 2025,
       "venue": "PolTextLab / International Visegrad Fund Interactive Dataset & Dashboard",
-      "volume": "",
-      "issue": "",
-      "pages": "",
-      "doi": null,
-      "url": "http://v4dashboard.poltextlab.com/",
-      "download_url": "http://v4dashboard.poltextlab.com/",
-      "replication_url": "http://v4dashboard.poltextlab.com/",
-      "open_access": true,
-      "oa_url": "http://v4dashboard.poltextlab.com/",
-      "citations": 0,
       "category": "dataset",
-      "featured": false,
+      "download_url": "http://v4dashboard.poltextlab.com/",
+      "open_access": true,
       "tags": [
         "NLP & Media",
         "Visegrad Four",
         "Open Data"
       ],
       "abstract": "Interactive dataset and dashboard analyzing news media slant and crisis communication across the Visegrad countries using artificial intelligence and machine learning (International Visegrad Fund project 2024–2025).",
-      "bibtex": "@misc{ring2025artificial,\n  author = {Orsolya Ring and Jakub Stauber and V4 Crisis Communication Research Team},\n  title = {Artificial Intelligence–Based Analysis of News Media in the Visegrad Countries},\n  year = {2025},\n  howpublished = {PolTextLab / International Visegrad Fund Interactive Dataset & Dashboard},\n  url = {http://v4dashboard.poltextlab.com/},\n}"
-    },
-    {
-      "title": "Leader vs. the party dilemma: the case of a party rebirth in Czechia",
-      "authors": [
-        "Jakub Stauber",
-        "Tomáš Cirhan"
-      ],
-      "year": 2024,
-      "venue": "East European Politics",
-      "volume": "40",
-      "issue": "4",
-      "pages": "614–636",
-      "doi": "10.1080/21599165.2024.2370008",
-      "oa_url": "https://doi.org/10.1080/21599165.2024.2370008",
+      "cited_by_count": 0,
       "is_oa": true,
-      "cited_by_count": 6,
-      "abstract": "Influential individuals gaining political weight at the expense of their parties are succeeding. Through case studies of two Czech parties, we explore the role of personalised party leadership. The puzzling set of events that occurred when SPD reestablished itself in response to the internal crisis in USVIT makes these parties worthy of attention. These parties are studied as part of a broader phenomenon of political personalisation. Our findings show how parties which represent cases of significant personalization operate and how personalisation changes their organisational setup and the behaviour of their voters.",
-      "category": "article",
-      "openalex_id": "https://openalex.org/W4400778337",
-      "auto_topics": [
-        "Electoral Systems and Political Participation",
-        "Political Theory and Democracy",
-        "Public Administration and Political Analysis"
-      ],
-      "featured": true,
-      "replication_url": "https://doi.org/10.6084/m9.figshare.c.6869284",
-      "tags": [
-        "Political Parties",
-        "Party Organization",
-        "Czechia"
-      ],
-      "cite_key": "stauber2024leader",
-      "bibtex": "@article{stauber2024leader,\n  author = {Jakub Stauber and Tomáš Cirhan},\n  title = {Leader vs. the party dilemma: the case of a party rebirth in Czechia},\n  year = {2024},\n  journal = {East European Politics},\n  volume = {40},\n  number = {4},\n  pages = {614--636},\n  doi = {10.1080/21599165.2024.2370008},\n  url = {https://doi.org/10.1080/21599165.2024.2370008},\n}"
+      "featured": false,
+      "cite_key": "ring2025artificial",
+      "bibtex": "@misc{ring2025artificial,\n  author = {Orsolya Ring and Jakub Stauber and V4 Crisis Communication Research Team},\n  title = {Artificial Intelligence–Based Analysis of News Media in the Visegrad Countries},\n  year = {2025},\n  howpublished = {PolTextLab / International Visegrad Fund Interactive Dataset & Dashboard},\n  url = {http://v4dashboard.poltextlab.com/},\n}"
     },
     {
       "title": "Spending on personnel or equipment: panel analysis of military expenditures in the NATO countries 2005–2019",
@@ -259,6 +219,39 @@
       ],
       "cite_key": "kofro2024spending",
       "bibtex": "@article{kofro2024spending,\n  author = {Jan Kofroň and Jakub Stauber},\n  title = {Spending on personnel or equipment: panel analysis of military expenditures in the NATO countries 2005–2019},\n  year = {2024},\n  journal = {European Security},\n  volume = {33},\n  number = {4},\n  pages = {665--689},\n  doi = {10.1080/09662839.2023.2293075},\n  url = {https://doi.org/10.1080/09662839.2023.2293075},\n}"
+    },
+    {
+      "title": "Leader vs. the party dilemma: the case of a party rebirth in Czechia",
+      "authors": [
+        "Jakub Stauber",
+        "Tomáš Cirhan"
+      ],
+      "year": 2024,
+      "venue": "East European Politics",
+      "volume": "40",
+      "issue": "4",
+      "pages": "614–636",
+      "doi": "10.1080/21599165.2024.2370008",
+      "oa_url": "https://doi.org/10.1080/21599165.2024.2370008",
+      "is_oa": true,
+      "cited_by_count": 6,
+      "abstract": "Influential individuals gaining political weight at the expense of their parties are succeeding. Through case studies of two Czech parties, we explore the role of personalised party leadership. The puzzling set of events that occurred when SPD reestablished itself in response to the internal crisis in USVIT makes these parties worthy of attention. These parties are studied as part of a broader phenomenon of political personalisation. Our findings show how parties which represent cases of significant personalization operate and how personalisation changes their organisational setup and the behaviour of their voters.",
+      "category": "article",
+      "openalex_id": "https://openalex.org/W4400778337",
+      "auto_topics": [
+        "Electoral Systems and Political Participation",
+        "Political Theory and Democracy",
+        "Public Administration and Political Analysis"
+      ],
+      "featured": true,
+      "replication_url": "https://doi.org/10.6084/m9.figshare.c.6869284",
+      "tags": [
+        "Political Parties",
+        "Party Organization",
+        "Czechia"
+      ],
+      "cite_key": "stauber2024leader",
+      "bibtex": "@article{stauber2024leader,\n  author = {Jakub Stauber and Tomáš Cirhan},\n  title = {Leader vs. the party dilemma: the case of a party rebirth in Czechia},\n  year = {2024},\n  journal = {East European Politics},\n  volume = {40},\n  number = {4},\n  pages = {614--636},\n  doi = {10.1080/21599165.2024.2370008},\n  url = {https://doi.org/10.1080/21599165.2024.2370008},\n}"
     },
     {
       "title": "The Global Media Visibility of States Dataset V1",
@@ -404,7 +397,7 @@
       "doi": "10.1080/21599165.2018.1532410",
       "oa_url": "https://www.tandfonline.com/doi/pdf/10.1080/21599165.2018.1532410?needAccess=true",
       "is_oa": true,
-      "cited_by_count": 57,
+      "cited_by_count": 39,
       "abstract": "New nearly member-less entrepreneurial parties formed in a top-down fashion are often electorally successful, which is possible within a wider environment, where members are not necessary for their existence and success. We analyse such parties’ membership strategies in detail in the two cases Czech VV and ANO, aiming to explain the mechanisms and logic behind their and other parties’ similar membership strategies. Our primary data indicate that full party members are not important for the studied parties electorally or financially. Secondly, the data demonstrate these parties’ preference for alternative party members – registered sympathisers and online supporters over full members, whose recruitment is highly restricted. We argue that such an organisational strategy is intentionally used to limit the impact of members on the internal functioning of parties.",
       "category": "article",
       "openalex_id": "https://openalex.org/W2900827978",
