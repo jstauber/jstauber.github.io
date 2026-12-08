@@ -1,0 +1,61 @@
+name: Sync Publications & Build Quarto Site
+
+on:
+  push:
+    branches: [master, main]
+    paths-ignore:
+      - "docs/**"
+  schedule:
+    # Runs automatically every Monday at 06:00 UTC to pull new papers & citation counts
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-and-render:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies
+        run: pip install pyyaml
+
+      - name: Sync publications & metrics from ORCID, OpenAlex & CrossRef
+        run: python3 scripts/sync_publications.py
+
+      - name: Build empirical visualization JSON directly from raw OSF datasets
+        run: python3 scripts/build_empirical_viz_data.py --fetch
+
+      - name: Sync public media appearances via curated registry & Google News RSS
+        run: python3 scripts/sync_media.py --fetch
+
+      - name: Sync Umami Cloud (Hobby Plan) analytics header
+        env:
+          UMAMI_WEBSITE_ID: ${{ vars.UMAMI_WEBSITE_ID }}
+        run: python3 scripts/sync_umami.py
+
+      - name: Set up Quarto
+        uses: quarto-dev/quarto-actions/setup@v2
+
+      - name: Render Quarto website to docs/
+        run: quarto render
+
+      - name: Commit updated publications & rendered site
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/publications.json data/empirical_lab.json data/media_appearances.json references.bib _generated/ docs/
+          if git diff --staged --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "chore(auto): sync publications, citations, and rebuild Quarto site"
+            git push
+          fi

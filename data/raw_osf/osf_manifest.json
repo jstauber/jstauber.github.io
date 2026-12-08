@@ -1,0 +1,163 @@
+{
+  "2x9r3": {
+    "title": "The Global Media Visibility of States Dataset V1",
+    "description": "This is a dataset with estimates of the global visibility of states in online news media. It provides aggregate visibility scores for 147 states in the years 2018-2021. The underlying multilingual dataset of textual content of online news media consists of more than 3.4 million unique articles spanning more than 2200 different media outlets and 63 languages. Non-English content was machine-translated into English. The counts of references to individual states in news media in other states are primarily based on dictionary techniques; difficult cases were estimated with supervised machine learning and generative AI. The provided estimates are simple (unweighted) averages of individual states’ media visibility across each of the other 146 audience states in the dataset.",
+    "date_created": "2024-04-09T11:03:03.432855",
+    "date_modified": "2024-04-22T18:37:08.178857",
+    "tags": [
+      "Global",
+      "International",
+      "Natural Language Processing",
+      "News Media",
+      "States",
+      "Text-as-data",
+      "Visibility"
+    ],
+    "files": [
+      {
+        "name": "Global Media Visibility of States Dataset V1 - GLOWIN.csv",
+        "size": 3606,
+        "download_url": "https://osf.io/download/nw6rs/",
+        "local_path": "/Users/jakubstauber/.gemini/antigravity/scratch/jstauber.github.io/data/raw_osf/2x9r3/Global Media Visibility of States Dataset V1 - GLOWIN.csv",
+        "sha256": "9596c7fb5f5ffcedd5708ce4665d910764a483ac032e920d39abab697156782c"
+      }
+    ]
+  },
+  "6j9ts": {
+    "title": "United Nations General Assembly Voting Alignment with the United States, 2004-2025",
+    "description": "This repository contains data and code used to estimate annual foreign policy alignment of UN member states with the United States using roll-call voting records from the United Nations General Assembly (UNGA) between 2004 and 2025.\n\nFor each year, a one-dimensional ideal point model is estimated from UNGA roll-call votes using the Bayesian Item Response Theory implementation in the R package pscl. Country ideal points are subsequently centered on the United States position, producing a measure of voting distance from the United States. Higher values indicate greater divergence from U.S. voting behavior in a given year.\n\nThe repository includes the replication code, intermediate processing procedures, and the final country-year dataset containing ideal point estimates, distances from the United States, and NATO membership information.",
+    "date_created": "2026-08-05T10:49:48.830030",
+    "date_modified": "2026-08-05T11:01:45.973885",
+    "tags": [],
+    "files": [
+      {
+        "name": "ideal_UNGA_2004_2025.csv",
+        "size": 378952,
+        "download_url": "https://osf.io/download/6a7316486abd226e7559cf57/",
+        "local_path": "/Users/jakubstauber/.gemini/antigravity/scratch/jstauber.github.io/data/raw_osf/6j9ts/ideal_UNGA_2004_2025.csv",
+        "sha256": "3821e84e574adb83022464168eb4e3ef92ed46b8da41e4b068bbe86e361f8b5c"
+      },
+      {
+        "name": "ideal_UNGA_251022.R",
+        "size": 4275,
+        "download_url": "https://osf.io/download/6a7316d2b2b29d35761f9caf/",
+        "local_path": "/Users/jakubstauber/.gemini/antigravity/scratch/jstauber.github.io/data/raw_osf/6j9ts/ideal_UNGA_251022.R",
+        "sha256": "e739204667fa6da5d19657c4ff5f273439b55b8adee1f938a495226d9b10fa11"
+      }
+    ]
+  },
+  "bj5m8": {
+    "title": "Don’t Count on the U.S.: Can Russia Achieve a Rapid Breakthrough in Central Europe?",
+    "description": "The 2022 Russian invasion of Ukraine has significantly worsened the European security outlook. Simultaneously, concerns are growing over the United States' willingness to commit substantial forces to the defense of Europe. This raises a critical question: How robust would European conventional deterrence against Russia be in the event of a temporary U.S. absence? The study models the likelihood of a Russian breakthrough in northeastern Poland (Suwalki Gap) under various scenarios defined by the numerical and technological capabilities of Russian and NATO forces. The analysis combines Biddle’s formal model of force employment with a robust Monte Carlo simulation. The findings suggest that, as long as key European NATO members deploy approximately 10 combat brigades to Poland, a Russian breakthrough is unlikely—unless Russia fully utilizes its conscripts. However, if key European states are slow or unwilling to act, the probability of a successful Russian breakthrough increases significantly. To ensure that partial U.S. retrenchment does not compromise European security, European NATO members must (i) strengthen and modernize their active and reserve forces and (ii) clearly communicate—both domestically and internationally—that any Russian incursion into NATO territory will be met with decisive force.",
+    "date_created": "2024-11-26T13:19:50.149185",
+    "date_modified": "2025-06-18T07:50:45.873885",
+    "tags": [
+      "Defence",
+      "NATO",
+      "Russia",
+      "Simulation",
+      "Ukraine"
+    ],
+    "files": [
+      {
+        "name": "data/pol_ivasion_war_simulation_military_balance_2024_equipment_data.xlsx",
+        "size": 21642,
+        "download_url": "https://osf.io/download/ud2b4/",
+        "local_path": "/Users/jakubstauber/.gemini/antigravity/scratch/jstauber.github.io/data/raw_osf/bj5m8/data/pol_ivasion_war_simulation_military_balance_2024_equipment_data.xlsx",
+        "sha256": "16fd4ccf0adb063e5ca322b73063793dd605b1c86e4d5ec4062391add260ca89"
+      },
+      {
+        "name": "data/pol_invasion_war_simulation_sc1.csv",
+        "size": 1641718593,
+        "download_url": "https://osf.io/download/nxfb3/"
+      },
+      {
+        "name": "data/pol_invasion_war_simulation_sc2.csv",
+        "size": 1646221064,
+        "download_url": "https://osf.io/download/6745e1030b492afcdd078513/"
+      },
+      {
+        "name": "data/pol_invasion_war_simulation_sc3.csv",
+        "size": 1641718593,
+        "download_url": "https://osf.io/download/6745e23c7657aff1e00785bc/"
+      },
+      {
+        "name": "scripts/pol_invasion_war_simulation_analysis.r",
+        "size": 7543,
+        "download_url": "https://osf.io/download/prcgb/",
+        "local_path": "/Users/jakubstauber/.gemini/antigravity/scratch/jstauber.github.io/data/raw_osf/bj5m8/scripts/pol_invasion_war_simulation_analysis.r",
+        "sha256": "6a1ebe203eaf7e00fd4566578cef3ce6bf68b067637ee89ef79f14cc4735ba0c"
+      },
+      {
+        "name": "scripts/pol_invasion_war_simulation_biddle.r",
+        "size": 14761,
+        "download_url": "https://osf.io/download/6htya/",
+        "local_path": "/Users/jakubstauber/.gemini/antigravity/scratch/jstauber.github.io/data/raw_osf/bj5m8/scripts/pol_invasion_war_simulation_biddle.r",
+        "sha256": "9fa184dcdc1d268e86517c6879bfa444d167ac109d70c4f8c21f5354a6dd8a0b"
+      },
+      {
+        "name": "scripts/pol_invasion_war_simulation_appendix.qmd",
+        "size": 5180,
+        "download_url": "https://osf.io/download/9dj8a/",
+        "local_path": "/Users/jakubstauber/.gemini/antigravity/scratch/jstauber.github.io/data/raw_osf/bj5m8/scripts/pol_invasion_war_simulation_appendix.qmd",
+        "sha256": "18f0031fe9c4bc1dc3b2d963d0654b96f18787ad5cc0eb783be3ed28df4f6609"
+      },
+      {
+        "name": "scripts/R-sessioninfo.txt",
+        "size": 1669,
+        "download_url": "https://osf.io/download/bu5f6/",
+        "local_path": "/Users/jakubstauber/.gemini/antigravity/scratch/jstauber.github.io/data/raw_osf/bj5m8/scripts/R-sessioninfo.txt",
+        "sha256": "ba321f0acf62a28dd547d9083bf9e8f0bd7b6d0f14b3b35003b18065607ad8d1"
+      },
+      {
+        "name": "figures/fig4.png",
+        "size": 654130,
+        "download_url": "https://osf.io/download/v89kz/",
+        "local_path": "/Users/jakubstauber/.gemini/antigravity/scratch/jstauber.github.io/data/raw_osf/bj5m8/figures/fig4.png",
+        "sha256": "580fff598147d34fe1c575d9c6a402720c0af38478273a97e8323b6b78bbe9e2"
+      },
+      {
+        "name": "figures/fig2.png",
+        "size": 1423147,
+        "download_url": "https://osf.io/download/4he2k/",
+        "local_path": "/Users/jakubstauber/.gemini/antigravity/scratch/jstauber.github.io/data/raw_osf/bj5m8/figures/fig2.png",
+        "sha256": "735df379269c1f22e8ac768e20617e1c57bf1c91f871c66562376216c43e15de"
+      },
+      {
+        "name": "figures/fig5.png",
+        "size": 1427104,
+        "download_url": "https://osf.io/download/rpnat/",
+        "local_path": "/Users/jakubstauber/.gemini/antigravity/scratch/jstauber.github.io/data/raw_osf/bj5m8/figures/fig5.png",
+        "sha256": "f5ac709612855c58de36939ffd729932a7586a4110f6f1fb1422c64b8e1db225"
+      },
+      {
+        "name": "figures/fig1.png",
+        "size": 526519,
+        "download_url": "https://osf.io/download/fajk4/",
+        "local_path": "/Users/jakubstauber/.gemini/antigravity/scratch/jstauber.github.io/data/raw_osf/bj5m8/figures/fig1.png",
+        "sha256": "b05762aaa296ff3a2638bb524491d7c581bdf27b39092355cf8cea1008bb1c6e"
+      },
+      {
+        "name": "figures/fig6.png",
+        "size": 1784333,
+        "download_url": "https://osf.io/download/u6p7g/",
+        "local_path": "/Users/jakubstauber/.gemini/antigravity/scratch/jstauber.github.io/data/raw_osf/bj5m8/figures/fig6.png",
+        "sha256": "670ba308ddddee0e8b58bf642e1fad9acd07b7b9aaf221ffa1462a4f246214dd"
+      },
+      {
+        "name": "figures/fig3.png",
+        "size": 1828860,
+        "download_url": "https://osf.io/download/svyz7/",
+        "local_path": "/Users/jakubstauber/.gemini/antigravity/scratch/jstauber.github.io/data/raw_osf/bj5m8/figures/fig3.png",
+        "sha256": "8ba6bffb35e70e1bb7158527d34eede746720775946b19f6113a8d749c473609"
+      },
+      {
+        "name": "figures/appendix2.png",
+        "size": 1117960,
+        "download_url": "https://osf.io/download/7zr5a/",
+        "local_path": "/Users/jakubstauber/.gemini/antigravity/scratch/jstauber.github.io/data/raw_osf/bj5m8/figures/appendix2.png",
+        "sha256": "3b055c85e6168ab8c6e5a277b5c6953c18d32db593dfa3372061bb803d5cf9ef"
+      }
+    ]
+  }
+}

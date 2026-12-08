@@ -1,0 +1,251 @@
+---
+title: "Curriculum Vitae"
+pagetitle: "Academic CV & Contact — Jakub Stauber, Ph.D."
+description: "Academic Curriculum Vitae, appointments, degrees, research projects, and contact details of Mgr. Jakub Stauber, Ph.D. at Charles University in Prague."
+toc: false
+page-layout: full
+---
+
+```{=html}
+<div class="editorial-wrap">
+  <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:24px; padding-bottom:32px;">
+    <div>
+      <div class="ledger-meta">DEPARTMENT OF POLITICAL SCIENCE · IPS FSV UK · CHARLES UNIVERSITY</div>
+      <p class="hero-lead" style="margin:8px 0 0 0;">Mgr. Jakub Stauber, Ph.D. — Jinonice Campus, Room C513, U Kříže 8, 158 00 Prague 5</p>
+    </div>
+    <div style="display:flex; gap:16px; flex-wrap:wrap;">
+      <button type="button" class="btn-academic btn-academic-primary" data-umami-event="cv-print-pdf" onclick="window.print()">Print / Save PDF</button>
+      <a class="btn-academic" href="https://orcid.org/0000-0002-5548-5178" target="_blank" rel="noopener">ORCID 0000-0002-5548-5178</a>
+      <a class="btn-academic" href="https://cs.wikipedia.org/wiki/Jakub_Stauber" target="_blank" rel="noopener">Wikipedia (CS)</a>
+    </div>
+  </div>
+
+  <section class="editorial-section" aria-labelledby="cv-appointments">
+    <div class="editorial-section-aside">
+      <span class="editorial-kicker">I · Positions</span>
+      <h2 id="cv-appointments" class="editorial-section-title">Academic <em>Posts</em></h2>
+    </div>
+    <div class="cv-timeline">
+      <div class="cv-entry">
+        <div class="cv-period">Sept 2020 – Present</div>
+        <div>
+          <div class="cv-role">Assistant Professor (Odborný asistent)</div>
+          <div class="cv-org">Department of Political Science, Institute of Political Studies, Faculty of Social Sciences, Charles University (FSV UK), Prague</div>
+        </div>
+      </div>
+      <div class="cv-entry">
+        <div class="cv-period">2018 – 2020</div>
+        <div>
+          <div class="cv-role">Assistant / Lecturer (Asistent)</div>
+          <div class="cv-org">Department of Political Science, Institute of Political Studies, Faculty of Social Sciences, Charles University (FSV UK), Prague</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="editorial-section" aria-labelledby="cv-education">
+    <div class="editorial-section-aside">
+      <span class="editorial-kicker">II · Degrees</span>
+      <h2 id="cv-education" class="editorial-section-title"><em>Education</em></h2>
+    </div>
+    <div class="cv-timeline">
+      <div class="cv-entry">
+        <div class="cv-period">2014 – 2020</div>
+        <div>
+          <div class="cv-role">Ph.D. in Political Science</div>
+          <div class="cv-org">Faculty of Social Sciences, Charles University (FSV UK), Prague · Dissertation: <em>Vzorce institucionalizace politických stran v České republice</em> (<em>Patterns of Institutionalization of Political Parties in the Czech Republic</em>; supervisor: PhDr. Michel Perottino, Ph.D.)</div>
+        </div>
+      </div>
+      <div class="cv-entry">
+        <div class="cv-period">2012 – 2014</div>
+        <div>
+          <div class="cv-role">Mgr. (M.A.) in Political Science</div>
+          <div class="cv-org">Faculty of Social Sciences, Charles University (FSV UK), Prague · Master's thesis: <em>Nové politické strany pohledem teorie institucionalizace: případ strany Věci veřejné</em></div>
+        </div>
+      </div>
+      <div class="cv-entry">
+        <div class="cv-period">2009 – 2012</div>
+        <div>
+          <div class="cv-role">Bc. (B.A.) in Political Science</div>
+          <div class="cv-org">Faculty of Philosophy and Arts, University of West Bohemia in Pilsen (<em>Fakulta filozofická Západočeské univerzity v Plzni</em>)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="editorial-section" aria-labelledby="cv-awards">
+    <div class="editorial-section-aside">
+      <span class="editorial-kicker">III · Honours</span>
+      <h2 id="cv-awards" class="editorial-section-title">Prizes &amp; <em>Awards</em></h2>
+    </div>
+    <div class="cv-timeline">
+      <div class="cv-entry">
+        <div class="cv-period">August 2025</div>
+        <div>
+          <div class="cv-role">Annual Best Paper Prize — ECPR Standing Group on Central and East European Politics</div>
+          <div class="cv-org">Awarded at the <strong>2025 ECPR General Conference</strong> (Aristotle University of Thessaloniki, 26–29 August 2025) for the best paper presented in the Standing Group’s section <em>“Political Institutions and Citizens in Central and Eastern Europe: Continuity and Change”</em> (12 panels, &gt;80 papers), co-authored with Tomáš Cirhan: <em>“Czech Party System Erosion in the Context of Global Crises: Searching for Stability”</em> (<a href="https://ecpr.eu/Group/central-east-european-politics" target="_blank" rel="noopener">ECPR Standing Group</a> · <a href="https://ecpr.eu/Events/Event/PaperDetails/79850" target="_blank" rel="noopener">Paper Record</a>).</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="editorial-section" aria-labelledby="cv-fellowships">
+    <div class="editorial-section-aside">
+      <span class="editorial-kicker">IV · Mobility &amp; Training</span>
+      <h2 id="cv-fellowships" class="editorial-section-title">Fellowships &amp; <em>Schools</em></h2>
+    </div>
+    <div class="cv-timeline">
+      <div class="cv-entry">
+        <div class="cv-period">Aug – Oct 2024</div>
+        <div>
+          <div class="cv-role">Visiting Research Fellowship</div>
+          <div class="cv-org">Democracy Institute, Central European University (CEU), Budapest</div>
+        </div>
+      </div>
+      <div class="cv-entry">
+        <div class="cv-period">May 2016</div>
+        <div>
+          <div class="cv-role">Visiting Research Stay</div>
+          <div class="cv-org">Leiden University</div>
+        </div>
+      </div>
+      <div class="cv-entry">
+        <div class="cv-period">Sept 2015</div>
+        <div>
+          <div class="cv-role">25th ECPR PhD Summer School on “Political Parties”</div>
+          <div class="cv-org">Leuphana University Lüneburg</div>
+        </div>
+      </div>
+      <div class="cv-entry">
+        <div class="cv-period">Feb 2015</div>
+        <div>
+          <div class="cv-role">ECPR Winter School in Methods and Techniques</div>
+          <div class="cv-org">University of Bamberg</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="editorial-section" aria-labelledby="cv-projects">
+    <div class="editorial-section-aside">
+      <span class="editorial-kicker">V · Funded Research</span>
+      <h2 id="cv-projects" class="editorial-section-title">Projects &amp; <em>Grants</em></h2>
+    </div>
+    <div class="cv-timeline">
+      <div class="cv-entry">
+        <div class="cv-period">2024 – 2025</div>
+        <div>
+          <div class="cv-role">Identifying News Slant in Crisis Communication Using Artificial Intelligence</div>
+          <div class="cv-org">International Visegrad Fund · PI: Orsolya Ring, Ph.D. (HUN-REN) · Dataset &amp; Dashboard: <a href="http://v4dashboard.poltextlab.com/" target="_blank" rel="noopener">v4dashboard.poltextlab.com</a></div>
+        </div>
+      </div>
+      <div class="cv-entry">
+        <div class="cv-period">2023 – 2025</div>
+        <div>
+          <div class="cv-role">AuthLIB — Neo-Authoritarianisms in Europe and the Liberal Democratic Response</div>
+          <div class="cv-org">EU Horizon Europe (WP: <em>International co-operation and diffusion</em>) · PI: Prof. Manuela Caiani (Scuola Normale Superiore)</div>
+        </div>
+      </div>
+      <div class="cv-entry">
+        <div class="cv-period">2022 – 2025</div>
+        <div>
+          <div class="cv-role">SYRI — National Institute for Research on Socioeconomic Impacts of Diseases and Systemic Risks</div>
+          <div class="cv-org">EU NextGenerationEU (WP 5: <em>Polarisation and Populism</em>) · PI: doc. Petra Guasti, Ph.D. (Charles University)</div>
+        </div>
+      </div>
+      <div class="cv-entry">
+        <div class="cv-period">2020 – 2023</div>
+        <div>
+          <div class="cv-role">GLOWIN — Global Flows of Political Information</div>
+          <div class="cv-org">Charles University PRIMUS Programme · PI: doc. Michal Parízek, Ph.D. (Charles University)</div>
+        </div>
+      </div>
+      <div class="cv-entry">
+        <div class="cv-period">2018 – 2023</div>
+        <div>
+          <div class="cv-role">VITRI — Center for the Transdisciplinary Research of Violence, Trauma and Justice</div>
+          <div class="cv-org">Charles University UNCE · PI: doc. Hana Kubátová, Ph.D. (Charles University)</div>
+        </div>
+      </div>
+      <div class="cv-entry">
+        <div class="cv-period">2017 – 2018</div>
+        <div>
+          <div class="cv-role">Comparative Candidates Survey (CCS) — Czech Republic</div>
+          <div class="cv-org">Cross-national parliamentary candidate survey team</div>
+        </div>
+      </div>
+      <div class="cv-entry">
+        <div class="cv-period">2016 – 2018</div>
+        <div>
+          <div class="cv-role">Patterns of Institutionalization of Political Parties in the Czech Republic — Principal Investigator (PI)</div>
+          <div class="cv-org">Charles University Grant Agency (GA UK) · <em>Vzorce institucionalizace politických stran v České republice</em></div>
+        </div>
+      </div>
+      <div class="cv-entry">
+        <div class="cv-period">2015 – 2016</div>
+        <div>
+          <div class="cv-role">Czech Political Parties and Their Policy Expertise Capacities</div>
+          <div class="cv-org">Czech Science Foundation (GA ČR) · <em>České politické strany a jejich expertní kapacity v oblasti veřejných politik</em> · PI: doc. Michel Perottino, Ph.D. (Charles University)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="editorial-section" aria-labelledby="cv-teaching">
+    <div class="editorial-section-aside">
+      <span class="editorial-kicker">VI · Instruction</span>
+      <h2 id="cv-teaching" class="editorial-section-title">Teaching at <em>FSV UK</em></h2>
+    </div>
+    <div class="cv-timeline">
+      <div class="cv-entry">
+        <div class="cv-period">Computational</div>
+        <div class="cv-org"><em>AI and Large Language Models in the Study of Politics</em> (<code>JPM097</code>) · <em>Navigating the Information Age: Political Text Analysis and Applied Machine Learning</em></div>
+      </div>
+      <div class="cv-entry">
+        <div class="cv-period">Quantitative</div>
+        <div class="cv-org"><em>Quantitative Research Methods / Quantitative Methods in Social Sciences</em> (<code>JTM060</code>, <code>JPD063</code>)</div>
+      </div>
+      <div class="cv-entry">
+        <div class="cv-period">Comparative</div>
+        <div class="cv-org"><em>Political Systems of Central Europe</em> (<code>JPB262</code>, <code>JPB359</code>) · <em>Czech Political System</em> · <em>Political Analysis</em> (<code>JPB032</code> / <code>JPB567</code>)</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="editorial-section" aria-labelledby="cv-methods">
+    <div class="editorial-section-aside">
+      <span class="editorial-kicker">VII · Focus</span>
+      <h2 id="cv-methods" class="editorial-section-title">Research &amp; <em>Methods</em></h2>
+    </div>
+    <div class="cv-timeline">
+      <div class="cv-entry">
+        <div class="cv-period">Substantive</div>
+        <div class="cv-org">Political parties and party systems, party institutionalization and personalization, political polarization, Central and Eastern European politics, NATO and European military expenditures.</div>
+      </div>
+      <div class="cv-entry">
+        <div class="cv-period">Methods &amp; Code</div>
+        <div class="cv-org">Quantitative methods (panel regression, Bayesian IRT scaling via <code>pscl</code>, Monte Carlo simulation), natural language processing (NLP, machine learning, and Large Language Models on multilingual political/news corpora), R (<code>tidyverse</code>, Quarto), Git, OSF, and Figshare.</div>
+      </div>
+      <div class="cv-entry">
+        <div class="cv-period">Bibliometrics</div>
+        <div class="cv-org">h-index: <strong>6</strong> (Google Scholar / OpenAlex), <strong>4</strong> (Web of Science) · Citations: <strong>135</strong> (OpenAlex), <strong>117+</strong> (Google Scholar), <strong>32+</strong> (Web of Science)</div>
+      </div>
+      <div class="cv-entry">
+        <div class="cv-period">Languages</div>
+        <div class="cv-org">Czech (native) · English (fluent) · French (working knowledge) · German (working knowledge)</div>
+      </div>
+      <div class="cv-entry">
+        <div class="cv-period">Identifiers</div>
+        <div class="cv-org">
+          ORCID: <a href="https://orcid.org/0000-0002-5548-5178" target="_blank" rel="noopener">0000-0002-5548-5178</a> ·
+          Google Scholar: <a href="https://scholar.google.com/citations?user=RZ_TSfwAAAAJ&hl=en" target="_blank" rel="noopener">RZ_TSfwAAAAJ</a> ·
+          ResearchGate: <a href="https://www.researchgate.net/profile/Jakub-Stauber" target="_blank" rel="noopener">Jakub-Stauber</a> ·
+          GitHub: <a href="https://github.com/jstauber" target="_blank" rel="noopener">@jstauber</a> ·
+          LinkedIn: <a href="https://www.linkedin.com/in/jakub-stauber-51124750/" target="_blank" rel="noopener">jakub-stauber</a> ·
+          Wikipedia: <a href="https://cs.wikipedia.org/wiki/Jakub_Stauber" target="_blank" rel="noopener">cs:Jakub Stauber</a> (<a href="https://www.wikidata.org/wiki/Q138018421" target="_blank" rel="noopener">Q138018421</a>)
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+```

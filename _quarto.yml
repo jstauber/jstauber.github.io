@@ -1,23 +1,87 @@
 project:
   type: website
   output-dir: docs
+  render:
+    - "*.qmd"
+    - "blog/**/*.qmd"
+    - "!data/**"
+  resources:
+    - references.bib
+    - robots.txt
+    - assets/logo-v3.svg
+    - assets/og-card.png
+    - assets/favicon.svg
+    - assets/profile.webp
+    - assets/profile.jpg
 
 website:
   title: "Jakub Stauber"
+  site-url: "https://jstauber.github.io"
+  repo-url: "https://github.com/jstauber/jstauber.github.io"
+  description: "Mgr. Jakub Stauber, Ph.D. — Assistant Professor of Political Science at Charles University (IPS FSV UK). Research on political parties, quantitative methods, NLP/LLMs, and European security."
+  favicon: assets/favicon.svg
+  open-graph:
+    locale: en_US
+    site-name: "Jakub Stauber, Ph.D. | Charles University"
+    image: assets/og-card.png
+  twitter-card:
+    creator: "@jstauber01"
+    card-style: summary_large_image
+    image: assets/og-card.png
   navbar:
+    logo: assets/logo-v3.svg
+    logo-alt: "Jakub Stauber Monogram Logo"
+    pinned: true
     left:
       - href: index.qmd
         text: Home
-      - research.qmd
-      - publications.qmd
-      - about.qmd
-      
+      - href: research.qmd
+        text: Research
+      - href: publications.qmd
+        text: Publications
+      - href: teaching.qmd
+        text: Teaching
+      - href: media.qmd
+        text: Media
+      - href: blog/index.qmd
+        text: Notes
+      - href: cv.qmd
+        text: CV
+      - href: about.qmd
+        text: Contact
+    right:
+      - icon: mortarboard-fill
+        href: https://scholar.google.com/citations?user=RZ_TSfwAAAAJ&hl=en
+        aria-label: Google Scholar
+      - icon: person-badge
+        href: https://orcid.org/0000-0002-5548-5178
+        aria-label: ORCID Profile
+      - icon: github
+        href: https://github.com/jstauber
+        aria-label: GitHub
+      - icon: rss
+        href: blog/index.xml
+        aria-label: RSS Feed
+  page-footer:
+    left: "© 2026 Mgr. Jakub Stauber, Ph.D. · Institute of Political Studies, FSV UK, Charles University"
+    right:
+      - text: "ORCID: 0000-0002-5548-5178"
+        href: https://orcid.org/0000-0002-5548-5178
+      - text: "Google Scholar"
+        href: https://scholar.google.com/citations?user=RZ_TSfwAAAAJ&hl=en
+      - text: "BibTeX (.bib)"
+        href: references.bib
 
 format:
   html:
-    theme: cosmo
-    css: styles.css
+    theme:
+      light: cosmo
+      dark: darkly
+    css: assets/editorial-v3.css
     toc: true
-
-
-
+    smooth-scroll: true
+    link-external-newwindow: false
+    include-in-header:
+      - assets/seo-head.html
+      - _generated/umami_head.html
+    include-after-body: assets/publications-ui.html

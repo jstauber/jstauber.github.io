@@ -1,0 +1,30 @@
+---
+title: "Media & Public Commentary"
+pagetitle: "Public Appearances & Media Commentary — Jakub Stauber, Ph.D."
+description: "Selected television broadcasts (ČT24, Studio 6, Studio ČT24), podcasts (Podcast 10:35), and print/online political commentary (Seznam Zprávy, TN.cz, INFO.CZ) by Jakub Stauber, Assistant Professor at Charles University."
+toc: false
+page-layout: full
+---
+
+```{=html}
+<div class="editorial-wrap">
+  <p class="hero-lead" style="margin-top:16px; margin-bottom:32px;">
+    Selected television studio broadcasts (<strong>ČT24</strong>, <strong>Studio 6</strong>, <strong>Studio ČT24</strong>), security and defense podcasts (<strong>Podcast 10:35</strong>), and public political-science commentary on Czech and Central European party politics, elections, coalition negotiations, and European security.
+  </p>
+```
+
+{{< include _generated/media_list.html >}}
+
+```{=html}
+  <div class="editorial-dispatch-bar" style="margin-top:48px;">
+    <div>
+      <span class="editorial-kicker">Press Inquiries</span>
+      <h3>Media Availability (Czech &amp; English)</h3>
+      <p style="margin-bottom:0;">For broadcast interviews, background briefings, or data commentary, contact me at <strong>jakub.stauber@fsv.cuni.cz</strong> (Institute of Political Studies, FSV UK, Jinonice Campus).</p>
+    </div>
+    <div>
+      <a class="btn-academic btn-academic-primary" href="mailto:jakub.stauber@fsv.cuni.cz">jakub.stauber@fsv.cuni.cz</a>
+    </div>
+  </div>
+</div>
+```

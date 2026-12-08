@@ -1,0 +1,1458 @@
+/* ==========================================================================
+   DESIGN.md CANONICAL EDITORIAL STYLESHEET — jstauber.github.io
+   Aesthetic: Industrial-Technical Editorial Broadsheet
+   Fonts: Archivo (200/800) · Plus Jakarta Sans (200/400/800) · JetBrains Mono (300/700)
+   Palette: ONE Dominant (Archival Ink) + ONE Accent (Charles Crimson)
+   Rhythm: Strict 8px Grid · 3x Scale Jumps · Zero Ambient Drop Shadows
+   ========================================================================== */
+
+:root {
+  /* 1. Typography (Zero generic/system fonts) */
+  --font-display: "Archivo", sans-serif;
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  /* 3x Type Scale */
+  --text-micro: 0.75rem;      /* 12px (1x micro base) */
+  --text-body: 1rem;          /* 16px (reading anchor) */
+  --text-title: 2.25rem;      /* 36px (3x --text-micro) */
+  --text-monument: 3.5rem;    /* 56px (3.5x --text-body) */
+
+  /* 2. Color System: ONE Dominant + ONE Accent */
+  --color-bg: #F6F4EF;
+  --color-surface: #EFECE4;
+  --color-surface-raised: #FAF9F6;
+
+  --color-ink: #0F1419;
+  --color-ink-muted: #4A525D;
+  --color-ink-subtle: #7A828E;
+  --color-border: #D8D3C8;
+  --color-border-strong: #0F1419;
+
+  --color-accent: #B91C1C;
+  --color-accent-hover: #991B1B;
+  --color-accent-tint: rgba(185, 28, 28, 0.08);
+  --color-on-accent: #FAF9F6;
+
+  /* 3. Strict 8px Spatial Rhythm */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-6: 48px;
+  --space-8: 64px;
+  --space-12: 96px;
+
+  /* Sharp Architectural Corners */
+  --radius-none: 0px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+}
+
+body.quarto-dark {
+  --color-bg: #0B0E11;
+  --color-surface: #12171D;
+  --color-surface-raised: #181F27;
+
+  --color-ink: #F3F1EC;
+  --color-ink-muted: #A8B0BC;
+  --color-ink-subtle: #8F98A6;
+  --color-border: #242C37;
+  --color-border-strong: #F3F1EC;
+
+  --color-accent: #EF4444;
+  --color-accent-hover: #F87171;
+  --color-accent-tint: rgba(239, 68, 68, 0.14);
+  --color-on-accent: #0B0E11;
+}
+
+/* ==========================================================================
+   Base Canvas & Editorial Typography
+   ========================================================================== */
+body {
+  background-color: var(--color-bg) !important;
+  color: var(--color-ink) !important;
+  font-family: var(--font-sans) !important;
+  font-size: var(--text-body);
+  font-weight: 400;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Top Reading Hairline (Single Accent Only — Zero Gradients) */
+#js-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 0%;
+  z-index: 2000;
+  background-color: var(--color-accent);
+  transition: width 0.08s linear;
+  pointer-events: none;
+}
+
+h1, h2, .hero-name, .editorial-section-title {
+  font-family: var(--font-display) !important;
+  color: var(--color-ink);
+  letter-spacing: -0.03em;
+}
+
+h1.title {
+  font-size: clamp(2.5rem, 4.5vw, var(--text-monument));
+  font-weight: 800;
+  line-height: 0.98;
+  margin-top: var(--space-4);
+  margin-bottom: var(--space-2);
+}
+
+h2 {
+  font-size: var(--text-title);
+  font-weight: 800;
+  line-height: 1.08;
+  margin-top: var(--space-8);
+  margin-bottom: var(--space-3);
+  padding-top: var(--space-3);
+  padding-bottom: 0;
+  border-bottom: none;
+  border-top: 2px solid var(--color-border-strong);
+}
+
+h3 {
+  font-family: var(--font-display) !important;
+  font-weight: 800;
+  font-size: 1.35rem;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+  margin-top: 0;
+  margin-bottom: var(--space-1);
+}
+
+p {
+  max-width: 64ch;
+  color: var(--color-ink-muted);
+  margin-bottom: var(--space-2);
+}
+
+code {
+  font-family: var(--font-mono) !important;
+  font-size: 0.85em;
+  color: var(--color-ink) !important;
+  background-color: var(--color-surface);
+  padding: 2px 4px;
+}
+
+a {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: color 0.14s ease, background-color 0.14s ease;
+}
+
+a:hover {
+  color: var(--color-accent);
+}
+
+/* Strip Quarto/Bootstrap stock card/shadow overrides */
+.card, .callout {
+  box-shadow: none !important;
+  border-radius: var(--radius-sm) !important;
+  background-color: var(--color-surface) !important;
+  border: 1px solid var(--color-border) !important;
+}
+
+/* ==========================================================================
+   Broadsheet Masthead Navbar (Flush, Border-Driven, Zero Drop Shadows)
+   ========================================================================== */
+#quarto-header {
+  background-color: var(--color-bg) !important;
+  border-bottom: 2px solid var(--color-border-strong);
+  padding: 0;
+}
+
+.navbar {
+  max-width: 1240px;
+  margin: 0 auto;
+  background-color: var(--color-bg) !important;
+  box-shadow: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: var(--space-2) var(--space-2) !important;
+}
+
+.navbar-brand-container {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-right: var(--space-2);
+  max-width: none !important;
+  flex-shrink: 0 !important;
+}
+
+.navbar-brand {
+  max-width: none !important;
+  overflow: visible !important;
+}
+
+.navbar-brand-logo {
+  padding: 0 !important;
+  margin: 0 !important;
+  text-decoration: none !important;
+}
+
+.navbar-logo {
+  height: 36px !important;
+  max-height: 36px !important;
+  width: 36px !important;
+  display: block !important;
+}
+
+.navbar-brand-container > a.navbar-brand:not(.navbar-brand-logo) {
+  padding: 0 !important;
+  margin: 0 !important;
+  text-decoration: none !important;
+}
+
+.navbar-brand .navbar-title {
+  font-family: var(--font-display) !important;
+  font-weight: 800 !important;
+  font-size: 1.08rem !important;
+  letter-spacing: -0.025em;
+  color: var(--color-ink) !important;
+  white-space: nowrap !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+}
+
+.navbar .nav-link {
+  font-family: var(--font-mono) !important;
+  font-size: 0.72rem !important;
+  font-weight: 700 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-ink-muted) !important;
+  text-decoration: none !important;
+  padding: var(--space-1) var(--space-1) !important;
+  border-radius: 0 !important;
+  border-bottom: 2px solid transparent;
+  transition: color 0.14s ease, border-color 0.14s ease;
+}
+
+.navbar .nav-item.compact .nav-link {
+  padding: var(--space-1) 6px !important;
+}
+
+.navbar .nav-link:hover {
+  color: var(--color-ink) !important;
+}
+
+.navbar .nav-link.active {
+  color: var(--color-ink) !important;
+  border-bottom-color: var(--color-accent);
+}
+
+.navbar .quarto-navbar-tools {
+  display: inline-flex !important;
+  align-items: center !important;
+  flex-wrap: nowrap !important;
+  gap: var(--space-1);
+}
+
+.navbar .quarto-navigation-tool,
+.navbar #quarto-search .aa-DetachedSearchButton,
+.navbar .quarto-color-scheme-toggle,
+.navbar .navbar-toggler {
+  color: var(--color-ink) !important;
+  text-decoration: none !important;
+}
+
+.navbar-toggler {
+  border: 1px solid var(--color-border-strong) !important;
+  border-radius: var(--radius-sm) !important;
+}
+
+/* Quarto dark-navbar icon override so hamburger is visible on light paper */
+body.quarto-light .navbar-dark .navbar-toggler-icon {
+  filter: invert(1);
+}
+
+.cmdk-trigger-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  height: 32px;
+  background-color: transparent;
+  border: 1px solid var(--color-border-strong);
+  color: var(--color-ink);
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  font-weight: 700;
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.cmdk-trigger-btn:hover {
+  background-color: var(--color-ink);
+  color: var(--color-bg);
+}
+
+.cmdk-kbd {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 300;
+  padding: 0 4px;
+  border-left: 1px solid var(--color-border);
+}
+
+@media (max-width: 991px) {
+  .cmdk-trigger-btn span.cmdk-label {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Main Container & Asymmetric 12-Column Editorial Grid
+   ========================================================================== */
+.editorial-wrap {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 var(--space-3);
+}
+
+.editorial-section {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: var(--space-6);
+  padding-top: var(--space-6);
+  padding-bottom: var(--space-8);
+  border-top: 2px solid var(--color-border-strong);
+  scroll-margin-top: 80px;
+}
+
+/* Prevent Quarto's dynamic section:target::before anchor spacer from becoming CSS Grid child #1 */
+.editorial-section::before,
+section.editorial-section:target::before {
+  content: none !important;
+  display: none !important;
+}
+
+.editorial-section-aside {
+  position: relative;
+}
+
+.editorial-kicker {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-accent);
+  margin-bottom: var(--space-1);
+}
+
+.editorial-section-title {
+  font-size: var(--text-title);
+  font-weight: 800;
+  line-height: 1.04;
+  margin: 0 0 var(--space-2) 0;
+  border: none;
+  padding: 0;
+}
+
+.editorial-section-title em {
+  font-weight: 200;
+  font-style: normal;
+  color: var(--color-ink-muted);
+}
+
+.editorial-aside-note {
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 200;
+  color: var(--color-ink-muted);
+  line-height: 1.55;
+}
+
+@media (max-width: 900px) {
+  .editorial-section {
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+    padding-top: var(--space-4);
+    padding-bottom: var(--space-6);
+  }
+}
+
+/* ==========================================================================
+   Flush-Left Asymmetric Editorial Masthead Hero (Open Canvas — Unboxed!)
+   ========================================================================== */
+.hero-masthead {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 272px;
+  gap: var(--space-6);
+  align-items: end;
+  padding-top: var(--space-8);
+  padding-bottom: var(--space-8);
+  isolation: isolate;
+}
+
+#hero-network-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.hero-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-ink-subtle);
+  margin-bottom: var(--space-3);
+}
+
+.hero-meta-accent {
+  color: var(--color-accent);
+}
+
+.hero-name {
+  font-family: var(--font-display) !important;
+  font-size: clamp(2.85rem, 5.2vw, 4.5rem);
+  font-weight: 800;
+  line-height: 0.96;
+  letter-spacing: -0.035em;
+  margin: 0 0 var(--space-3) 0;
+  border: none;
+  padding: 0;
+  color: var(--color-ink);
+}
+
+.hero-name .degree-light {
+  font-weight: 200;
+  font-style: normal;
+  color: var(--color-ink-muted);
+}
+
+/* Weight-Extreme 200 Lead Deck */
+.hero-lead {
+  font-family: var(--font-sans);
+  font-size: 1.35rem;
+  font-weight: 200;
+  line-height: 1.5;
+  color: var(--color-ink);
+  max-width: 54ch;
+  margin-bottom: var(--space-3);
+}
+
+.hero-lead strong {
+  font-weight: 800;
+}
+
+.hero-stream-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  font-weight: 300;
+  color: var(--color-ink-muted);
+  border-left: 2px solid var(--color-accent);
+  padding-left: var(--space-2);
+  margin-bottom: var(--space-4);
+  min-height: 24px;
+}
+
+.hero-cursor {
+  display: inline-block;
+  width: 6px;
+  height: 14px;
+  background-color: var(--color-accent);
+  animation: jsBlink 1s steps(2, start) infinite;
+}
+
+@keyframes jsBlink {
+  to { visibility: hidden; }
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+/* Right Column: Unboxed Editorial Portrait Plate + Colophon Spec */
+.hero-colophon {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.hero-portrait-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 4.3;
+  overflow: hidden;
+  border: 1px solid var(--color-border-strong);
+  background-color: var(--color-surface);
+}
+
+.hero-avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: contrast(1.03);
+}
+
+.colophon-spec {
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  font-weight: 300;
+  color: var(--color-ink-muted);
+  border-top: 1px solid var(--color-border);
+  padding-top: var(--space-1);
+}
+
+.colophon-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-2);
+  padding: 6px 0;
+  border-bottom: 1px solid var(--color-border);
+  text-align: right;
+}
+
+.colophon-label {
+  font-weight: 700;
+  color: var(--color-ink-subtle);
+  letter-spacing: 0.08em;
+}
+
+.dossier-copy-email {
+  background: none;
+  border: none;
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  font-weight: 700;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 860px) {
+  .hero-masthead {
+    grid-template-columns: 1fr;
+    padding-top: var(--space-4);
+    padding-bottom: var(--space-6);
+    gap: var(--space-4);
+  }
+  .hero-colophon {
+    max-width: 280px;
+  }
+}
+
+/* ==========================================================================
+   shadcn/ui-Equivalent Flat Primitives (40px Rhythm, Zero Drop Shadows)
+   ========================================================================== */
+.btn-academic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  height: 40px;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border-strong);
+  background-color: transparent;
+  color: var(--color-ink) !important;
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none !important;
+  box-shadow: none !important;
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.btn-academic:hover {
+  background-color: var(--color-ink);
+  color: var(--color-bg) !important;
+}
+
+.btn-academic-primary {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-on-accent) !important;
+}
+
+.btn-academic-primary:hover {
+  background-color: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+  color: var(--color-on-accent) !important;
+}
+
+/* ==========================================================================
+   Unified Horizontal Metrics Ledger (Reuses _generated/metrics_bar.html)
+   Zero cards, zero shadows — monumental Fraunces 200 numerals + hairlines
+   ========================================================================== */
+.metrics-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 2px solid var(--color-border-strong);
+  border-bottom: 1px solid var(--color-border);
+  margin: 0 0 var(--space-8) 0;
+  padding: var(--space-3) 0;
+}
+
+.metric-item {
+  padding: 0 var(--space-3);
+  border-right: 1px solid var(--color-border);
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+.metric-item:first-child {
+  padding-left: 0;
+}
+
+.metric-item:last-child {
+  border-right: none;
+}
+
+.metric-value {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 3rem;          /* 48px — 3x 16px body! */
+  font-weight: 200;         /* Weight extreme 200 */
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--color-ink);
+}
+
+.metric-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-ink-subtle);
+  margin-top: var(--space-1);
+}
+
+@media (max-width: 768px) {
+  .metrics-strip {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: var(--space-3);
+  }
+  .metric-item:nth-child(2) {
+    border-right: none;
+  }
+  .metric-item:nth-child(3) {
+    padding-left: 0;
+  }
+}
+
+/* ==========================================================================
+   Editorial Numbered Index Rows (Replaces Forbidden 3-Cards-in-a-Row!)
+   ========================================================================== */
+.editorial-ledger {
+  display: flex;
+  flex-direction: column;
+}
+
+.ledger-row {
+  display: grid;
+  grid-template-columns: 72px 1fr auto;
+  gap: var(--space-3);
+  align-items: baseline;
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.ledger-row:first-child {
+  padding-top: 0;
+}
+
+.ledger-num {
+  font-family: var(--font-mono);
+  font-size: var(--text-title); /* 36px — 3x micro */
+  font-weight: 300;
+  font-style: normal;
+  line-height: 1;
+  color: var(--color-accent);
+}
+
+.ledger-body h3 {
+  font-size: 1.45rem;
+  font-weight: 800;
+  margin-bottom: var(--space-1);
+}
+
+.ledger-body p {
+  margin-bottom: var(--space-1);
+}
+
+.ledger-metcode {
+  font-family: var(--font-mono) !important;
+  font-size: 0.85em;
+  color: var(--color-ink) !important;
+  background-color: var(--color-surface);
+  padding: 2px 4px;
+}
+
+a {
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-ink-subtle);
+}
+
+.ledger-link {
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+@media (max-width: 700px) {
+  .ledger-row {
+    grid-template-columns: 48px 1fr;
+    gap: var(--space-2);
+  }
+  .ledger-link {
+    grid-column: 2;
+  }
+}
+
+/* ==========================================================================
+   Interactive Empirical Data Lab (Ink + Charles Crimson Only)
+   ========================================================================== */
+.lab-editorial {
+  padding: 0;
+}
+
+.lab-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding-bottom: var(--space-2);
+  margin-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.lab-tabs {
+  display: inline-flex;
+  gap: var(--space-2);
+}
+
+.lab-tab-btn {
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--color-ink-subtle);
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: var(--space-1) 0;
+  cursor: pointer;
+  transition: color 0.14s ease, border-color 0.14s ease;
+}
+
+.lab-tab-btn:hover {
+  color: var(--color-ink);
+}
+
+.lab-tab-btn.active {
+  color: var(--color-ink);
+  border-bottom-color: var(--color-accent);
+}
+
+.lab-grid {
+  display: grid;
+  grid-template-columns: 288px 1fr;
+  gap: var(--space-3);
+  align-items: start;
+}
+
+.lab-controls {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--color-border);
+}
+
+.lab-country-btn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-1);
+  text-align: left;
+  min-height: 40px;
+  height: auto;
+  padding: 6px var(--space-1);
+  border: none;
+  border-bottom: 1px solid var(--color-border);
+  border-left: 2px solid transparent;
+  background: transparent;
+  color: var(--color-ink-muted);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  line-height: 1.25;
+  font-weight: 400;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.lab-country-btn:hover {
+  color: var(--color-ink);
+  background-color: var(--color-surface);
+}
+
+.lab-country-btn.active {
+  border-left-color: var(--color-accent);
+  background-color: var(--color-accent-tint);
+  color: var(--color-ink);
+  font-weight: 800;
+}
+
+.lab-chart-stage {
+  background-color: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
+  padding: var(--space-3);
+}
+
+@media (max-width: 780px) {
+  .lab-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   Publications Ledger, Histogram & Monochrome Badges
+   (Reuses _generated/featured_publications.html & publications_list.html)
+   ========================================================================== */
+.pub-analytics-bar {
+  padding: var(--space-3) 0;
+  margin-bottom: var(--space-3);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.pub-Controls-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-ink-subtle);
+}
+
+.pub-year-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-2);
+  height: 88px;
+  padding-top: var(--space-2);
+}
+
+.pub-year-bar-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  color: var(--color-ink-subtle);
+}
+
+.pub-year-bar-fill {
+  width: 100%;
+  max-width: 32px;
+  background-color: var(--color-ink);
+  opacity: 0.22;
+  transition: opacity 0.15s ease, background-color 0.15s ease;
+  min-height: 8px;
+}
+
+.pub-year-bar-btn:hover .pub-year-bar-fill,
+.pub-year-bar-btn.active .pub-year-bar-fill {
+  background-color: var(--color-accent);
+  opacity: 1;
+}
+
+.pub-year-bar-lbl {
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  font-weight: 700;
+}
+
+.pub-controls-panel {
+  padding-bottom: var(--space-3);
+  margin-bottom: var(--space-3);
+  border-bottom: 2px solid var(--color-border-strong);
+}
+
+.pub-search-row {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-2);
+}
+
+.pub-search-input-wrap {
+  flex: 1 1 280px;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.pub-search-input-wrap i {
+  position: absolute;
+  left: var(--space-2);
+  color: var(--color-ink-subtle);
+  pointer-events: none;
+}
+
+#pub-search-input {
+  width: 100%;
+  height: 40px;
+  padding: 0 var(--space-2) 0 40px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface-raised);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+}
+
+#pub-search-input:focus {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -1px;
+}
+
+.pub-filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin-bottom: var(--space-2);
+}
+
+.pub-filter-pill {
+  height: 32px;
+  padding: 0 var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-ink-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.pub-filter-pill:hover {
+  border-color: var(--color-border-strong);
+  color: var(--color-ink);
+}
+
+.pub-filter-pill.active {
+  background-color: var(--color-ink);
+  border-color: var(--color-ink);
+  color: var(--color-bg);
+}
+
+.pub-sync-status {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  font-weight: 300;
+  color: var(--color-ink-subtle);
+}
+
+/* Open-Canvas Hairline Publication Rows (Zero Box Cards / Zero Shadows!) */
+.pub-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.pub-card {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border: none;
+  border-bottom: 1px solid var(--color-border);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none !important;
+}
+
+.pub-card.media-row {
+  grid-template-columns: 112px 1fr;
+}
+
+.pub-card.media-row .pub-year-pill {
+  font-family: var(--font-mono) !important;
+  font-size: var(--text-micro) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+#TOC .nav-link {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  white-space: normal;
+}
+
+.pub-card:first-child {
+  padding-top: var(--space-1);
+}
+
+.pub-year-pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--color-ink);
+  padding-top: 4px;
+}
+
+.pub-title {
+  font-family: var(--font-display) !important;
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.3;
+  margin: 0 0 var(--space-1) 0;
+}
+
+.pub-title code {
+  font-family: var(--font-mono) !important;
+  font-size: 0.85em;
+  color: var(--color-ink) !important;
+  background-color: var(--color-surface);
+  padding: 2px 4px;
+}
+
+a {
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.pub-title a:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
+}
+
+.pub-authors {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  color: var(--color-ink-muted);
+  margin-bottom: 4px;
+}
+
+.pub-venue {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 200;
+  color: var(--color-ink-muted);
+  margin-bottom: var(--space-2);
+}
+
+/* Monochrome + Single Accent Badges (Zero traffic-light green/purple/blue!) */
+.pub-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+  margin-bottom: var(--space-2);
+}
+
+.pub-badge,
+.pub-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  font-weight: 300;
+  padding: 2px var(--space-1);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background: transparent;
+  color: var(--color-ink-muted);
+}
+
+.pub-badge-type {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-ink);
+  border-color: var(--color-border-strong);
+}
+
+.pub-badge-oa i,
+.pub-badge-cite i,
+.pub-badge-rep i {
+  color: var(--color-accent);
+}
+
+.pub-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.pub-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border-strong);
+  background: transparent;
+  color: var(--color-ink) !important;
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-decoration: none !important;
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.pub-btn:hover {
+  background-color: var(--color-ink);
+  color: var(--color-bg) !important;
+}
+
+.pub-btn-primary {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-on-accent) !important;
+}
+
+.pub-btn-primary:hover {
+  background-color: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+  color: var(--color-on-accent) !important;
+}
+
+.pub-drawer {
+  margin-top: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  background-color: var(--color-surface);
+  border-left: 2px solid var(--color-accent);
+}
+
+.pub-abstract-text {
+  font-size: 0.94rem;
+  color: var(--color-ink-muted);
+  margin: 0;
+  max-width: 68ch;
+}
+
+.pub-bib-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-ink-subtle);
+  margin-bottom: var(--space-1);
+}
+
+.pub-copy-bib {
+  border: 1px solid var(--color-border-strong);
+  background: transparent;
+  color: var(--color-ink);
+  border-radius: var(--radius-sm);
+  padding: 2px var(--space-1);
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pub-bib-pre {
+  margin: 0;
+  font-family: var(--font-mono) !important;
+  font-size: var(--text-micro);
+  font-weight: 300;
+  overflow-x: auto;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  color: var(--color-ink);
+}
+
+.pub-empty-state {
+  padding: var(--space-6) var(--space-3);
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  color: var(--color-ink-subtle);
+}
+
+/* ==========================================================================
+   Dispatches / News Ledger & CV Chronology
+   ========================================================================== */
+.news-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.news-item {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  gap: var(--space-3);
+  align-items: baseline;
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.news-date {
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--color-accent);
+  text-transform: uppercase;
+}
+
+.news-text {
+  font-size: var(--text-body);
+  color: var(--color-ink);
+  max-width: 66ch;
+}
+
+.editorial-dispatch-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  padding-top: var(--space-6);
+  padding-bottom: var(--space-4);
+  border-top: 2px solid var(--color-border-strong);
+}
+
+.cv-timeline {
+  display: flex;
+  flex-direction: column;
+}
+
+.cv-entry {
+  display: grid;
+  grid-template-columns: 144px 1fr;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.cv-period {
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.cv-role {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.2rem;
+  color: var(--color-ink);
+  margin-bottom: 4px;
+}
+
+.cv-org {
+  font-size: 0.95rem;
+  color: var(--color-ink-muted);
+}
+
+/* ==========================================================================
+   Command Dialog (⌘K — Permitted Single Architectural Shadow) & Toast
+   ========================================================================== */
+.cmdk-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(15, 20, 25, 0.65);
+  z-index: 3000;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: var(--space-12);
+}
+
+.cmdk-backdrop[hidden] {
+  display: none !important;
+}
+
+.cmdk-modal {
+  width: min(608px, 92vw);
+  background-color: var(--color-bg);
+  border: 2px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  box-shadow: 8px 8px 0px var(--color-ink);
+  overflow: hidden;
+}
+
+.cmdk-input-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--color-border-strong);
+}
+
+.cmdk-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: var(--color-ink);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  outline: none;
+}
+
+.cmdk-list {
+  max-height: 352px;
+  overflow-y: auto;
+  padding: var(--space-1);
+}
+
+.cmdk-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  height: 40px;
+  padding: 0 var(--space-2);
+  border: none;
+  border-left: 2px solid transparent;
+  background: transparent;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+.cmdk-item:hover,
+.cmdk-item.selected {
+  background-color: var(--color-surface);
+  border-left-color: var(--color-accent);
+  font-weight: 800;
+}
+
+.cmdk-item-tag {
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--color-ink-subtle);
+}
+
+.js-toast {
+  position: fixed;
+  bottom: var(--space-3);
+  right: var(--space-3);
+  background-color: var(--color-ink);
+  color: var(--color-bg);
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  font-weight: 700;
+  padding: var(--space-2) var(--space-3);
+  border-left: 4px solid var(--color-accent);
+  z-index: 4000;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  pointer-events: none;
+}
+
+.js-toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.nav-footer {
+  border-top: 2px solid var(--color-border-strong) !important;
+  background-color: var(--color-bg) !important;
+  color: var(--color-ink-subtle) !important;
+  font-family: var(--font-mono) !important;
+  font-size: var(--text-micro) !important;
+  padding: var(--space-4) 0 !important;
+  margin-top: var(--space-12) !important;
+}
+
+@media (max-width: 640px) {
+  .pub-card, .pub-card.media-row { grid-template-columns: 1fr; gap: var(--space-1); }
+  .news-item { grid-template-columns: 1fr; gap: 4px; }
+  .cv-entry { grid-template-columns: 1fr; gap: 4px; }
+}
+
+@media print {
+  #quarto-header, .nav-footer, .pub-controls-panel, .pub-analytics-bar, #TOC {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}

@@ -1,0 +1,599 @@
+[
+  {
+    "year": "2026",
+    "type": "journal-article",
+    "title": "Party Preferences as a Polarizing Factor During the COVID-19 crisis? The Evidence From Panel Survey",
+    "journal": "Political Studies Review",
+    "contributors": [
+      "Tomáš Cirhan",
+      "Jakub Stauber"
+    ],
+    "ids": [
+      [
+        "doi",
+        "10.1177/14789299251410829"
+      ]
+    ],
+    "citation": null
+  },
+  {
+    "year": "2026",
+    "type": "preprint",
+    "title": "Geography, alliances, and European military spending after 2014 and 2022: a retest",
+    "journal": null,
+    "contributors": [
+      "Jan Kofroň",
+      "Jakub Stauber"
+    ],
+    "ids": [
+      [
+        "doi",
+        "10.31235/osf.io/9se5c_v1"
+      ]
+    ],
+    "citation": null
+  },
+  {
+    "year": "2026",
+    "type": "journal-article",
+    "title": "Don’t count on the U.S.: can Russia achieve a rapid breakthrough in central Europe?",
+    "journal": "European Security",
+    "contributors": [
+      "Jan Kofroň",
+      "Jakub Stauber"
+    ],
+    "ids": [
+      [
+        "doi",
+        "10.1080/09662839.2025.2523031"
+      ]
+    ],
+    "citation": null
+  },
+  {
+    "year": "2026",
+    "type": "book-chapter",
+    "title": "Activating populist attitudes in times of crisis: evidence from the Czech COVID-19 experience",
+    "journal": "Understanding Populism: Between Myth and Reality",
+    "contributors": [
+      "Jakub Stauber"
+    ],
+    "ids": [
+      [
+        "source-work-id",
+        "690436"
+      ],
+      [
+        "isbn",
+        "978-80-246-6256-5"
+      ],
+      [
+        "isbn",
+        "978-80-246-6264-0"
+      ]
+    ],
+    "citation": "STAUBER, Jakub. Activating populist attitudes in times of crisis: evidence from the Czech COVID-19 experience. In: GUASTI, Petra - ZULIANELLO, Mattia. Understanding Populism: Between Myth and Reality. First edition. Praha: Karolinum Press, 2026, 1, s. 285-287. ISBN 978-80-246-6256-5. \n"
+  },
+  {
+    "year": "2024",
+    "type": "journal-article",
+    "title": "Leader vs. the party dilemma: the case of a party rebirth in Czechia",
+    "journal": "East European Politics",
+    "contributors": [
+      "Jakub Stauber",
+      "Tomáš Cirhan"
+    ],
+    "ids": [
+      [
+        "doi",
+        "10.1080/21599165.2024.2370008"
+      ]
+    ],
+    "citation": null
+  },
+  {
+    "year": "2024",
+    "type": "public-speech",
+    "title": "Polarization Dynamics: Anti-Pandemic Measures and Societal Impact in Czechia",
+    "journal": null,
+    "contributors": [
+      "Tomáš Cirhan",
+      "Jakub Stauber"
+    ],
+    "ids": [
+      [
+        "source-work-id",
+        "655620"
+      ]
+    ],
+    "citation": "CIRHAN, Tomáš - STAUBER, Jakub. Polarization Dynamics: Anti-Pandemic Measures and Societal Impact in Czechia. přednáška. Philadelphia, USA, 2024. \n"
+  },
+  {
+    "year": "2024",
+    "type": "journal-article",
+    "title": "Spending on personnel or equipment: panel analysis of military expenditures in the NATO countries 2005-2019",
+    "journal": "European Security",
+    "contributors": [
+      "Jan Kofroň",
+      "Jakub Stauber"
+    ],
+    "ids": [
+      [
+        "source-work-id",
+        "645052"
+      ],
+      [
+        "doi",
+        "10.1080/09662839.2023.2293075"
+      ],
+      [
+        "eid",
+        "2-s2.0-85184881470"
+      ],
+      [
+        "wosuid",
+        "001159596000001"
+      ],
+      [
+        "issn",
+        "0966-2839"
+      ],
+      [
+        "issn",
+        "1746-1545"
+      ]
+    ],
+    "citation": "KOFROŇ, Jan - STAUBER, Jakub. Spending on personnel or equipment: panel analysis of military expenditures in the NATO countries 2005-2019. European Security. 2024, 33(4), 665-689. ISSN 0966-2839. DOI 10.1080/09662839.2023.2293075. \n"
+  },
+  {
+    "year": "2024",
+    "type": "data-set",
+    "title": "The Global Media Visibility of States Dataset V1",
+    "journal": null,
+    "contributors": [
+      "Michal Parizek",
+      "Jakub Stauber"
+    ],
+    "ids": [
+      [
+        "doi",
+        "10.17605/OSF.IO/2X9R3"
+      ]
+    ],
+    "citation": "@misc{https://doi.org/10.17605/osf.io/2x9r3,  doi = {10.17605/OSF.IO/2X9R3},  url = {https://osf.io/2x9r3/},  author = {Parizek, Michal and Stauber, Jakub},  keywords = {Global, International, Natural Language Processing, News Media, States, Text-as-data, Visibility},  language = {en},  title = {The Global Media Visibility of States Dataset V1},  publisher = {OSF},  year = {2024}}"
+  },
+  {
+    "year": "2023",
+    "type": "journal-article",
+    "title": "The impact of the Russo-Ukrainian conflict on military expenditures of European states: security alliances or geography?",
+    "journal": "Journal of Contemporary European Studies",
+    "contributors": [
+      "Jan Kofroň",
+      "Jakub Stauber"
+    ],
+    "ids": [
+      [
+        "source-work-id",
+        "597501"
+      ],
+      [
+        "doi",
+        "10.1080/14782804.2021.1958201"
+      ],
+      [
+        "eid",
+        "2-s2.0-85111914483"
+      ],
+      [
+        "wosuid",
+        "000679846500001"
+      ],
+      [
+        "issn",
+        "1478-2804"
+      ],
+      [
+        "issn",
+        "1478-2790"
+      ]
+    ],
+    "citation": "KOFROŇ, Jan - STAUBER, Jakub. The impact of the Russo-Ukrainian conflict on military expenditures of European states: security alliances or geography?. Journal of Contemporary European Studies. 2023, 31(1), 151-168. ISSN 1478-2804. DOI 10.1080/14782804.2021.1958201. \n"
+  },
+  {
+    "year": "2021",
+    "type": "other",
+    "title": "Kořeny politického stranictví v českých zemích",
+    "journal": "Historik mezi politology: životní úděl Jana P. Kučery",
+    "contributors": [
+      "Jakub Stauber"
+    ],
+    "ids": [
+      [
+        "source-work-id",
+        "610895"
+      ],
+      [
+        "isbn",
+        "978-80-246-4995-5"
+      ]
+    ],
+    "citation": "STAUBER, Jakub. Kořeny politického stranictví v českých zemích. In: ŘÍCHOVÁ, Blanka. Historik mezi politology: životní úděl Jana P. Kučery. 1. vyd. Praha: Karolinum, 2021, s. 67-79. ISBN 978-80-246-4995-5. \n"
+  },
+  {
+    "year": "2020",
+    "type": "journal-article",
+    "title": "Reconstruction of the state : Lobbying against political corruption in the Czech Republic",
+    "journal": "Journal of Public Affairs",
+    "contributors": [
+      "Michel Perottino",
+      "Jakub Stauber",
+      "Daniel Šárovec"
+    ],
+    "ids": [
+      [
+        "source-work-id",
+        "568695"
+      ],
+      [
+        "doi",
+        "10.1002/pa.2054"
+      ],
+      [
+        "eid",
+        "2-s2.0-85076190914"
+      ],
+      [
+        "wosuid",
+        "000500347400001"
+      ],
+      [
+        "issn",
+        "1472-3891"
+      ],
+      [
+        "issn",
+        "1479-1854"
+      ]
+    ],
+    "citation": "PEROTTINO, Michel - STAUBER, Jakub - ŠÁROVEC, Daniel. Reconstruction of the state : Lobbying against political corruption in the Czech Republic. Journal of Public Affairs. 2020, 20(1), 1-10. ISSN 1472-3891. DOI 10.1002/pa.2054. \n"
+  },
+  {
+    "year": "2019",
+    "type": "book-chapter",
+    "title": "Party Institutionalisation in the Czech Republic",
+    "journal": "Institutionalisation of Political Parties : Comparative Cases",
+    "contributors": [
+      "Jakub Stauber"
+    ],
+    "ids": [
+      [
+        "source-work-id",
+        "560119"
+      ],
+      [
+        "isbn",
+        "978-1-78552-302-1"
+      ],
+      [
+        "isbn",
+        "978-1-78552-303-8"
+      ]
+    ],
+    "citation": "STAUBER, Jakub. Party Institutionalisation in the Czech Republic. In: HARMEL, Robert - SVÅSAND, Lars G.. Institutionalisation of Political Parties : Comparative Cases. 1st ed. London: ECPR Press / Rowman & Littlefield International, 2019, s. 215-238. ISBN 978-1-78552-302-1. \n"
+  },
+  {
+    "year": "2019",
+    "type": "public-speech",
+    "title": "Simulating Wars that have Never Happened : Comparing Counterfactual Wars between Members and Non-Members of the Security Community",
+    "journal": null,
+    "contributors": [
+      "Jan Kofroň",
+      "Jakub Stauber"
+    ],
+    "ids": [
+      [
+        "source-work-id",
+        "564595"
+      ]
+    ],
+    "citation": "KOFROŇ, Jan - STAUBER, Jakub. Simulating Wars that have Never Happened : Comparing Counterfactual Wars between Members and Non-Members of the Security Community. přednáška. Wroclaw, PL, 2019. \n"
+  },
+  {
+    "year": "2018",
+    "type": "public-speech",
+    "title": "Electoral Stabilisation of Political Parties as Assumption of Successful Institutionalization",
+    "journal": null,
+    "contributors": [
+      "Jakub Stauber"
+    ],
+    "ids": [
+      [
+        "source-work-id",
+        "560877"
+      ]
+    ],
+    "citation": "STAUBER, Jakub. Electoral Stabilisation of Political Parties as Assumption of Successful Institutionalization. přednáška. Brisbane, 2018. \n"
+  },
+  {
+    "year": "2018",
+    "type": "journal-article",
+    "title": "Online supporter and registered sympathiser as alternatives to a regular party member",
+    "journal": "East European Politics",
+    "contributors": [
+      "Tomáš Cirhan",
+      "Jakub Stauber"
+    ],
+    "ids": [
+      [
+        "source-work-id",
+        "550205"
+      ],
+      [
+        "doi",
+        "10.1080/21599165.2018.1532410"
+      ],
+      [
+        "eid",
+        "2-s2.0-85057202093"
+      ],
+      [
+        "wosuid",
+        "000457601600005"
+      ],
+      [
+        "issn",
+        "2159-9165"
+      ],
+      [
+        "issn",
+        "2159-9173"
+      ]
+    ],
+    "citation": "CIRHAN, Tomáš - STAUBER, Jakub. Online supporter and registered sympathiser as alternatives to a regular party member. East European Politics. 2018, 34(4), 458-482. ISSN 2159-9165. DOI 10.1080/21599165.2018.1532410. \n"
+  },
+  {
+    "year": "2018",
+    "type": "public-speech",
+    "title": "České politické strany a jejich kandidáti: proces výběru v teoretické a praktické rovině",
+    "journal": null,
+    "contributors": [
+      "Michel Perottino",
+      "Jakub Stauber",
+      "Daniel Šárovec"
+    ],
+    "ids": [
+      [
+        "source-work-id",
+        "545809"
+      ]
+    ],
+    "citation": "PEROTTINO, Michel - STAUBER, Jakub - ŠÁROVEC, Daniel. České politické strany a jejich kandidáti: proces výběru v teoretické a praktické rovině. přednáška. Praha, Česká republika, 2018. \n"
+  },
+  {
+    "year": "2017",
+    "type": "journal-article",
+    "title": "Institutionalization of Nationalized Party System: The Czech Case",
+    "journal": "ACTA POLITOLOGICA",
+    "contributors": [
+      "Jakub Stauber",
+      "Jakub Stauber"
+    ],
+    "ids": [
+      [
+        "doi",
+        "10.14712/1803-8220/12_2017"
+      ],
+      [
+        "issn",
+        "1803-8220"
+      ]
+    ],
+    "citation": "@article{Stauber_2017,doi = {10.14712/1803-8220/12_2017},url = {https://doi.org/10.14712%2F1803-8220%2F12_2017},year = 2017,month = {nov},publisher = {Charles University in Prague, Karolinum Press},volume = {9},number = {3},pages = {46},author = {Jakub Stauber and Jakub Stauber},title = {Institutionalization of Nationalized Party System: The Czech Case},journal = {{ACTA} {POLITOLOGICA}}}"
+  },
+  {
+    "year": "2017",
+    "type": "public-speech",
+    "title": "Changing Trends in Party Membership: The Story of ANO and VV in the Czech Republic",
+    "journal": null,
+    "contributors": [
+      "Jakub Stauber",
+      "Tomáš Cirhan"
+    ],
+    "ids": [
+      [
+        "source-work-id",
+        "527168"
+      ]
+    ],
+    "citation": "STAUBER, Jakub - CIRHAN, Tomáš. Changing Trends in Party Membership: The Story of ANO and VV in the Czech Republic. přednáška. Düsseldorf, 2017. \n"
+  },
+  {
+    "year": "2017",
+    "type": "journal-article",
+    "title": "Institutionalization of Nationalized Party System: The Czech Case",
+    "journal": "Acta Politologica",
+    "contributors": [
+      "Jakub Stauber"
+    ],
+    "ids": [
+      [
+        "source-work-id",
+        "532412"
+      ],
+      [
+        "eid",
+        "2-s2.0-85035064167"
+      ],
+      [
+        "issn",
+        "1804-1302"
+      ],
+      [
+        "issn",
+        "1803-8220"
+      ]
+    ],
+    "citation": "STAUBER, Jakub. Institutionalization of Nationalized Party System: The Czech Case. Acta Politologica. 2017, 9(3), 46-65. ISSN 1804-1302. \n"
+  },
+  {
+    "year": "2017",
+    "type": "public-speech",
+    "title": "Patterns of Party Institutionalization in the Czech Republic",
+    "journal": null,
+    "contributors": [
+      "Jakub Stauber"
+    ],
+    "ids": [
+      [
+        "source-work-id",
+        "527384"
+      ]
+    ],
+    "citation": "STAUBER, Jakub. Patterns of Party Institutionalization in the Czech Republic. přednáška. New Orleans, USA, 2017. \n"
+  },
+  {
+    "year": "2016",
+    "type": "public-speech",
+    "title": "Electoral Stabilisation of Political Parties as Assumption of Successful Institutionalization",
+    "journal": null,
+    "contributors": [
+      "Jakub Stauber"
+    ],
+    "ids": [
+      [
+        "source-work-id",
+        "513629"
+      ]
+    ],
+    "citation": "STAUBER, Jakub. Electoral Stabilisation of Political Parties as Assumption of Successful Institutionalization. přednáška. Tartu, 2016. \n"
+  },
+  {
+    "year": "2016",
+    "type": "public-speech",
+    "title": "Patterns of Party Institutionalization in the Czech Republic",
+    "journal": null,
+    "contributors": [
+      "Jakub Stauber"
+    ],
+    "ids": [
+      [
+        "source-work-id",
+        "512063"
+      ]
+    ],
+    "citation": "STAUBER, Jakub. Patterns of Party Institutionalization in the Czech Republic. přednáška. Pisa, 2016. \n"
+  },
+  {
+    "year": "2016",
+    "type": "public-speech",
+    "title": "Reconstruction of the State: Lobbying against political corruption in the Czech Republic",
+    "journal": null,
+    "contributors": [
+      "Jakub Stauber",
+      "Daniel Šárovec"
+    ],
+    "ids": [
+      [
+        "source-work-id",
+        "511531"
+      ]
+    ],
+    "citation": "STAUBER, Jakub - ŠÁROVEC, Daniel. Reconstruction of the State: Lobbying against political corruption in the Czech Republic. přednáška. [S.l.], 2016. \n"
+  },
+  {
+    "year": "2015",
+    "type": "public-speech",
+    "title": "Dynamics of Intra-Party Conflicts: Evidences from the Electoral Success of New Political Parties in the Czech Republic",
+    "journal": null,
+    "contributors": [
+      "Jakub Stauber"
+    ],
+    "ids": [
+      [
+        "source-work-id",
+        "500457"
+      ]
+    ],
+    "citation": "STAUBER, Jakub. Dynamics of Intra-Party Conflicts: Evidences from the Electoral Success of New Political Parties in the Czech Republic. přednáška. London, 2015. \n"
+  },
+  {
+    "year": "2015",
+    "type": "public-speech",
+    "title": "Organizace politických stran v České republice pohledem teorie institucionalizace",
+    "journal": null,
+    "contributors": [
+      "Jakub Stauber"
+    ],
+    "ids": [
+      [
+        "source-work-id",
+        "507967"
+      ]
+    ],
+    "citation": "STAUBER, Jakub. Organizace politických stran v České republice pohledem teorie institucionalizace. přednáška. Košice, 2015. \n"
+  },
+  {
+    "year": "2015",
+    "type": "journal-article",
+    "title": "Organizační vývoj nových politických stran v České republice pohledem teorie institucionalizace",
+    "journal": "Acta Politologica",
+    "contributors": [
+      "Jakub Stauber"
+    ],
+    "ids": [
+      [
+        "source-work-id",
+        "499771"
+      ],
+      [
+        "issn",
+        "1804-1302"
+      ],
+      [
+        "issn",
+        "1803-8220"
+      ]
+    ],
+    "citation": "STAUBER, Jakub. Organizační vývoj nových politických stran v České republice pohledem teorie institucionalizace. Acta Politologica. 2015, 7(2), 133-155. ISSN 1804-1302. \n"
+  },
+  {
+    "year": "2015",
+    "type": "journal-article",
+    "title": "Party Institutionalisation in the Czech Republic: Towards a New Measurement of the Theoretical Concept",
+    "journal": "Central European Political Studies Review",
+    "contributors": [
+      "Jakub Stauber"
+    ],
+    "ids": [
+      [
+        "source-work-id",
+        "511956"
+      ],
+      [
+        "doi",
+        "10.5817/CEPSR.2015.34.249"
+      ],
+      [
+        "issn",
+        "1212-7817"
+      ]
+    ],
+    "citation": "STAUBER, Jakub. Party Institutionalisation in the Czech Republic: Towards a New Measurement of the Theoretical Concept. Central European Political Studies Review. 2015, 17(3-4), 249-275. ISSN 1212-7817. DOI 10.5817/CEPSR.2015.34.249. \n"
+  },
+  {
+    "year": "2015",
+    "type": "public-speech",
+    "title": "Využití teorie institucionalizace při analýze organizačního vývoje nových politických stran",
+    "journal": null,
+    "contributors": [
+      "Jakub Stauber"
+    ],
+    "ids": [
+      [
+        "source-work-id",
+        "500459"
+      ]
+    ],
+    "citation": "STAUBER, Jakub. Využití teorie institucionalizace při analýze organizačního vývoje nových politických stran. přednáška. Praha, 2015. \n"
+  }
+]

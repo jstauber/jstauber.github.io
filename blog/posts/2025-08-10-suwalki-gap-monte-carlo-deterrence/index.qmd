@@ -1,0 +1,53 @@
+---
+title: "Don’t Count on the U.S.: Monte Carlo Modeling of Conventional Deterrence in the Suwałki Gap"
+description: "Interactive replication note for our European Security article (with Jan Kofroň): 500,000 Monte Carlo runs of Stephen Biddle’s formal force-employment model across Russian contract vs. conscript scenarios in northeastern Poland."
+author: "Jakub Stauber"
+date: "2025-08-10"
+categories: [European Security, NATO, Monte Carlo Simulation, Open Data]
+---
+
+What happens to European conventional deterrence if the United States is temporarily unable or unwilling to commit substantial ground reinforcements to Europe? In **[“Don’t count on the U.S.: can Russia achieve a rapid breakthrough in central Europe?”](https://doi.org/10.1080/09662839.2025.2523031)** (*European Security*, 35(1): 23–48, co-authored with **Jan Kofroň**; replication archive **[OSF: `10.17605/OSF.IO/BJ5M8`](https://osf.io/bj5m8/)**), we model the probability of a Russian breakthrough in **northeastern Poland (the Suwałki Gap)** by pairing **Stephen Biddle’s (2004) formal model of force employment** with a **250,000-draw Monte Carlo simulation** per scenario.
+
+## 1. Interactive Simulation Explorer (Figures 2 & 5 + Equipment Ledger)
+
+Use the controls below—computed directly from `pol_invasion_war_simulation_biddle.r` (`nsim = 250,000` per scenario, `seed = 2024`) and *The Military Balance 2024* equipment table—to inspect how **NATO defender troop strength ($B$)**, **defender force exposure ($f_e$)**, **forward defense depth ($d$)**, and **Russian conscript mobilization ($R$)** interact at **14** and **28 days**:
+
+{{< include ../../../_generated/biddle_note_widget.html >}}
+
+---
+
+## 2. Formal Model & Monte Carlo Parameterization
+
+Following Biddle (*Military Power*, 2004: 209–215) and our replication script `pol_invasion_war_simulation_biddle.r`, a campaign over theater frontage $w_{th} = 330\text{ km}$ and assault frontage $w_a \sim \text{Uniform}(3, 10)\text{ km}$ results in an operational **breakthrough** when the attacker’s territorial gain $G = \min(t, t^\star) \cdot V_a$ exceeds the depth of the defender’s prepared forward positions $d \in \{10, 15, 20, 25, 30\}\text{ km}$:
+
+$$
+t^\star = \begin{cases}
+\dfrac{r_0 - H b_0}{\Delta_r + H \Delta_b} & \text{if } \dfrac{r_0 - H b_0}{\Delta_r + H \Delta_b} < \dfrac{w_{th}}{V_r} \\[10pt]
+\dfrac{r_0 - H b_0 - H B f_r P_S}{\Delta_r} & \text{otherwise}
+\end{cases}
+$$
+
+where weapon-age indices $T_R = (\tau_R - 1900)/10$ and $T_B = (\tau_B - 1900)/10$ determine dyadic technological balance at the point of attack ($T_C = T_B^2 / T_R$) and on the flanks ($T_\rho = T_R^2 / T_B$), reserve survival $P_S = T_R^{-k_2 V_r}$, tactical halting power $H = k_1(1 - f_e)$, and attacker attrition per kilometer $C_a = k_7(1 - f_e) T_C b_0 (V_a + k_8)$.
+
+### Two Simulated Force-Generation Scenarios (`250,000` runs each)
+
+1. **Scenario 1 — Russian Contract / Professional Forces ($R = 120,000$):**
+   - **Defender strength:** $B \sim \text{Uniform}(50,000,\; 100,000)$ troops.
+   - **Weapon introduction dates:** $\tau_R \sim \text{Uniform}(1984, 1998)$ vs. $\tau_B \sim \text{Uniform}(1992, 2002)$.
+   - **Pooled breakthrough rate (Figure 1):** `16.5%` at Day 7 $\rightarrow$ `39.8%` at Day 14 $\rightarrow$ `50.8%` at Day 21 $\rightarrow$ `55.0%` at Day 28. When European NATO allies deploy $\ge 80,000$ troops (~10 allied combat brigades reinforcing Polish forces) with ideal tactical concealment ($f_e \le 0.235$), breakthrough risk drops sharply to `12.0%` at Day 14 and `21.6%` at Day 28 across all depths (and in the `95k` defender bin falls to `6.1%` at Day 14 for $d = 20\text{ km}$ and `8.8%` at Day 28 for $d = 30\text{ km}$).
+
+2. **Scenario 2 — Russia Mobilizes Conscripts ($R = 200,000$):**
+   - **Defender strength:** $B \sim \text{Uniform}(50,000,\; 150,000)$ troops; $\tau_R \sim \text{Uniform}(1980, 1995)$ (reflecting older reserve equipment).
+   - **Under-resourced NATO ($B < 100,000$, Figure 4 top):** Breakthrough probability reaches `32.9%` at Day 7, `72.2%` at Day 14, `85.5%` at Day 21, and `89.6%` at Day 28.
+   - **Reinforced European NATO ($B \ge 100,000$, Figure 4 bottom):** Breakthrough probability falls to `14.7%` at Day 7, `36.3%` at Day 14, `47.3%` at Day 21, and `51.6%` at Day 28—and drops further to `16.5%` at Day 14 and `27.8%` at Day 28 across all depths when European allies commit $\ge 120,000$ troops (~20 combat brigades alongside Poland) with ideal force exposure ($f_e \le 0.235$; `22.0%` pooled and `10.8%` at $d = 30\text{ km}$ in the `145k` bin).
+
+## 3. Policy & Force-Structure Implications
+
+Together with our NATO panel study on within-budget trade-offs ([*European Security*, 33(4): 665–689](https://doi.org/10.1080/09662839.2023.2293075)), the simulation findings underscore two concrete requirements for European NATO states:
+
+1. **Prompt Brigade-Scale Readiness & Reserves:** Partial U.S. retrenchment does not condemn Central Europe to a rapid Russian fait accompli *if* key European NATO allies modernize active and reserve brigades and deploy ~10 combat brigades (or ~20 if Russia commits conscripts) promptly to northeastern Poland.
+2. **Tactical Force Employment ($f_e$) & Prepared Depth ($d$):** Across every troop ratio, force exposure ($f_e$) and defensive depth ($d$) shift breakthrough probabilities by 25–45 percentage points—demonstrating that modern equipment ($\tau_B$) and troop numbers ($B$) cannot substitute for concealment, entrenchment, and reserve mobility ($V_r$).
+
+---
+
+*Replication R scripts (`pol_invasion_war_simulation_biddle.r`, `pol_invasion_war_simulation_analysis.r`) and *The Military Balance 2024* equipment spreadsheet are permanently archived at **[https://doi.org/10.17605/OSF.IO/BJ5M8](https://osf.io/bj5m8/)**. For related public commentary, see our March 2022 essay on ECPR’s **The Loop** ([“Why Russia’s invasion of Ukraine has struggled to achieve breakthrough”](https://theloop.ecpr.eu/why-russian-invasion-of-ukraine-has-struggled-to-achieve-breakthrough/)) and our 104-minute Czech-language podcast discussion on **Podcast 10:35** ([“Evropa v osamění: Ubráníme Suvalský koridor bez USA?”](https://www.youtube.com/watch?v=14vv4h56sWA), September 2025).*

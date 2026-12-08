@@ -1,0 +1,20 @@
+---
+title: "Page Not Found (404)"
+pagetitle: "404 — Page Not Found | Jakub Stauber"
+toc: false
+---
+
+```{=html}
+<div style="text-align:center; padding:3rem 1rem;">
+  <div style="font-size:3.2rem; font-weight:800; color:var(--js-primary); line-height:1;">404</div>
+  <h2 style="border:none; margin-top:0.5rem;">The page you requested could not be found.</h2>
+  <p style="color:var(--js-text-muted); max-width:500px; margin:0.5rem auto 1.5rem auto;">
+    It may have moved during a recent site update. Try using the site search in the top navigation bar or return to one of the main sections:
+  </p>
+  <div style="display:flex; justify-content:center; gap:0.65rem; flex-wrap:wrap;">
+    <a class="btn-academic btn-academic-primary" href="/index.html"><i class="bi bi-house"></i> Home</a>
+    <a class="btn-academic" href="/publications.html"><i class="bi bi-journal-richtext"></i> Publications</a>
+    <a class="btn-academic" href="/research.html"><i class="bi bi-globe2"></i> Research</a>
+  </div>
+</div>
+```

@@ -1,0 +1,16 @@
+---
+title: "Research Notes & Insights"
+pagetitle: "Research Notes & Blog — Jakub Stauber, Ph.D."
+description: "Short research briefs, methodological tutorials on NLP & LLMs in political science, and data notes on European security and party politics by Jakub Stauber."
+listing:
+  contents: posts
+  sort: "date desc"
+  type: default
+  categories: true
+  feed: true
+  fields: [date, title, description, categories, reading-time]
+page-layout: full
+toc: false
+---
+
+Short plain-language research summaries, open-data announcements, and methodological notes on **political parties**, **NLP/LLMs in social science**, and **European defense analysis**. Subscribe via [RSS](../blog/index.xml) to follow new posts.

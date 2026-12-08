@@ -1,0 +1,134 @@
+# Manual overrides & non-DOI book chapters / metadata merged by scripts/sync_publications.py
+# All entries verified against ORCID (0000-0002-5548-5178), CrossRef, OpenAlex, and OSF.
+overrides:
+  "10.1080/09662839.2025.2523031":
+    featured: true
+    replication_url: "https://doi.org/10.17605/OSF.IO/BJ5M8"
+    tags: ["European Security", "NATO & Defense", "Central Europe"]
+  "10.1177/14789299251410829":
+    featured: true
+    tags: ["Political Parties", "Polarization", "Panel Survey"]
+  "10.1080/21599165.2024.2370008":
+    featured: true
+    replication_url: "https://doi.org/10.6084/m9.figshare.c.6869284"
+    tags: ["Political Parties", "Party Organization", "Czechia"]
+  "10.1080/09662839.2023.2293075":
+    featured: true
+    replication_url: "https://doi.org/10.6084/m9.figshare.c.6729201.v1"
+    tags: ["NATO & Defense", "Panel Analysis", "Quantitative Methods"]
+  "10.1080/14782804.2021.1958201":
+    tags: ["European Security", "Military Expenditures"]
+  "10.1002/pa.2054":
+    tags: ["Anti-Corruption", "Lobbying", "Czechia"]
+  "10.1080/21599165.2018.1532410":
+    authors: ["Tomáš Cirhan", "Jakub Stauber"]
+    tags: ["Political Parties", "Party Membership"]
+  "10.17605/osf.io/2x9r3":
+    featured: true
+    category: "dataset"
+    venue: "Open Science Framework (OSF)"
+    download_url: "https://osf.io/2x9r3/"
+    tags: ["GLOWIN", "NLP & Media", "Open Data"]
+  "10.17605/osf.io/6j9ts":
+    featured: true
+    category: "dataset"
+    venue: "Open Science Framework (OSF)"
+    download_url: "https://osf.io/6j9ts/"
+    tags: ["UNGA Voting", "Foreign Policy", "Open Data"]
+  "10.31235/osf.io/9se5c_v1":
+    category: "working-paper"
+    venue: "SocArXiv Preprint"
+    tags: ["European Security", "Military Expenditures", "Preprint"]
+  "10.14712/1803-8220/12_2017":
+    venue: "Acta Politologica"
+    pages: "46–65"
+    abstract: ""
+    tags: ["Political Parties", "Institutionalization", "Czechia"]
+  "10.5817/cepsr.2015.34.249":
+    venue: "Středoevropské politické studie (CEPSR)"
+    tags: ["Political Parties", "Quantitative Methods", "Czechia"]
+
+manual_entries:
+  - id: "ring-et-al-2025-v4-ai-news-media"
+    title: "Artificial Intelligence–Based Analysis of News Media in the Visegrad Countries"
+    authors: ["Orsolya Ring", "Jakub Stauber", "V4 Crisis Communication Research Team"]
+    year: 2025
+    venue: "PolTextLab / International Visegrad Fund Interactive Dataset & Dashboard"
+    category: "dataset"
+    download_url: "http://v4dashboard.poltextlab.com/"
+    open_access: true
+    tags: ["NLP & Media", "Visegrad Four", "Open Data"]
+    abstract: "Interactive dataset and dashboard analyzing news media slant and crisis communication across the Visegrad countries using artificial intelligence and machine learning (International Visegrad Fund project 2024–2025)."
+
+  - id: "parizek-stauber-2024-global-media-dataset"
+    title: "The Global Media Visibility of States Dataset V1"
+    authors: ["Michal Parízek", "Jakub Stauber"]
+    year: 2024
+    venue: "Open Science Framework (OSF)"
+    category: "dataset"
+    doi: "10.17605/OSF.IO/2X9R3"
+    download_url: "https://osf.io/2x9r3/"
+    featured: true
+    tags: ["GLOWIN", "NLP & Media", "Open Data"]
+    abstract: "This is a dataset with estimates of the global visibility of states in online news media. It provides aggregate visibility scores for 147 states in the years 2018-2021. The underlying multilingual dataset of textual content of online news media consists of more than 3.4 million unique articles spanning more than 2200 different media outlets and 63 languages."
+
+  - id: "stauber-2026-activating-populist-attitudes-chapter"
+    title: "Activating populist attitudes in times of crisis: evidence from the Czech COVID-19 experience"
+    authors: ["Jakub Stauber"]
+    year: 2026
+    venue: "In: Guasti P and Zulianello M (eds) Understanding Populism: Between Myth and Reality. Prague: Karolinum Press"
+    pages: "285–287"
+    category: "chapter"
+    tags: ["Populism", "COVID-19", "Czechia"]
+
+  - id: "stauber-2021-koreny-politickeho-stranictvi-chapter"
+    title: "Kořeny politického stranictví v českých zemích"
+    authors: ["Jakub Stauber"]
+    year: 2021
+    venue: "In: Říchová B (ed) Historik mezi politology: životní úděl Jana P. Kučery. Prague: Karolinum Press"
+    pages: "67–79"
+    category: "chapter"
+    tags: ["Political Parties", "Czech Lands"]
+
+  - id: "stauber-2019-party-institutionalisation-chapter"
+    title: "Party Institutionalisation in the Czech Republic"
+    authors: ["Jakub Stauber"]
+    year: 2019
+    venue: "In: Harmel R and Svåsand LG (eds) Institutionalisation of Political Parties: Comparative Cases. London: ECPR Press"
+    pages: "215–238"
+    category: "chapter"
+    tags: ["Political Parties", "Institutionalization", "Czechia"]
+
+  - id: "stauber-2017-nationalized-party-system"
+    title: "Institutionalization of Nationalized Party System: The Czech Case"
+    authors: ["Jakub Stauber"]
+    year: 2017
+    venue: "Acta Politologica"
+    volume: "9"
+    issue: "3"
+    pages: "46–65"
+    category: "article"
+    tags: ["Political Parties", "Institutionalization", "Czechia"]
+
+  - id: "stauber-2015-organizacni-vyvoj"
+    title: "Organizační vývoj nových politických stran v České republice pohledem teorie institucionalizace"
+    authors: ["Jakub Stauber"]
+    year: 2015
+    venue: "Acta Politologica"
+    volume: "7"
+    issue: "2"
+    pages: "133–155"
+    category: "article"
+    tags: ["Political Parties", "Institutionalization", "Czechia"]
+
+  - id: "stauber-2015-party-institutionalisation-seps"
+    title: "Party Institutionalisation in the Czech Republic: Towards a New Measurement of the Theoretical Concept"
+    authors: ["Jakub Stauber"]
+    year: 2015
+    venue: "Středoevropské politické studie (CEPSR)"
+    volume: "17"
+    issue: "3-4"
+    pages: "249–275"
+    doi: "10.5817/CEPSR.2015.34.249"
+    category: "article"
+    tags: ["Political Parties", "Quantitative Methods", "Czechia"]

@@ -1,0 +1,78 @@
+---
+title: "Teaching & Supervision"
+pagetitle: "Teaching & Thesis Supervision — Jakub Stauber, Ph.D."
+description: "Courses taught and guaranteed by Mgr. Jakub Stauber, Ph.D. at the Faculty of Social Sciences, Charles University (FSV UK), including JPM097, JTM060, JPB262, and JPB032/JPB567."
+toc: false
+page-layout: full
+---
+
+```{=html}
+<div class="editorial-wrap">
+  <p class="hero-lead" style="margin-top:16px; margin-bottom:48px;">
+    At the <strong>Faculty of Social Sciences, Charles University (FSV UK)</strong>, I teach and guarantee courses in comparative Central European politics, empirical political analysis, quantitative social-science methods, and applications of AI and Large Language Models in political research.
+  </p>
+
+  <section class="editorial-section" aria-labelledby="sec-courses">
+    <div class="editorial-section-aside">
+      <span class="editorial-kicker">I · SIS Course Catalog</span>
+      <h2 id="sec-courses" class="editorial-section-title">Courses at <em>FSV UK</em></h2>
+      <p class="editorial-aside-note">
+        Verified Charles University Study Information System (<code>is.cuni.cz</code>) course codes and subjects.
+      </p>
+    </div>
+
+    <div class="editorial-ledger">
+      <article class="ledger-row">
+        <span class="ledger-num">01</span>
+        <div class="ledger-body">
+          <div class="ledger-meta">JPM097 · MASTER'S LECTURE &amp; SEMINAR · 6 ECTS · ENGLISH (WITH DOC. MICHAL PARÍZEK, PH.D.)</div>
+          <h3>AI, Large Language Models &amp; Applied Political Text Analysis</h3>
+          <p>Master's instruction including <em>AI and Large Language Models in the Study of Politics</em> (<code>JPM097</code>, <em>Umělá inteligence a rozsáhlé jazykové modely ve studiu politologie</em>) and <em>Navigating the Information Age: Political Text Analysis and Applied Machine Learning</em>, covering supervised machine learning, generative AI, and automated political discourse research.</p>
+        </div>
+      </article>
+
+      <article class="ledger-row">
+        <span class="ledger-num">02</span>
+        <div class="ledger-body">
+          <div class="ledger-meta">JTM060 · JPD063 · QUANTITATIVE METHODOLOGY &amp; TEXT ANALYSIS</div>
+          <h3>Quantitative Methods in Social Sciences &amp; Empirical Methodology</h3>
+          <p>Instruction in quantitative data analysis and research methodology across FSV UK programmes, including <em>Kvantitativní metody ve společenských vědách</em> (<code>JTM060</code>), <em>Metodologie v empiricko-analytické perspektivě II</em> (<code>JPD063</code>), and <em>Obsahová analýza textů ve společenských vědách</em> (Content Analysis of Texts in Social Sciences).</p>
+        </div>
+      </article>
+
+      <article class="ledger-row">
+        <span class="ledger-num">03</span>
+        <div class="ledger-body">
+          <div class="ledger-meta">JPB262 (GUARANTOR) · JPB359 · COMPARATIVE &amp; CZECH POLITICS</div>
+          <h3>Czech Political System &amp; Political Systems of Central Europe</h3>
+          <p>Course guarantor and lecturer for <em>Politické systémy střední Evropy</em> (<code>JPB262</code>), <em>Czech Political System</em>, and <em>Politické systémy zemí střední a východní Evropy</em> (<code>JPB359</code>), comparing democratic transitions, constitutional and institutional development, and party systems across Czechia, the Visegrád Four, the Baltic states, and Romania.</p>
+        </div>
+      </article>
+
+      <article class="ledger-row">
+        <span class="ledger-num">04</span>
+        <div class="ledger-body">
+          <div class="ledger-meta">JPB032 / JPB567 · JPB001–264 · JPM053–055</div>
+          <h3>Political Analysis &amp; Thesis Seminars</h3>
+          <p>Core undergraduate instruction in <em>Analýza politiky</em> (<code>JPB032</code> / <code>JPB567</code>), parliamentary coalition politics (<em>Koalice a koaliční vazby v parlamentních systémech</em>), and Bachelor's and Master's thesis research seminars (<code>JPB001</code>, <code>JPB263</code>, <code>JPB264</code>, <code>JPM053</code>–<code>JPM055</code>).</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="editorial-section" aria-labelledby="sec-supervision">
+    <div class="editorial-section-aside">
+      <span class="editorial-kicker">II · Supervision</span>
+      <h2 id="sec-supervision" class="editorial-section-title">Thesis <em>Advising</em></h2>
+      <p class="editorial-aside-note">
+        Office: Jinonice Campus, Building C, Room C513 (U Kříže 8, Prague 5).
+      </p>
+    </div>
+
+    <div>
+      <p>I supervise and review Bachelor's and Master's theses at the Institute of Political Studies (FSV UK) in Czech and English on <strong>political parties and party institutionalization</strong>, <strong>quantitative political analysis</strong>, <strong>computational text analysis (NLP / LLMs)</strong>, and <strong>European security and defense spending</strong>.</p>
+      <p>Students interested in thesis supervision may contact me at <a href="mailto:jakub.stauber@fsv.cuni.cz"><strong>jakub.stauber@fsv.cuni.cz</strong></a> with a short outline of their research question, data source, and proposed method.</p>
+    </div>
+  </section>
+</div>
+```

@@ -1,0 +1,113 @@
+# Appendix 1: Biddle's Formal Model of Capability
+
+## Initial Values and Constants (Biddle 2004: 209-210)
+
+$R$ = invader troop strength
+
+$B$ = defender troop strength
+
+$𝜏_R$ = weighted mean introduction date for invader's major weapon systems
+
+$𝜏_B$ = weighted mean introduction date for defenders's major weapon systems
+
+$d$ = depth of defender's forward positions
+
+$𝑓_r$ = fraction of defender's troops withheld in mobile reserve
+
+$𝑓_e$ = fraction of defender's forward garrison exposed
+
+$V_r$ = velocity of the defender’s rear-area reserve movements
+
+$V_a$ = velocity of the invader’s assault at the point of attack
+
+$w_a$ = invader's assault frontage
+
+$w_{th}$ = theater frontage overall
+
+$k_1$ = number of invaders one defender can halt when fully reinforced and fully concealed
+
+$k_2$ = fit parameter in equation (E.5) below
+
+$k_3$ = number of invaders needed to pin one defender in position away from point of attack
+
+$k_4$ = fit parameter in equation (E.7) below
+
+$k_5$ = invader off-axis casualties (personnel killed and wounded in action)
+
+$k_6$ = defender off-axis casualties (personnel killed and wounded in action)
+
+$k_7$ = fit parameter in equation (E.11) below
+
+$k_8$ = invader casualties per defender per day at zero assault velocity (personnel killed and wounded in action)
+
+$k_9$ = invader flank defenders required per kilometer of flank per defensive reserve soldier ($invader.personnel/defender.personnel*km$)
+
+## Initial Conditions (Biddle 2004: 211-213)
+
+Equations *E.1* and *E.2* below set the indices of weapons' age for an invader (red) and defender (blue).
+
+(E.1) $T_R = \frac{\tau_R - 1900}{10}$
+
+(E.2) $T_B = \frac{\tau_B - 1900}{10}$
+
+The model further accounts for a dyadic technological balance for engagements at the point of attack (*E.3*) and for engagements on the flanks (*E.4*).
+
+(E.3) $T_C = \frac{T_B^2}{T_R}$
+
+(E.4) $T_𝜌 = \frac{T_R^2}{T_B}$
+
+*E.5* below defines for the fraction of moving reserves that survive to reach their destination.
+
+(E.5) $P_S = T_R^{(-k_2 V_r)}$
+
+*E.6* below specifies the number of attackers one defender's soldier can stop.
+
+(E.6) $H=k_1(1-𝑓_e)$
+
+The model requires two kinds of troop densities. *E.7* counts density of flank defenders the invader requires to prevent a defensive counterattack from breaking through. *E.8* then operationalize the density of invader force needed to pin down the defender’s forward garrisons along the international border away from the point of attack.
+
+(E.7) $\rho_1 = \frac{k_9 B f_r P_S}{T^{k_4}_\rho}$
+
+(E.8) $\rho_2 = \frac{k_3 B (1-f_r)}{w_{th}}$
+
+Using the resulting value given by *E.8*, the equation *E.9* specifies the attacker's initial strength at the point of attack.
+
+(E.9) $r_0= R - \rho_2(w_{th} - w_a)$
+
+E.10 below defines initial strength of defender's troops.
+
+(E.10) $b_0= \frac{B(1 - f_r)}{w_{th} d}$
+
+E.11 below accounts for the attacker's casualties per km gained during the offensive.
+
+(E.11) $C_a = k_7 (1 - f_e) T_c b_0 (V_a + k_8)$
+
+## Theater Geometry (Biddle 2004: 210-211)
+
+![Figure A.1: Theater Geometry Proposed by Biddle (2004: 211).](images/biddle_map.png){fig-align="left" width="400"}
+
+## Dynamics (Biddle 2004: 213-215)
+
+Regarding the analysis of the dynamic part of the campaign, the first equation (*E.12*) in this part captures the change in invader strength at the point of attack. Given that, *E.13* counts the invader's actual strength in defined time point. Next two equations (*E.14* and *E.15*) do the same thing for the defnder's strength.
+
+(E.12) $\Delta_r = C_a V_a + 2 \rho_1 V_a$
+
+(E.13) $r_t = r_0 - \Delta_r t$
+
+(E.14) $\Delta_b =\begin{cases} \frac{B f_r V_r P_S}{w_{th}} & \text{for } 0 < t < \frac{w_{th}}{V_r} \\ 0 & \text{otherwise} \end{cases}$
+
+(E.15) $b_t = \begin{cases} b_0 + \Delta_b t \text{ for } 0 < t < \frac{w_{th}}{V_r}\\ b_0 + B f_r P_S \text{ for } t ≥ \frac{w_{th}}{V_r} \end{cases}$
+
+The concluding section then summarizes the results to compute, if the offensive has been halted by defender or the attacker achieved a breakthrough. Specifically, *E.17* calculates this critical time with two cases depending on the relationship between the time required for reinforcements to arrive and the time needed for the invader's strength to equal that of the defender's resistance. Based on this, the computation proceeds to calculation of territorial gain (*E.18*) and specifies the exact situation when the offensive operation has been successful, i.e. the invasion resulted in breakthrough of defender's lines. The two remaining equations (*E.20* and *E.21*) calculate expected number of casualties on both sides.
+
+(E.16) $t^⋆=t \text{, s.t.: } r_t = H b_t$
+
+(E.17) $t^*= \begin{cases} \frac{r_0 - H b_0}{\Delta_r + H \Delta_b} \text{ for } \frac{r_0 - H b_0}{\Delta_r + H \Delta_b} < \frac{w_{th}}{V_r}\\ \frac{r_0 - H b_0 - H B f_r P_S}{\Delta_r} \text{ for } \frac{r_0 - H b_0}{\Delta_r + H \Delta_b} ≥ \frac{w_{th}}{V_r} \end{cases}$
+
+(E.18) $G = t^⋆V_a$
+
+(E.19) $t^⋆ V_a > d$
+
+(E.20) $C_R = C_a G + k_5$
+
+(E.21) $C_B = b_0 G + (1 - P_S) \Delta_b t^⋆ + k_6$

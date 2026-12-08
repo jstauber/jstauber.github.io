@@ -1,24 +1,138 @@
 ---
-title: Research
+title: "Research Projects & Datasets"
+pagetitle: "Research Projects & Open Science — Jakub Stauber, Ph.D."
+description: "Research projects (GLOWIN, SYRI, AuthLIB, VITRI) and open-access OSF datasets by Jakub Stauber at Charles University."
+toc: false
+page-layout: full
 ---
 
-## Research Projects
+```{=html}
+<div class="editorial-wrap">
+  <p class="hero-lead" style="margin-top:16px; margin-bottom:48px;">
+    Research projects and open-science datasets on <strong>global flows of political information</strong>, <strong>systemic risks and crisis polarization</strong>, <strong>illiberal cooperation</strong>, and <strong>foreign-policy alignment</strong> at Charles University.
+  </p>
 
-### GLOWIN
+  <section class="editorial-section" aria-labelledby="sec-consortia">
+    <div class="editorial-section-aside">
+      <span class="editorial-kicker">I · Research Projects</span>
+      <h2 id="sec-consortia" class="editorial-section-title">Current <em>Projects</em></h2>
+      <p class="editorial-aside-note">
+        Project descriptions grounded in official consortium scopes at Charles University, Masaryk University, the Czech Academy of Sciences, and Horizon Europe.
+      </p>
+    </div>
 
-Global Flows of Political Information ([GLOWIN](https://glowin.cuni.cz/)) is a research project that creates the first map of the flows of political information across countries. This is a pioneering research agenda, as social sciences simply do not know the extent to which politically relevant information, as reported in mass media, travels across nations. GLOWIN opens the space for systematic exploration of this important dimension of globalization and international politics long unaddressed.
+    <div class="editorial-ledger">
+      <article class="ledger-row" id="glowin">
+        <span class="ledger-num">01</span>
+        <div class="ledger-body">
+          <div class="ledger-meta">CHARLES UNIVERSITY (PRIMUS PROGRAMME · PI: DOC. MICHAL PARÍZEK, PH.D.)</div>
+          <h3>GLOWIN — Global Flows of Political Information</h3>
+          <p>Global Flows of Political Information (<a href="https://glowin.cuni.cz/" target="_blank" rel="noopener">GLOWIN</a>) is a research project that creates the first map of the flows of political information across countries. As social sciences have lacked systematic measurements of the extent to which politically relevant information reported in mass media travels across nations, GLOWIN opens the space for empirical exploration of this dimension of globalization and international politics.</p>
+          <div class="pub-actions" style="margin-top:16px;">
+            <a class="pub-btn pub-btn-primary" href="https://glowin.cuni.cz/" target="_blank" rel="noopener">Project Website</a>
+            <a class="pub-btn" href="https://osf.io/2x9r3/" target="_blank" rel="noopener">OSF Dataset V1 (147 States)</a>
+          </div>
+        </div>
+      </article>
 
-### SYRI
+      <article class="ledger-row" id="authlib-syri">
+        <span class="ledger-num">02</span>
+        <div class="ledger-body">
+          <div class="ledger-meta">MASARYK UNIVERSITY · CHARLES UNIVERSITY · CZECH ACADEMY OF SCIENCES</div>
+          <h3>SYRI — National Institute for Research on Socioeconomic Impacts of Diseases and Systemic Risks</h3>
+          <p>The National Institute for Research on Socioeconomic Impacts of Diseases and Systemic Risks (<a href="https://www.syri.institute/" target="_blank" rel="noopener">SYRI</a>) is a virtual scientific hub bringing together experts from Masaryk University, Charles University, and institutes of the Czech Academy of Sciences. Social scientists focus on situations of risk and mitigation options for problems brought by sudden unexpected events such as the COVID-19 pandemic, the war in Ukraine, inflation, price increases, and climate change.</p>
+          <div class="pub-actions" style="margin-top:16px;">
+            <a class="pub-btn pub-btn-primary" href="https://www.syri.institute/" target="_blank" rel="noopener">SYRI Institute</a>
+            <a class="pub-btn" href="https://doi.org/10.1177/14789299251410829" target="_blank" rel="noopener">2026 PSR Panel Study</a>
+          </div>
+        </div>
+      </article>
 
-The National Institute for Research on Socioeconomic Impacts of Diseases and Systemic Risks ([SYRI](https://www.syri.institute/)) is a virtual scientific hub that brings together experts from Masaryk University, Charles University and institutes of the Czech Academy of Sciences.\
-Social scientists focus on research of situations of risk and mitigation options for reduction of problems brought by sudden unexpected events like the Covid-19 pandemic, the war in Ukraine, inflation, price increases, and climate change.
+      <article class="ledger-row">
+        <span class="ledger-num">03</span>
+        <div class="ledger-body">
+          <div class="ledger-meta">HORIZON EUROPE (2023–2025) · WP: INTERNATIONAL CO-OPERATION AND DIFFUSION · PI: PROF. MANUELA CAIANI</div>
+          <h3>AuthLIB — Neo-Authoritarianisms in Europe and the Liberal Democratic Response</h3>
+          <p>The “International co-operation and diffusion” work package within the <a href="https://www.authlib.eu/" target="_blank" rel="noopener">AuthLIB</a> project explores and maps co-operation among illiberal organizations, specifically the transnationalization and diffusion of illiberal political frames, networks, and strategies.</p>
+          <div class="pub-actions" style="margin-top:16px;">
+            <a class="pub-btn pub-btn-primary" href="https://www.authlib.eu/" target="_blank" rel="noopener">AuthLIB Website</a>
+          </div>
+        </div>
+      </article>
 
-### AuthLIB (WP: International co-operation and diffusion)
+      <article class="ledger-row">
+        <span class="ledger-num">04</span>
+        <div class="ledger-body">
+          <div class="ledger-meta">INTERNATIONAL VISEGRAD FUND (2024–2025) · PI: ORSOLYA RING, PH.D. (HUN-REN)</div>
+          <h3>Identifying News Slant in Crisis Communication Using Artificial Intelligence</h3>
+          <p>Cross-national computational media analysis developing AI and machine-learning pipelines to measure news slant and crisis framing across Visegrád Four news outlets, released publicly as the interactive dataset and platform <em>Artificial Intelligence–Based Analysis of News Media in the Visegrad Countries</em> (Ring et al., 2025).</p>
+          <div class="pub-actions" style="margin-top:16px;">
+            <a class="pub-btn pub-btn-primary" href="http://v4dashboard.poltextlab.com/" target="_blank" rel="noopener">V4 News Media AI Dashboard</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
 
-The “International co-operation and diffusion” work package within the ([AuthLIB](https://www.authlib.eu/)) project explores and maps theco-operation among illiberal organizations, specifically the transnationalization and diffusion of illiberal political frames, networks, and strategies.
+  <section class="editorial-section" aria-labelledby="sec-datasets">
+    <div class="editorial-section-aside">
+      <span class="editorial-kicker">II · Open Data</span>
+      <h2 id="sec-datasets" class="editorial-section-title">OSF <em>Datasets</em></h2>
+      <p class="editorial-aside-note">
+        Public datasets and replication scripts archived on the Open Science Framework (OSF) and Figshare.
+      </p>
+    </div>
 
-## Past Projects
+    <div class="editorial-ledger">
+      <article class="ledger-row">
+        <span class="ledger-num">26</span>
+        <div class="ledger-body">
+          <div class="ledger-meta">DOI: 10.17605/OSF.IO/6J9TS · JAKUB STAUBER (2026) · N = 4,238 COUNTRY-YEARS</div>
+          <h3>United Nations General Assembly Voting Alignment with the United States, 2004–2025</h3>
+          <p>Data and R replication code (<code>ideal_UNGA_251022.R</code>, <code>ideal_UNGA_2004_2025.csv</code>) estimating annual foreign-policy alignment of UN member states with the United States from UNGA roll-call voting records (2004–2025). For each year, a 1D ideal-point model is estimated via Bayesian IRT in the R package <code>pscl</code> (<code>pscl::ideal</code>) and centered on the U.S. position (<code>USA_geodist = |USA − D1|</code>), merged with NATO membership indicators.</p>
+        </div>
+        <a class="pub-btn pub-btn-primary" href="https://osf.io/6j9ts/" target="_blank" rel="noopener">OSF Repository</a>
+      </article>
 
-### VITRI
+      <article class="ledger-row">
+        <span class="ledger-num">25</span>
+        <div class="ledger-body">
+          <div class="ledger-meta">VISEGRAD FUND PLATFORM · ORSOLYA RING ET AL. (INCL. JAKUB STAUBER, 2025)</div>
+          <h3>Artificial Intelligence–Based Analysis of News Media in the Visegrad Countries</h3>
+          <p>Interactive cross-national media analysis platform and dataset tracking news slant and crisis communication across Czech, Hungarian, Polish, and Slovak online news outlets using machine learning and Large Language Models.</p>
+        </div>
+        <a class="pub-btn pub-btn-primary" href="http://v4dashboard.poltextlab.com/" target="_blank" rel="noopener">V4 Dashboard</a>
+      </article>
 
-The Center for the Transdisciplinary Research of Violence, Trauma and Justice ([VITRI](https://www.vitriresearchcenter.org/)) represents a hub for the study of collective violence, reconciliation, and transitional justice at the Charles University.
+      <article class="ledger-row">
+        <span class="ledger-num">24</span>
+        <div class="ledger-body">
+          <div class="ledger-meta">DOI: 10.17605/OSF.IO/2X9R3 · MICHAL PARÍZEK &amp; JAKUB STAUBER (2024) · N = 147 STATES</div>
+          <h3>The Global Media Visibility of States Dataset V1</h3>
+          <p>Cross-sectional aggregate estimates (<code>Global Media Visibility of States Dataset V1 - GLOWIN.csv</code>) of the global visibility of 147 states in online news media across 2018–2021, built from more than 3.4 million unique articles spanning over 2,200 media outlets and 63 languages. State reference counts combine dictionary techniques with supervised machine learning and generative AI, reported as unweighted averages across each of the other 146 audience states (<code>Visibility</code>, <code>VisibilityRank</code>, <code>Visibility_GlobalShare</code>).</p>
+        </div>
+        <a class="pub-btn pub-btn-primary" href="https://osf.io/2x9r3/" target="_blank" rel="noopener">OSF Repository</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="editorial-section" aria-labelledby="sec-past">
+    <div class="editorial-section-aside">
+      <span class="editorial-kicker">III · Past Projects</span>
+      <h2 id="sec-past" class="editorial-section-title">Past <em>Centers</em></h2>
+    </div>
+
+    <div class="editorial-ledger">
+      <article class="ledger-row">
+        <span class="ledger-num">—</span>
+        <div class="ledger-body">
+          <div class="ledger-meta">CHARLES UNIVERSITY</div>
+          <h3>VITRI — Center for the Transdisciplinary Research of Violence, Trauma and Justice</h3>
+          <p>The Center for the Transdisciplinary Research of Violence, Trauma and Justice (<a href="https://www.vitriresearchcenter.org/" target="_blank" rel="noopener">VITRI</a>) represents a hub for the study of collective violence, reconciliation, and transitional justice at Charles University.</p>
+        </div>
+        <a class="ledger-link" href="https://www.vitriresearchcenter.org/" target="_blank" rel="noopener">Archive &rarr;</a>
+      </article>
+    </div>
+  </section>
+</div>
+```

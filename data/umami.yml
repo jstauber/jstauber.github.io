@@ -1,0 +1,18 @@
+# Umami Cloud Analytics Configuration (Free Hobby Plan)
+# Plan limits optimized for: 1 website, 100,000 events/month, 6-month retention.
+#
+# Quick activation:
+#   1. Sign up free (Hobby plan) at https://cloud.umami.is/signup (EU region recommended for GDPR)
+#   2. Click "Add website" -> Name: "Jakub Stauber" -> Domain: "jstauber.github.io"
+#   3. Copy the Website ID (UUID) and run:
+#        python3 scripts/sync_umami.py --set-id YOUR-UUID-HERE && quarto render
+#      (or paste it into `website_id` below, or set `UMAMI_WEBSITE_ID` in GitHub Repo Variables).
+
+enabled: true
+plan: "hobby"
+script_url: "https://cloud.umami.is/script.js"
+website_id: "bc446604-0b1a-4065-b5ef-5770be96f341"
+domains: "jstauber.github.io"
+exclude_search: true
+exclude_hash: true
+track_academic_events: true

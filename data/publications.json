@@ -1,0 +1,518 @@
+{
+  "summary": {
+    "updated_at": "2026-12-08 08:20 UTC",
+    "orcid": "0000-0002-5548-5178",
+    "openalex_id": "https://openalex.org/A5004056923",
+    "total_publications": 17,
+    "peer_reviewed_articles": 10,
+    "total_citations": 135,
+    "h_index": 6,
+    "i10_index": 3,
+    "open_access_count": 11,
+    "total_works": 17
+  },
+  "publications": [
+    {
+      "title": "Activating populist attitudes in times of crisis: evidence from the Czech COVID-19 experience",
+      "year": 2026,
+      "venue": "In: Guasti P and Zulianello M (eds) Understanding Populism: Between Myth and Reality. Prague: Karolinum Press",
+      "doi": null,
+      "category": "chapter",
+      "source": "orcid",
+      "pages": "285–287",
+      "authors": [
+        "Jakub Stauber"
+      ],
+      "tags": [
+        "Populism",
+        "COVID-19",
+        "Czechia"
+      ],
+      "cited_by_count": 0,
+      "is_oa": false,
+      "featured": false,
+      "cite_key": "stauber2026activating",
+      "bibtex": "@incollection{stauber2026activating,\n  author = {Jakub Stauber},\n  title = {Activating populist attitudes in times of crisis: evidence from the Czech COVID-19 experience},\n  year = {2026},\n  booktitle = {In: Guasti P and Zulianello M (eds) Understanding Populism: Between Myth and Reality. Prague: Karolinum Press},\n  pages = {285--287},\n}"
+    },
+    {
+      "title": "Don’t count on the U.S.: can Russia achieve a rapid breakthrough in central Europe?",
+      "authors": [
+        "Jan Kofroň",
+        "Jakub Stauber"
+      ],
+      "year": 2026,
+      "venue": "European Security",
+      "volume": "35",
+      "issue": "1",
+      "pages": "23–48",
+      "doi": "10.1080/09662839.2025.2523031",
+      "oa_url": "https://www.tandfonline.com/doi/pdf/10.1080/09662839.2025.2523031",
+      "is_oa": true,
+      "cited_by_count": 2,
+      "abstract": "The 2022 Russian invasion of Ukraine has significantly worsened the European security outlook. Simultaneously, concerns are growing over the United States’ willingness to commit substantial forces to the defense of Europe. This raises a critical question: How robust would European defense against Russia be in the event of a temporary U.S. absence? The study models the likelihood of a Russian breakthrough in northeastern Poland (Suwalki Gap) under various scenarios defined by the numerical and technological capabilities of Russian and NATO forces. The analysis combines Biddle's formal model of force employment with a robust Monte Carlo simulation. The findings suggest that, depending on Russian willingness to use conscripts, if key European NATO members deploy approximately 10 combat brigades (20 if Russia uses conscripts) to Poland, a Russian breakthrough is unlikely. However, if key European states are slow or unwilling to act, the probability of a successful Russian breakthrough increases significantly. To ensure that partial U.S. retrenchment does not compromise European security, European NATO members must (i) strengthen and modernise their active and reserve forces and (ii) clearly communicate – both domestically and internationally – that any Russian incursion into NATO territory will be met with decisive force.",
+      "category": "article",
+      "openalex_id": "https://openalex.org/W4412013554",
+      "auto_topics": [
+        "European and Russian Geopolitical Military Strategies",
+        "European Politics and Security",
+        "Defense, Military, and Policy Studies"
+      ],
+      "featured": true,
+      "replication_url": "https://doi.org/10.17605/OSF.IO/BJ5M8",
+      "tags": [
+        "European Security",
+        "NATO & Defense",
+        "Central Europe"
+      ],
+      "cite_key": "kofro2026dont",
+      "bibtex": "@article{kofro2026dont,\n  author = {Jan Kofroň and Jakub Stauber},\n  title = {Don’t count on the U.S.: can Russia achieve a rapid breakthrough in central Europe?},\n  year = {2026},\n  journal = {European Security},\n  volume = {35},\n  number = {1},\n  pages = {23--48},\n  doi = {10.1080/09662839.2025.2523031},\n  url = {https://doi.org/10.1080/09662839.2025.2523031},\n}"
+    },
+    {
+      "title": "Geography, alliances, and European military spending after 2014 and 2022: a retest",
+      "authors": [
+        "Jan Kofroň",
+        "Jakub Stauber"
+      ],
+      "year": 2026,
+      "venue": "SocArXiv Preprint",
+      "volume": "",
+      "issue": "",
+      "pages": "",
+      "doi": "10.31235/osf.io/9se5c_v1",
+      "oa_url": "https://doi.org/10.31235/osf.io/9se5c_v1",
+      "is_oa": true,
+      "cited_by_count": 1,
+      "abstract": "Russia’s annexation of Crimea and its intervention in Donbas in 2014 fundamentally challenged assumptions about the stability of Europe’s post-Cold War security order and prompted renewed attention to conventional military threats. Previous research by the authors found that only about one-third of European states increased defense spending after 2014, and that physical distance from Russia was the only robust predictor of variation across countries. This paper reexamines those findings in light of Russia’s full-scale invasion of Ukraine in 2022, a more extensive and severe security shock. Using quantitative analysis, primarily OLS regression and supplementary robustness checks, the study compares changes in military expenditure as a share of GDP across European states after both 2014 and 2022 and examines whether the explanatory power of key variables remained stable across the two episodes. The results show that the 2022 invasion produced a much broader rise in defense spending than the 2014 shock, while confirming geographic distance (no matter how operationalized) from Russia as the most robust predictor of variation in national responses. Overall, the findings suggest that European threat perceptions remain strongly shaped by geography, even though we can argue that a consensus has emerged on the need to increase defense spending.",
+      "category": "working-paper",
+      "openalex_id": "https://openalex.org/W7149650870",
+      "auto_topics": [
+        "Defense, Military, and Policy Studies",
+        "European and Russian Geopolitical Military Strategies",
+        "European Politics and Security"
+      ],
+      "tags": [
+        "European Security",
+        "Military Expenditures",
+        "Preprint"
+      ],
+      "featured": false,
+      "cite_key": "kofro2026geography",
+      "bibtex": "@article{kofro2026geography,\n  author = {Jan Kofroň and Jakub Stauber},\n  title = {Geography, alliances, and European military spending after 2014 and 2022: a retest},\n  year = {2026},\n  journal = {SocArXiv Preprint},\n  doi = {10.31235/osf.io/9se5c_v1},\n  url = {https://doi.org/10.31235/osf.io/9se5c_v1},\n}"
+    },
+    {
+      "title": "Party Preferences as a Polarizing Factor During the COVID-19 crisis? The Evidence From Panel Survey",
+      "authors": [
+        "Tomáš Cirhan",
+        "Jakub Stauber"
+      ],
+      "year": 2026,
+      "venue": "Political Studies Review",
+      "volume": "24",
+      "issue": "4",
+      "pages": "663–684",
+      "doi": "10.1177/14789299251410829",
+      "oa_url": "https://doi.org/10.1177/14789299251410829",
+      "is_oa": true,
+      "cited_by_count": 1,
+      "abstract": "This article examines the impact of party preferences on societal polarization in Czechia during the COVID-19 pandemic, particularly in response to anti-pandemic measures. Using panel survey data collected throughout the pandemic, we assess how varying levels of stringency in safety measures influenced polarization within the population. The results show that polarization was most pronounced among a small group of voters supporting a radical right populist party, whose politicization and opposition to the measures intensified over time. Notably, when populist parties were part of the governing coalition, their voters demonstrated increased compliance with anti-pandemic measures. These findings underscore the complex interaction between party loyalty, ideological positions, and political context in shaping societal responses during crises, offering new insights into the dynamics of polarization under stress.",
+      "category": "article",
+      "openalex_id": "https://openalex.org/W7127051524",
+      "auto_topics": [
+        "Electoral Systems and Political Participation",
+        "Populism, Right-Wing Movements",
+        "Communication and COVID-19 Impact"
+      ],
+      "featured": true,
+      "tags": [
+        "Political Parties",
+        "Polarization",
+        "Panel Survey"
+      ],
+      "cite_key": "cirhan2026party",
+      "bibtex": "@article{cirhan2026party,\n  author = {Tomáš Cirhan and Jakub Stauber},\n  title = {Party Preferences as a Polarizing Factor During the COVID-19 crisis? The Evidence From Panel Survey},\n  year = {2026},\n  journal = {Political Studies Review},\n  volume = {24},\n  number = {4},\n  pages = {663--684},\n  doi = {10.1177/14789299251410829},\n  url = {https://doi.org/10.1177/14789299251410829},\n}"
+    },
+    {
+      "title": "United Nations General Assembly Voting Alignment with the United States, 2004-2025",
+      "authors": [
+        "Jakub Stauber"
+      ],
+      "year": 2026,
+      "venue": "Open Science Framework (OSF)",
+      "volume": "",
+      "issue": "",
+      "pages": "",
+      "doi": "10.17605/osf.io/6j9ts",
+      "oa_url": "https://osf.io/6j9ts",
+      "is_oa": true,
+      "cited_by_count": 0,
+      "abstract": "This repository contains data and code used to estimate annual foreign policy alignment of UN member states with the United States using roll-call voting records from the United Nations General Assembly (UNGA) between 2004 and 2025. For each year, a one-dimensional ideal point model is estimated from UNGA roll-call votes using the Bayesian Item Response Theory implementation in the R package pscl. Country ideal points are subsequently centered on the United States position, producing a measure of voting distance from the United States. Higher values indicate greater divergence from U.S. voting behavior in a given year. The repository includes the replication code, intermediate processing procedures, and the final country-year dataset containing ideal point estimates, distances from the United States, and NATO membership information.",
+      "category": "dataset",
+      "openalex_id": "https://openalex.org/W7172495054",
+      "auto_topics": [
+        "International Relations and Foreign Policy",
+        "Electoral Systems and Political Participation",
+        "Political Science Research and Education"
+      ],
+      "featured": true,
+      "download_url": "https://osf.io/6j9ts/",
+      "tags": [
+        "UNGA Voting",
+        "Foreign Policy",
+        "Open Data"
+      ],
+      "cite_key": "stauber2026united",
+      "bibtex": "@misc{stauber2026united,\n  author = {Jakub Stauber},\n  title = {United Nations General Assembly Voting Alignment with the United States, 2004-2025},\n  year = {2026},\n  howpublished = {Open Science Framework (OSF)},\n  doi = {10.17605/osf.io/6j9ts},\n  url = {https://doi.org/10.17605/osf.io/6j9ts},\n}"
+    },
+    {
+      "id": "ring-et-al-2025-v4-ai-news-media",
+      "cite_key": "ring2025artificial",
+      "title": "Artificial Intelligence–Based Analysis of News Media in the Visegrad Countries",
+      "authors": [
+        "Orsolya Ring",
+        "Jakub Stauber",
+        "V4 Crisis Communication Research Team"
+      ],
+      "year": 2025,
+      "venue": "PolTextLab / International Visegrad Fund Interactive Dataset & Dashboard",
+      "volume": "",
+      "issue": "",
+      "pages": "",
+      "doi": null,
+      "url": "http://v4dashboard.poltextlab.com/",
+      "download_url": "http://v4dashboard.poltextlab.com/",
+      "replication_url": "http://v4dashboard.poltextlab.com/",
+      "open_access": true,
+      "oa_url": "http://v4dashboard.poltextlab.com/",
+      "citations": 0,
+      "category": "dataset",
+      "featured": false,
+      "tags": [
+        "NLP & Media",
+        "Visegrad Four",
+        "Open Data"
+      ],
+      "abstract": "Interactive dataset and dashboard analyzing news media slant and crisis communication across the Visegrad countries using artificial intelligence and machine learning (International Visegrad Fund project 2024–2025).",
+      "bibtex": "@misc{ring2025artificial,\n  author = {Orsolya Ring and Jakub Stauber and V4 Crisis Communication Research Team},\n  title = {Artificial Intelligence–Based Analysis of News Media in the Visegrad Countries},\n  year = {2025},\n  howpublished = {PolTextLab / International Visegrad Fund Interactive Dataset & Dashboard},\n  url = {http://v4dashboard.poltextlab.com/},\n}"
+    },
+    {
+      "title": "Leader vs. the party dilemma: the case of a party rebirth in Czechia",
+      "authors": [
+        "Jakub Stauber",
+        "Tomáš Cirhan"
+      ],
+      "year": 2024,
+      "venue": "East European Politics",
+      "volume": "40",
+      "issue": "4",
+      "pages": "614–636",
+      "doi": "10.1080/21599165.2024.2370008",
+      "oa_url": "https://doi.org/10.1080/21599165.2024.2370008",
+      "is_oa": true,
+      "cited_by_count": 6,
+      "abstract": "Influential individuals gaining political weight at the expense of their parties are succeeding. Through case studies of two Czech parties, we explore the role of personalised party leadership. The puzzling set of events that occurred when SPD reestablished itself in response to the internal crisis in USVIT makes these parties worthy of attention. These parties are studied as part of a broader phenomenon of political personalisation. Our findings show how parties which represent cases of significant personalization operate and how personalisation changes their organisational setup and the behaviour of their voters.",
+      "category": "article",
+      "openalex_id": "https://openalex.org/W4400778337",
+      "auto_topics": [
+        "Electoral Systems and Political Participation",
+        "Political Theory and Democracy",
+        "Public Administration and Political Analysis"
+      ],
+      "featured": true,
+      "replication_url": "https://doi.org/10.6084/m9.figshare.c.6869284",
+      "tags": [
+        "Political Parties",
+        "Party Organization",
+        "Czechia"
+      ],
+      "cite_key": "stauber2024leader",
+      "bibtex": "@article{stauber2024leader,\n  author = {Jakub Stauber and Tomáš Cirhan},\n  title = {Leader vs. the party dilemma: the case of a party rebirth in Czechia},\n  year = {2024},\n  journal = {East European Politics},\n  volume = {40},\n  number = {4},\n  pages = {614--636},\n  doi = {10.1080/21599165.2024.2370008},\n  url = {https://doi.org/10.1080/21599165.2024.2370008},\n}"
+    },
+    {
+      "title": "Spending on personnel or equipment: panel analysis of military expenditures in the NATO countries 2005–2019",
+      "authors": [
+        "Jan Kofroň",
+        "Jakub Stauber"
+      ],
+      "year": 2024,
+      "venue": "European Security",
+      "volume": "33",
+      "issue": "4",
+      "pages": "665–689",
+      "doi": "10.1080/09662839.2023.2293075",
+      "oa_url": null,
+      "is_oa": false,
+      "cited_by_count": 11,
+      "abstract": "Defence effort is often discussed in terms of relative military spending – as % of GDP. The aggregate nature of this measure, however, hides important within-budget dynamics. Specifically, states have to make hard choices about distributing their spending among personnel and equipment expenditures. NATO has adopted a recommendation that 20% of the defence budget should go to equipment. Our paper contributes to the emerging literature on determinants of personnel vs. equipment share. We perform panel data regression on NATO countries between 2005 and 2019. Our results indicate that (i) equipment is more elastic to overall military expenditures than personnel, and (which is a novel contribution of our paper) (ii) that larger All-Volunteer Forces (AVF) create demands for increased personnel spending even well after the transitioning period, (iii) How mature is the AVF plays no role, while relative personnel costs is an important predictor. The second result yields especially important implications for the renewed policy debates on the limits of the AVF model in the context of European security.",
+      "category": "article",
+      "openalex_id": "https://openalex.org/W4391691563",
+      "auto_topics": [
+        "Defense, Military, and Policy Studies",
+        "Military and Defense Studies",
+        "European and Russian Geopolitical Military Strategies"
+      ],
+      "featured": true,
+      "replication_url": "https://doi.org/10.6084/m9.figshare.c.6729201.v1",
+      "tags": [
+        "NATO & Defense",
+        "Panel Analysis",
+        "Quantitative Methods"
+      ],
+      "cite_key": "kofro2024spending",
+      "bibtex": "@article{kofro2024spending,\n  author = {Jan Kofroň and Jakub Stauber},\n  title = {Spending on personnel or equipment: panel analysis of military expenditures in the NATO countries 2005–2019},\n  year = {2024},\n  journal = {European Security},\n  volume = {33},\n  number = {4},\n  pages = {665--689},\n  doi = {10.1080/09662839.2023.2293075},\n  url = {https://doi.org/10.1080/09662839.2023.2293075},\n}"
+    },
+    {
+      "title": "The Global Media Visibility of States Dataset V1",
+      "year": 2024,
+      "venue": "Open Science Framework (OSF)",
+      "doi": "10.17605/osf.io/2x9r3",
+      "category": "dataset",
+      "source": "orcid",
+      "abstract": "This is a dataset with estimates of the global visibility of states in online news media. It provides aggregate visibility scores for 147 states in the years 2018-2021. The underlying multilingual dataset of textual content of online news media consists of more than 3.4 million unique articles spanning more than 2200 different media outlets and 63 languages.",
+      "download_url": "https://osf.io/2x9r3/",
+      "authors": [
+        "Michal Parízek",
+        "Jakub Stauber"
+      ],
+      "featured": true,
+      "tags": [
+        "GLOWIN",
+        "NLP & Media",
+        "Open Data"
+      ],
+      "cited_by_count": 0,
+      "is_oa": true,
+      "cite_key": "parzek2024global",
+      "bibtex": "@misc{parzek2024global,\n  author = {Michal Parízek and Jakub Stauber},\n  title = {The Global Media Visibility of States Dataset V1},\n  year = {2024},\n  howpublished = {Open Science Framework (OSF)},\n  doi = {10.17605/osf.io/2x9r3},\n  url = {https://doi.org/10.17605/osf.io/2x9r3},\n}"
+    },
+    {
+      "title": "The impact of the Russo-Ukrainian conflict on military expenditures of European states: security alliances or geography?",
+      "authors": [
+        "Jan Kofroň",
+        "Jakub Stauber"
+      ],
+      "year": 2023,
+      "venue": "Journal of Contemporary European Studies",
+      "volume": "31",
+      "issue": "1",
+      "pages": "151–168",
+      "doi": "10.1080/14782804.2021.1958201",
+      "oa_url": null,
+      "is_oa": false,
+      "cited_by_count": 25,
+      "abstract": "The Russo-Ukrainian conflict has shaken the European post-Cold War security order. In response, European leaders started to talk about the need to strengthen the defense of European nations. This article quantitatively analyses changes in military expenditures of European states in the aftermath of the Russo-Ukrainian conflict. There are significant differences in changes in ME´s of European states, which however cannot be explained by freeriding within NATO, the relative power of individual states, within-state variables or by membership in the EU. Instead, our results indicate that it was the distance from Russia which drove changes. Interestingly, while traditional operationalization of distance based on fly distance from capital-to-capital showed strong explanatory power, our operationalization based on road distance fared even better. Our results indicate that even in the 21st century distance remains an important geopolitical factor.",
+      "category": "article",
+      "openalex_id": "https://openalex.org/W3191883328",
+      "auto_topics": [
+        "Defense, Military, and Policy Studies",
+        "European and Russian Geopolitical Military Strategies",
+        "European Politics and Security"
+      ],
+      "tags": [
+        "European Security",
+        "Military Expenditures"
+      ],
+      "featured": false,
+      "cite_key": "kofro2023impact",
+      "bibtex": "@article{kofro2023impact,\n  author = {Jan Kofroň and Jakub Stauber},\n  title = {The impact of the Russo-Ukrainian conflict on military expenditures of European states: security alliances or geography?},\n  year = {2023},\n  journal = {Journal of Contemporary European Studies},\n  volume = {31},\n  number = {1},\n  pages = {151--168},\n  doi = {10.1080/14782804.2021.1958201},\n  url = {https://doi.org/10.1080/14782804.2021.1958201},\n}"
+    },
+    {
+      "id": "stauber-2021-koreny-politickeho-stranictvi-chapter",
+      "title": "Kořeny politického stranictví v českých zemích",
+      "authors": [
+        "Jakub Stauber"
+      ],
+      "year": 2021,
+      "venue": "In: Říchová B (ed) Historik mezi politology: životní úděl Jana P. Kučery. Prague: Karolinum Press",
+      "pages": "67–79",
+      "category": "chapter",
+      "tags": [
+        "Political Parties",
+        "Czech Lands"
+      ],
+      "cited_by_count": 0,
+      "is_oa": false,
+      "featured": false,
+      "cite_key": "stauber2021koeny",
+      "bibtex": "@incollection{stauber2021koeny,\n  author = {Jakub Stauber},\n  title = {Kořeny politického stranictví v českých zemích},\n  year = {2021},\n  booktitle = {In: Říchová B (ed) Historik mezi politology: životní úděl Jana P. Kučery. Prague: Karolinum Press},\n  pages = {67--79},\n}"
+    },
+    {
+      "title": "Reconstruction of the state: Lobbying against political corruption in the Czech Republic",
+      "authors": [
+        "Michel Perottino",
+        "Jakub Stauber",
+        "Daniel Šárovec"
+      ],
+      "year": 2020,
+      "venue": "Journal of Public Affairs",
+      "volume": "20",
+      "issue": "1",
+      "pages": "e2054",
+      "doi": "10.1002/pa.2054",
+      "oa_url": null,
+      "is_oa": false,
+      "cited_by_count": 9,
+      "abstract": "High level of distrust in political elites accompanied with a strong perception of corruption in Czech Republic has led to an increase of several anti‐corruption nongovernmental organisations' activities. About 18 organisations have created in 2013 an open coalition and established a project called “Reconstruction of the State” (Rekonstrukce státu). This project is oriented towards political parties and political elites to lead them to adopt nine anti‐corruption legislative proposals. This paper analyses how the project operates in its formal and informal aspects, which communication means are preferred and how the lobbyists interact with the politicians and political parties. Apart from the analysis of publicly available pieces of information from the project's website and official printed materials, semistructured interviews with activists and field research were performed. It can be seen that Reconstruction of the state has been most successful regarding agenda‐setting, but in the context of the legislative process, it has to face many obstacles either from legislators themselves or competitors with different goals.",
+      "category": "article",
+      "openalex_id": "https://openalex.org/W2992002527",
+      "auto_topics": [
+        "Corruption and Economic Development",
+        "Political Influence and Corporate Strategies",
+        "Political Theory and Democracy"
+      ],
+      "tags": [
+        "Anti-Corruption",
+        "Lobbying",
+        "Czechia"
+      ],
+      "featured": false,
+      "cite_key": "perottino2020reconstruction",
+      "bibtex": "@article{perottino2020reconstruction,\n  author = {Michel Perottino and Jakub Stauber and Daniel Šárovec},\n  title = {Reconstruction of the state: Lobbying against political corruption in the Czech Republic},\n  year = {2020},\n  journal = {Journal of Public Affairs},\n  volume = {20},\n  number = {1},\n  pages = {e2054},\n  doi = {10.1002/pa.2054},\n  url = {https://doi.org/10.1002/pa.2054},\n}"
+    },
+    {
+      "title": "Party Institutionalisation in the Czech Republic",
+      "year": 2019,
+      "venue": "In: Harmel R and Svåsand LG (eds) Institutionalisation of Political Parties: Comparative Cases. London: ECPR Press",
+      "doi": null,
+      "category": "chapter",
+      "source": "orcid",
+      "pages": "215–238",
+      "authors": [
+        "Jakub Stauber"
+      ],
+      "tags": [
+        "Political Parties",
+        "Institutionalization",
+        "Czechia"
+      ],
+      "cited_by_count": 0,
+      "is_oa": false,
+      "featured": false,
+      "cite_key": "stauber2019party",
+      "bibtex": "@incollection{stauber2019party,\n  author = {Jakub Stauber},\n  title = {Party Institutionalisation in the Czech Republic},\n  year = {2019},\n  booktitle = {In: Harmel R and Svåsand LG (eds) Institutionalisation of Political Parties: Comparative Cases. London: ECPR Press},\n  pages = {215--238},\n}"
+    },
+    {
+      "title": "Online supporter and registered sympathiser as alternatives to a regular party member",
+      "authors": [
+        "Tomáš Cirhan",
+        "Jakub Stauber"
+      ],
+      "year": 2018,
+      "venue": "East European Politics",
+      "volume": "34",
+      "issue": "4",
+      "pages": "458–482",
+      "doi": "10.1080/21599165.2018.1532410",
+      "oa_url": "https://www.tandfonline.com/doi/pdf/10.1080/21599165.2018.1532410?needAccess=true",
+      "is_oa": true,
+      "cited_by_count": 57,
+      "abstract": "New nearly member-less entrepreneurial parties formed in a top-down fashion are often electorally successful, which is possible within a wider environment, where members are not necessary for their existence and success. We analyse such parties’ membership strategies in detail in the two cases Czech VV and ANO, aiming to explain the mechanisms and logic behind their and other parties’ similar membership strategies. Our primary data indicate that full party members are not important for the studied parties electorally or financially. Secondly, the data demonstrate these parties’ preference for alternative party members – registered sympathisers and online supporters over full members, whose recruitment is highly restricted. We argue that such an organisational strategy is intentionally used to limit the impact of members on the internal functioning of parties.",
+      "category": "article",
+      "openalex_id": "https://openalex.org/W2900827978",
+      "auto_topics": [
+        "Electoral Systems and Political Participation",
+        "Populism, Right-Wing Movements",
+        "Social Media and Politics"
+      ],
+      "tags": [
+        "Political Parties",
+        "Party Membership"
+      ],
+      "featured": false,
+      "cite_key": "cirhan2018online",
+      "bibtex": "@article{cirhan2018online,\n  author = {Tomáš Cirhan and Jakub Stauber},\n  title = {Online supporter and registered sympathiser as alternatives to a regular party member},\n  year = {2018},\n  journal = {East European Politics},\n  volume = {34},\n  number = {4},\n  pages = {458--482},\n  doi = {10.1080/21599165.2018.1532410},\n  url = {https://doi.org/10.1080/21599165.2018.1532410},\n}"
+    },
+    {
+      "title": "Institutionalization of Nationalized Party System: The Czech Case",
+      "authors": [
+        "Jakub Stauber"
+      ],
+      "year": 2017,
+      "venue": "Acta Politologica",
+      "volume": "9",
+      "issue": "3",
+      "pages": "46–65",
+      "doi": "10.14712/1803-8220/12_2017",
+      "oa_url": "https://doi.org/10.14712/1803-8220/12_2017",
+      "is_oa": true,
+      "cited_by_count": 8,
+      "abstract": "",
+      "category": "article",
+      "openalex_id": "https://openalex.org/W3093665770",
+      "auto_topics": [
+        "Electoral Systems and Political Participation",
+        "Eastern European Communism and Reforms",
+        "Political Theory and Democracy"
+      ],
+      "tags": [
+        "Political Parties",
+        "Institutionalization",
+        "Czechia"
+      ],
+      "featured": false,
+      "cite_key": "stauber2017institutionalization",
+      "bibtex": "@article{stauber2017institutionalization,\n  author = {Jakub Stauber},\n  title = {Institutionalization of Nationalized Party System: The Czech Case},\n  year = {2017},\n  journal = {Acta Politologica},\n  volume = {9},\n  number = {3},\n  pages = {46--65},\n  doi = {10.14712/1803-8220/12_2017},\n  url = {https://doi.org/10.14712/1803-8220/12_2017},\n}"
+    },
+    {
+      "title": "Organizační vývoj nových politických stran v České republice pohledem teorie institucionalizace",
+      "authors": [
+        "Jakub Stauber"
+      ],
+      "year": 2015,
+      "venue": "Acta Politologica",
+      "volume": "7",
+      "issue": "2",
+      "pages": "133–155",
+      "doi": null,
+      "oa_url": null,
+      "is_oa": false,
+      "cited_by_count": 9,
+      "abstract": "",
+      "category": "article",
+      "openalex_id": "https://openalex.org/W2620167233",
+      "auto_topics": [
+        "Electoral Systems and Political Participation",
+        "Political Theory and Democracy",
+        "Management and Organizational Studies"
+      ],
+      "tags": [
+        "Political Parties",
+        "Institutionalization",
+        "Czechia"
+      ],
+      "featured": false,
+      "cite_key": "stauber2015organizan",
+      "bibtex": "@article{stauber2015organizan,\n  author = {Jakub Stauber},\n  title = {Organizační vývoj nových politických stran v České republice pohledem teorie institucionalizace},\n  year = {2015},\n  journal = {Acta Politologica},\n  volume = {7},\n  number = {2},\n  pages = {133--155},\n}"
+    },
+    {
+      "title": "Party Institutionalisation in the Czech Republic: Towards a New Measurement of the Theoretical Concept",
+      "authors": [
+        "Jakub Stauber"
+      ],
+      "year": 2015,
+      "venue": "Středoevropské politické studie (CEPSR)",
+      "volume": "17",
+      "issue": "3-4",
+      "pages": "249–275",
+      "doi": "10.5817/cepsr.2015.34.249",
+      "oa_url": "https://journals.muni.cz/cepsr/article/download/5340/4426",
+      "is_oa": true,
+      "cited_by_count": 3,
+      "abstract": "The overall stability of the party system is usually studied on the basis of system-level aggregates such as electoral volatility or the effective number of political parties. Such an approach can be problematic, because it primarily measures just one dimension of stability, which is defined as the stability of electoral support. The article argues that this external dimension of stability should be further analysed in the context of the development of intra-party structures. The institutionalisation theory includes both dimensions, so it is capable of interpreting complex relations between them. Based on empirical data, the article systematically compares nine relevant political parties in the Czech Republic to better understand differences in the stabilisation of different types of party organisations in the context of party system changes in recent years.",
+      "category": "article",
+      "openalex_id": "https://openalex.org/W2528349712",
+      "auto_topics": [
+        "Electoral Systems and Political Participation",
+        "Political Theory and Democracy",
+        "Political Science Research and Education"
+      ],
+      "tags": [
+        "Political Parties",
+        "Quantitative Methods",
+        "Czechia"
+      ],
+      "featured": false,
+      "cite_key": "stauber2015party",
+      "bibtex": "@article{stauber2015party,\n  author = {Jakub Stauber},\n  title = {Party Institutionalisation in the Czech Republic: Towards a New Measurement of the Theoretical Concept},\n  year = {2015},\n  journal = {Středoevropské politické studie (CEPSR)},\n  volume = {17},\n  number = {3-4},\n  pages = {249--275},\n  doi = {10.5817/cepsr.2015.34.249},\n  url = {https://doi.org/10.5817/cepsr.2015.34.249},\n}"
+    }
+  ]
+}
