@@ -811,7 +811,7 @@ def generate_html_fragments(catalog: dict[str, Any]) -> None:
         "@context": "https://schema.org",
         "@type": "CollectionPage",
         "name": "Publications — Jakub Stauber",
-        "url": "https://jstauber.github.io/publications.html",
+        "url": "https://jakubstauber.com/publications.html",
         "about": {
             "@type": "Person",
             "name": "Jakub Stauber",

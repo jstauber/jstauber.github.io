@@ -6,6 +6,7 @@ project:
     - "blog/**/*.qmd"
     - "!data/**"
   resources:
+    - CNAME
     - references.bib
     - robots.txt
     - assets/logo-v3.svg
@@ -16,7 +17,7 @@ project:
 
 website:
   title: "Jakub Stauber"
-  site-url: "https://jstauber.github.io"
+  site-url: "https://jakubstauber.com"
   repo-url: "https://github.com/jstauber/jstauber.github.io"
   description: "Mgr. Jakub Stauber, Ph.D. — Assistant Professor of Political Science at Charles University (IPS FSV UK). Research on political parties, quantitative methods, NLP/LLMs, and European security."
   favicon: assets/favicon.svg

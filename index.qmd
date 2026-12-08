@@ -180,7 +180,7 @@ page-layout: full
         Television studio broadcasts (ČT24, Studio 6), podcasts (Podcast 10:35), and political-science commentary (including ECPR’s <em>The Loop</em>) tracked in Czech and international media.
       </p>
       <p style="margin-top:24px;">
-        <a class="btn-academic" href="media.html">All Appearances (13) &rarr;</a>
+        <a class="btn-academic" href="media.html">All Appearances &rarr;</a>
       </p>
     </div>
 

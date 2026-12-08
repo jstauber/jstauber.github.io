@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://jstauber.github.io/sitemap.xml
+Sitemap: https://jakubstauber.com/sitemap.xml
