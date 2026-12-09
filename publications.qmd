@@ -9,12 +9,10 @@ include-in-header: _generated/scholar_meta.html
 
 ```{=html}
 <div class="editorial-wrap">
-  <p class="hero-lead" style="margin-top:16px; margin-bottom:32px;">
-    Complete bibliography of peer-reviewed articles, book chapters, open-access datasets, and working papers—automatically synchronized weekly from <strong>ORCID</strong>, <strong>OpenAlex</strong>, and <strong>CrossRef</strong>.
+  <p class="hero-lead" style="margin-top:16px; margin-bottom:24px;">
+    Peer-reviewed articles, book chapters, open-access datasets, and preprints — synced weekly from ORCID, OpenAlex, and CrossRef.
   </p>
 ```
-
-{{< include _generated/metrics_bar.html >}}
 
 {{< include _generated/publications_list.html >}}
 

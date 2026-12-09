@@ -289,15 +289,14 @@ document.addEventListener("DOMContentLoaded", function () {{
 """
     (GEN_DIR / "media_list.html").write_text(media_page_html, encoding="utf-8")
 
-    # Compact recent 4 appearances for Homepage
+    # Compact recent 3 appearances for Homepage (one-line ledger; full topics on media.html)
     recent_rows = []
-    for it in items[:4]:
+    for it in items[:3]:
         recent_rows.append(
             f'<div class="news-item">'
             f'<span class="news-date">{html.escape(it["date"])}</span>'
             f'<span class="news-text"><strong>{html.escape(it["outlet"])}:</strong> '
-            f'<a href="{html.escape(it["url"])}" target="_blank" rel="noopener">{html.escape(it["title"])}</a> — '
-            f'<span style="color:var(--color-ink-muted);">{html.escape(it["topic"])}</span></span>'
+            f'<a href="{html.escape(it["url"])}" target="_blank" rel="noopener">{html.escape(it["title"])}</a></span>'
             f"</div>"
         )
     recent_html = "```{=html}\n<div class=\"news-list\">\n" + "\n".join(recent_rows) + "\n</div>\n```\n"

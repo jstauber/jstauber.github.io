@@ -24,18 +24,13 @@ page-layout: full
       <h1 class="hero-name">Jakub Stauber, <span class="degree-light">Ph.D.</span></h1>
 
       <p class="hero-lead">
-        Assistant Professor at the Institute of Political Studies, Charles University. My research focuses on <strong>political parties &amp; institutionalization</strong>, <strong>quantitative methods</strong>, <strong>natural language processing</strong>, and <strong>European defense &amp; security spending</strong>.
+        Assistant Professor at the Institute of Political Studies, Charles University. Researching <strong>political parties &amp; institutionalization</strong>, <strong>quantitative methods &amp; NLP</strong>, and <strong>European defense &amp; security</strong>.
       </p>
-
-      <div class="hero-stream-row" aria-live="polite">
-        <span id="hero-stream-text">GLOWIN DATASET V1 (OSF 2X9R3): 147 STATES · &gt;3.4M ARTICLES · &gt;2,200 OUTLETS · 63 LANGUAGES</span><span class="hero-cursor"></span>
-      </div>
 
       <div class="hero-actions">
         <a class="btn-academic btn-academic-primary" href="publications.html">Publications &amp; BibTeX</a>
         <a class="btn-academic" href="#empirical-sandbox">Empirical Data Lab</a>
         <a class="btn-academic" href="cv.html">Curriculum Vitae</a>
-        <a class="btn-academic" href="https://scholar.google.com/citations?user=RZ_TSfwAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>
       </div>
     </div>
 
@@ -50,10 +45,6 @@ page-layout: full
         <div class="colophon-row">
           <span class="colophon-label">ORCID</span>
           <a href="https://orcid.org/0000-0002-5548-5178" target="_blank" rel="noopener">0000-0002-5548-5178</a>
-        </div>
-        <div class="colophon-row">
-          <span class="colophon-label">CONSORTIA</span>
-          <span>GLOWIN · SYRI · AuthLIB</span>
         </div>
         <div class="colophon-row">
           <span class="colophon-label">WIKIPEDIA</span>
@@ -87,9 +78,9 @@ page-layout: full
       <article class="ledger-row">
         <span class="ledger-num">01</span>
         <div class="ledger-body">
-          <div class="ledger-meta">COMPARATIVE POLITICS · PARTY ORGANIZATION &amp; POLARIZATION</div>
+          <div class="ledger-meta">COMPARATIVE POLITICS · SYRI &amp; AUTHLIB</div>
           <h3>Political Parties, Personalization &amp; Crisis Polarization</h3>
-          <p>Studying party institutionalization in Czechia, top-down entrepreneurial parties relying on registered sympathizers and online supporters over traditional members, personalized party rebirth, and panel-survey evidence on how party preferences shape societal polarization during the COVID-19 crisis.</p>
+          <p>Party institutionalization, entrepreneurial party organizations, leader personalization, and panel-survey evidence on partisan polarization during crises.</p>
         </div>
         <a class="ledger-link" href="research.html#authlib-syri">Projects &rarr;</a>
       </article>
@@ -99,7 +90,7 @@ page-layout: full
         <div class="ledger-body">
           <div class="ledger-meta">COMPUTATIONAL SOCIAL SCIENCE · GLOWIN</div>
           <h3>NLP, Machine Learning &amp; Global Information Flows</h3>
-          <p>Estimating cross-national media visibility across 147 states (2018–2021 aggregate) from a multilingual corpus of more than 3.4 million unique online news articles spanning over 2,200 media outlets in 63 languages, combining dictionary methods, supervised machine learning, and generative AI.</p>
+          <p>Measuring cross-national media visibility across 147 states (&gt;3.4M articles, 63 languages) using supervised machine learning and Large Language Models.</p>
         </div>
         <a class="ledger-link" href="research.html#glowin">GLOWIN Data &rarr;</a>
       </article>
@@ -108,8 +99,8 @@ page-layout: full
         <span class="ledger-num">03</span>
         <div class="ledger-body">
           <div class="ledger-meta">QUANTITATIVE SECURITY · NATO &amp; UNGA</div>
-          <h3>European Defense Spending &amp; Foreign-Policy Alignment</h3>
-          <p>Analyzing geographic distance from Russia as a predictor of post-2014 and post-2022 European defense budgets, panel regressions of NATO personnel-versus-equipment shares (2005–2019), Monte Carlo simulations of Suwałki Gap deterrence scenarios, and 1D Bayesian IRT ideal-point scaling of UN General Assembly votes (2004–2025).</p>
+          <h3>European Defense Spending &amp; Deterrence Modeling</h3>
+          <p>Panel models of European and NATO defense budgets, Monte Carlo simulations of Suwałki Gap deterrence, and Bayesian IRT scaling of UNGA voting alignment.</p>
         </div>
         <a class="ledger-link" href="publications.html">Studies &rarr;</a>
       </article>
@@ -122,7 +113,10 @@ page-layout: full
       <span class="editorial-kicker">II · Verified OSF Data</span>
       <h2 id="sec-datalab" class="editorial-section-title">Empirical <em>Datasets</em></h2>
       <p class="editorial-aside-note">
-        Generated directly from raw OSF CSV files via <code>scripts/build_empirical_viz_data.py</code> with SHA-256 verification. Panel data is plotted longitudinally; cross-sectional data is plotted by rank and share.
+        Built directly from raw OSF replication archives with SHA-256 verification.
+      </p>
+      <p style="margin-top:20px;">
+        <a class="btn-academic" href="blog/posts/2025-08-10-suwalki-gap-monte-carlo-deterrence/index.html">Simulation Note &rarr;</a>
       </p>
     </div>
 
@@ -177,7 +171,7 @@ page-layout: full
       <span class="editorial-kicker">IV · Public Presence</span>
       <h2 id="sec-media-home" class="editorial-section-title">Media &amp; <em>Press</em></h2>
       <p class="editorial-aside-note">
-        Television studio broadcasts (ČT24, Studio 6), podcasts (Podcast 10:35), and political-science commentary (including ECPR’s <em>The Loop</em>) tracked in Czech and international media.
+        Broadcast interviews (ČT24, Studio 6), podcasts (Podcast 10:35), and commentary (ECPR <em>The Loop</em>).
       </p>
       <p style="margin-top:24px;">
         <a class="btn-academic" href="media.html">All Appearances &rarr;</a>
@@ -193,53 +187,18 @@ page-layout: full
     </div>
   </section>
 
-  <!-- SECTION V: VERIFIED CHRONOLOGICAL DISPATCHES & MEDIA INQUIRIES -->
-  <section class="editorial-section" aria-labelledby="sec-dispatches">
-    <div class="editorial-section-aside">
-      <span class="editorial-kicker">V · Dispatches</span>
-      <h2 id="sec-dispatches" class="editorial-section-title">Recent <em>Releases</em></h2>
-      <p class="editorial-aside-note">
-        Verified journal publications, book chapters, OSF datasets, and university teaching at FSV UK.
-      </p>
-    </div>
-
+  <!-- CLOSING CONTACT & INQUIRIES BAR -->
+  <div class="editorial-dispatch-bar">
     <div>
-      <div class="news-list">
-        <div class="news-item">
-          <span class="news-date">2026 · DATA</span>
-          <span class="news-text">Released <strong>United Nations General Assembly Voting Alignment with the United States, 2004–2025</strong> on OSF (<a href="https://osf.io/6j9ts/" target="_blank" rel="noopener">DOI: 10.17605/OSF.IO/6J9TS</a>; 4,238 country-year Bayesian IRT ideal-point observations and R replication code) + SocArXiv preprint with J. Kofroň retesting post-2014 and post-2022 European military spending.</span>
-        </div>
-        <div class="news-item">
-          <span class="news-date">2026 · PRINT</span>
-          <span class="news-text">Published in <em>Political Studies Review</em> 24(4): 663–684 (with T. Cirhan) on party preferences and polarization during COVID-19; in <em>European Security</em> 35(1): 23–48 (with J. Kofroň, online July 2025) on Suwałki Gap breakthrough scenarios; and chapter in <em>Understanding Populism: Between Myth and Reality</em> (Karolinum Press, pp. 285–287).</span>
-        </div>
-        <div class="news-item">
-          <span class="news-date">2025 · AWARD</span>
-          <span class="news-text">Awarded the <strong>Annual Best Paper Prize</strong> of the <a href="https://ecpr.eu/Group/central-east-european-politics" target="_blank" rel="noopener">ECPR Standing Group on Central and East European Politics</a> at the 2025 ECPR General Conference (Aristotle University of Thessaloniki; with T. Cirhan) for <a href="https://ecpr.eu/Events/Event/PaperDetails/79850" target="_blank" rel="noopener"><em>“Czech Party System Erosion in the Context of Global Crises: Searching for Stability”</em></a>.</span>
-        </div>
-        <div class="news-item">
-          <span class="news-date">2024 · OSF</span>
-          <span class="news-text">Released <strong>The Global Media Visibility of States Dataset V1</strong> (with M. Parízek, <a href="https://osf.io/2x9r3/" target="_blank" rel="noopener">DOI: 10.17605/OSF.IO/2X9R3</a>) covering 147 states within <a href="https://glowin.cuni.cz/" target="_blank" rel="noopener">GLOWIN</a>, alongside articles in <em>East European Politics</em> 40(4): 614–636 and <em>European Security</em> 33(4): 665–689.</span>
-        </div>
-        <div class="news-item">
-          <span class="news-date">FSV UK</span>
-          <span class="news-text">Teaching <em>AI and Large Language Models in the Study of Politics</em> (<code>JPM097</code>), <em>Quantitative Methods in Social Sciences</em> (<code>JTM060</code>), <em>Political Systems of Central Europe</em> (<code>JPB262</code>), and <em>Political Analysis</em> (<code>JPB032</code>/<code>JPB567</code>) (<a href="teaching.html">see courses</a>).</span>
-        </div>
-      </div>
-
-      <div class="editorial-dispatch-bar">
-        <div>
-          <span class="editorial-kicker">Media &amp; Academic Inquiries</span>
-          <h3>Commentary &amp; Research Collaboration</h3>
-          <p style="margin-bottom:0;">Available in Czech and English for media commentary (including public broadcasting such as ČT24) and academic inquiries on Czech and Central European party politics, political polarization, and defense spending.</p>
-        </div>
-        <div style="display:flex; gap:16px; flex-wrap:wrap;">
-          <a class="btn-academic btn-academic-primary" href="mailto:jakub.stauber@fsv.cuni.cz">jakub.stauber@fsv.cuni.cz</a>
-          <a class="btn-academic" href="blog/index.html">Research Notes</a>
-        </div>
-      </div>
+      <span class="editorial-kicker">ECPR 2025 Best Paper Prize · Media &amp; Academic Inquiries</span>
+      <h3>Commentary &amp; Research Collaboration</h3>
+      <p style="margin-bottom:0;">Available in Czech and English for media commentary and academic collaboration on Central European party politics, polarization, and European security.</p>
     </div>
-  </section>
+    <div style="display:flex; gap:16px; flex-wrap:wrap;">
+      <a class="btn-academic btn-academic-primary" href="mailto:jakub.stauber@fsv.cuni.cz">jakub.stauber@fsv.cuni.cz</a>
+      <a class="btn-academic" href="blog/index.html">Research Notes</a>
+    </div>
+  </div>
 
 </div>
 ```

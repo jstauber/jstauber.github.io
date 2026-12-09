@@ -153,6 +153,18 @@ a {
   transition: color 0.14s ease, background-color 0.14s ease;
 }
 
+main .editorial-wrap a:not(.btn-academic):not(.pub-btn):not(.ledger-link):not(.anchorjs-link) {
+  text-decoration: underline !important;
+  text-decoration-color: var(--color-accent) !important;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+/* Keep YAML description for SEO meta tags without duplicating page .hero-lead intro */
+.page-layout-full #title-block-header .description {
+  display: none;
+}
+
 a:hover {
   color: var(--color-accent);
 }
@@ -330,8 +342,8 @@ body.quarto-light .navbar-dark .navbar-toggler-icon {
   display: grid;
   grid-template-columns: 300px 1fr;
   gap: var(--space-6);
-  padding-top: var(--space-6);
-  padding-bottom: var(--space-8);
+  padding-top: var(--space-5);
+  padding-bottom: var(--space-6);
   border-top: 2px solid var(--color-border-strong);
   scroll-margin-top: 80px;
 }
@@ -399,8 +411,8 @@ section.editorial-section:target::before {
   grid-template-columns: 1fr 272px;
   gap: var(--space-6);
   align-items: end;
-  padding-top: var(--space-8);
-  padding-bottom: var(--space-8);
+  padding-top: var(--space-6);
+  padding-bottom: var(--space-6);
   isolation: isolate;
 }
 
@@ -717,21 +729,14 @@ section.editorial-section:target::before {
   margin-bottom: var(--space-1);
 }
 
-.ledger-metcode {
-  font-family: var(--font-mono) !important;
-  font-size: 0.85em;
-  color: var(--color-ink) !important;
-  background-color: var(--color-surface);
-  padding: 2px 4px;
-}
-
-a {
+.ledger-meta {
   font-family: var(--font-mono);
   font-size: var(--text-micro);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.1em;
   color: var(--color-ink-subtle);
+  margin-bottom: 4px;
 }
 
 .ledger-link {

@@ -732,8 +732,8 @@ def generate_html_fragments(catalog: dict[str, Any]) -> None:
 """
     (GEN_DIR / "metrics_bar.html").write_text(wrap_raw_html(metrics_html), encoding="utf-8")
 
-    # 2. Featured publications for Homepage
-    featured = [p for p in pubs if p.get("featured")][:5]
+    # 2. Featured publications for Homepage (top 4 flagship works for uncluttered pacing)
+    featured = [p for p in pubs if p.get("featured")][:4]
     if len(featured) < 4:
         featured = pubs[:4]
     featured_cards = "\n".join(render_publication_card(p, i, compact=True) for i, p in enumerate(featured))
