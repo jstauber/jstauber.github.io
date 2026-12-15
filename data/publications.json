@@ -1,11 +1,11 @@
 {
   "summary": {
-    "updated_at": "2026-12-09 05:12 UTC",
+    "updated_at": "2026-12-15 01:21 UTC",
     "orcid": "0000-0002-5548-5178",
     "openalex_id": "https://openalex.org/A5004056923",
     "total_publications": 17,
     "peer_reviewed_articles": 10,
-    "total_citations": 117,
+    "total_citations": 118,
     "h_index": 6,
     "i10_index": 3,
     "open_access_count": 11
@@ -56,7 +56,7 @@
       "issue": "4",
       "pages": "663–684",
       "doi": "10.1177/14789299251410829",
-      "oa_url": "https://doi.org/10.1177/14789299251410829",
+      "oa_url": "https://journals.sagepub.com/doi/pdf/10.1177/14789299251410829",
       "is_oa": true,
       "cited_by_count": 1,
       "abstract": "This article examines the impact of party preferences on societal polarization in Czechia during the COVID-19 pandemic, particularly in response to anti-pandemic measures. Using panel survey data collected throughout the pandemic, we assess how varying levels of stringency in safety measures influenced polarization within the population. The results show that polarization was most pronounced among a small group of voters supporting a radical right populist party, whose politicization and opposition to the measures intensified over time. Notably, when populist parties were part of the governing coalition, their voters demonstrated increased compliance with anti-pandemic measures. These findings underscore the complex interaction between party loyalty, ideological positions, and political context in shaping societal responses during crises, offering new insights into the dynamics of polarization under stress.",
@@ -125,7 +125,7 @@
       "cited_by_count": 1,
       "abstract": "Russia’s annexation of Crimea and its intervention in Donbas in 2014 fundamentally challenged assumptions about the stability of Europe’s post-Cold War security order and prompted renewed attention to conventional military threats. Previous research by the authors found that only about one-third of European states increased defense spending after 2014, and that physical distance from Russia was the only robust predictor of variation across countries. This paper reexamines those findings in light of Russia’s full-scale invasion of Ukraine in 2022, a more extensive and severe security shock. Using quantitative analysis, primarily OLS regression and supplementary robustness checks, the study compares changes in military expenditure as a share of GDP across European states after both 2014 and 2022 and examines whether the explanatory power of key variables remained stable across the two episodes. The results show that the 2022 invasion produced a much broader rise in defense spending than the 2014 shock, while confirming geographic distance (no matter how operationalized) from Russia as the most robust predictor of variation in national responses. Overall, the findings suggest that European threat perceptions remain strongly shaped by geography, even though we can argue that a consensus has emerged on the need to increase defense spending.",
       "category": "working-paper",
-      "openalex_id": "https://openalex.org/W7149650870",
+      "openalex_id": "https://openalex.org/W7148379512",
       "auto_topics": [
         "Defense, Military, and Policy Studies",
         "European and Russian Geopolitical Military Strategies",
@@ -291,7 +291,7 @@
       "doi": "10.1080/14782804.2021.1958201",
       "oa_url": null,
       "is_oa": false,
-      "cited_by_count": 25,
+      "cited_by_count": 26,
       "abstract": "The Russo-Ukrainian conflict has shaken the European post-Cold War security order. In response, European leaders started to talk about the need to strengthen the defense of European nations. This article quantitatively analyses changes in military expenditures of European states in the aftermath of the Russo-Ukrainian conflict. There are significant differences in changes in ME´s of European states, which however cannot be explained by freeriding within NATO, the relative power of individual states, within-state variables or by membership in the EU. Instead, our results indicate that it was the distance from Russia which drove changes. Interestingly, while traditional operationalization of distance based on fly distance from capital-to-capital showed strong explanatory power, our operationalization based on road distance fared even better. Our results indicate that even in the 21st century distance remains an important geopolitical factor.",
       "category": "article",
       "openalex_id": "https://openalex.org/W3191883328",

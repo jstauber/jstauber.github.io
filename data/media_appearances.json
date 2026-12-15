@@ -1,10 +1,20 @@
 {
-  "updated_at": "2026-12-09 05:13 UTC",
-  "total_count": 13,
-  "tv_count": 4,
+  "updated_at": "2026-12-15 01:22 UTC",
+  "total_count": 18,
+  "tv_count": 8,
   "podcast_count": 2,
-  "online_count": 7,
+  "online_count": 8,
   "appearances": [
+    {
+      "date": "2026-10-07",
+      "outlet": "Česká televize",
+      "format": "tv",
+      "language": "cs",
+      "title": "Deník cesty do pravěku - 2. října 05:59 - Studio 6",
+      "topic": "Automated media mention tracked via Google News RSS",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNVm5rM0pYa21SMUpNdHV2WU5jQ0hmdnlkY096NEczYjNVWnU4TlpQWmxZZExCeHRsQnJnakg5YXcwQ1FxcEV4aGJ6WG04MFdYZi11ZGt5cndtU1V4MzZZMW5VWUlZZUxnNlB4UVV4T2tSSExhSkFkcU5oODRuZzVWQkpzRGJyX0dyUjRHZnpn?oc=5",
+      "auto_discovered": true
+    },
     {
       "date": "2026-07-21",
       "outlet": "ČT24 (Česká televize)",
@@ -13,6 +23,16 @@
       "title": "Výroky o zaujatých soudech podrývají důvěru v justici, varuje Pavel",
       "topic": "Expert commentary on constitutional relations and institutional statements regarding the judiciary",
       "url": "https://ct24.ceskatelevize.cz/clanek/domaci/vyroky-o-zaujatych-soudech-podryvaji-duveru-v-justici-varuje-pavel-375804"
+    },
+    {
+      "date": "2026-05-25",
+      "outlet": "Česká televize",
+      "format": "tv",
+      "language": "cs",
+      "title": "12. června 05:59 - Studio 6",
+      "topic": "Automated media mention tracked via Google News RSS",
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1iZmZyQTNXNkpVV0JvWXlUZmxuQUNzSk8zeUN5d2IxZW02c1daVEJwNG9GUEhnSThSSTNxT2ExT1ltNHhHbkNHN1l5cUpWVnpoQ3lscVoxOXhGZ0lReTIzNWh2QktBZXRKMzhraDRXbEZRWXd5dWY5MVVFZEM?oc=5",
+      "auto_discovered": true
     },
     {
       "date": "2026-01-26",
@@ -42,6 +62,16 @@
       "url": "https://ct24.ceskatelevize.cz/clanek/domaci/hrib-bude-obhajovat-kreslo-predsedy-piratu-vyzve-ho-witosz-369309"
     },
     {
+      "date": "2025-11-12",
+      "outlet": "Česká televize",
+      "format": "tv",
+      "language": "cs",
+      "title": "Předsedou TOP 09 se stal Matěj Ondřej Havel; Sundavání ukrajinských vlajek ze státních budov; Kritika návrhu státního rozpočtu ze strany ANO - 10. listopadu 2025 05:59 - Studio 6",
+      "topic": "Automated media mention tracked via Google News RSS",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOYk1qT211bThwOWJDemNqb2tZaklTUXp5U0NpN0lELWsybmpyTU0wZ3hzWlV5RVpBSzhjbzRTUXZDTmlXdVVGMmpJNTZmQ25sNFM1dmF5dFJyMTAybWo2Q3VGSGRNeUlzSTBoclJVODFqQnhFcTVsU0pmRFJmaVlxY0FOYmQ4cUZhSFZ6dENn?oc=5",
+      "auto_discovered": true
+    },
+    {
       "date": "2025-11-10",
       "outlet": "Česká televize — Studio 6",
       "format": "tv",
@@ -58,6 +88,16 @@
       "title": "Babiš chce řešit údajné starší Turkovy výroky, věc považuje za závažnou",
       "topic": "Political analysis of post-election cabinet negotiations and ministerial nominations",
       "url": "https://ct24.ceskatelevize.cz/clanek/domaci/babis-chce-resit-turkovy-starsi-vyroky-vec-povazuje-za-zavaznou-365968"
+    },
+    {
+      "date": "2025-10-10",
+      "outlet": "Česká televize",
+      "format": "tv",
+      "language": "cs",
+      "title": "Památný den sokolstva - 7. října 2025 05:59 - Studio 6",
+      "topic": "Automated media mention tracked via Google News RSS",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOSTh1SDA5ZUpib21Gc1R2SlRwbjB5ay02NXdhb0Nzc0ZNMGd3djhkQllNQjBEYWk2RHlOamdzR3ZjdmxJNk50Q0dGRHJGYXFnbWYwdWJLS3hlajNGaU1YdjJfLVY1RlZZU19wSS1xU3NaZ3Y5ZkNUeFFSSnV2WU05ZDBWZGdtTlV3UHlRVGFR?oc=5",
+      "auto_discovered": true
     },
     {
       "date": "2025-09-23",
@@ -105,6 +145,16 @@
       "title": "Pavel může dopadnout jako Drahoš. Odborníci popsali přesuny voličů",
       "topic": "Analysis of voter transitions between the first and second rounds of the 2023 Czech presidential election",
       "url": "https://tn.nova.cz/zpravodajstvi/clanek/484549-pavel-muze-dopadnout-jako-drahos-odbornici-popsali-presuny-volicu"
+    },
+    {
+      "date": "2022-04-28",
+      "outlet": "INFO.CZ",
+      "format": "online",
+      "language": "cs",
+      "title": "Kofroň & Svoboda v Insideru speciál: Putinovi nejde o pár kilometrů na východě Ukrajiny. „Maximalistický scénář“ je stále ve hře, rychlého vítězství ale Rusko není schopné",
+      "topic": "Automated media mention tracked via Google News RSS",
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBCZjZHcDFZWEQyZ0laZmhMUG16UEVBQ1pQcWZnQnZ5WWRnakRkZmpJdXo5SUZmVnU2Q1ZWX0NiZ3FPWVpUZUNVdC1QRERESzhDTWZoRHFSbHp5b19NOUFlRTMyWm90N3I2TV9mM3ZNMXBHaDhUel9V?oc=5",
+      "auto_discovered": true
     },
     {
       "date": "2022-04-26",
