@@ -9,7 +9,7 @@
 <link>https://jakubstauber.com/blog/</link>
 <atom:link href="https://jakubstauber.com/blog/index.xml" rel="self" type="application/rss+xml"/>
 <description>Short research briefs, methodological tutorials on NLP &amp; LLMs in political science, and data notes on European security and party politics by Jakub Stauber.</description>
-<generator>quarto-1.11.9</generator>
+<generator>quarto-1.11.10</generator>
 <lastBuildDate>Mon, 10 Aug 2026 00:00:00 GMT</lastBuildDate>
 <item>
   <title>Open Datasets on Global News Visibility (GLOWIN) and UN General Assembly Voting Alignment (2004–2025)</title>

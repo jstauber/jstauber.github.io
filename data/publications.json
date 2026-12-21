@@ -1,11 +1,11 @@
 {
   "summary": {
-    "updated_at": "2026-12-15 01:21 UTC",
+    "updated_at": "2026-12-21 14:53 UTC",
     "orcid": "0000-0002-5548-5178",
     "openalex_id": "https://openalex.org/A5004056923",
     "total_publications": 17,
     "peer_reviewed_articles": 10,
-    "total_citations": 118,
+    "total_citations": 120,
     "h_index": 6,
     "i10_index": 3,
     "open_access_count": 11
@@ -397,7 +397,7 @@
       "doi": "10.1080/21599165.2018.1532410",
       "oa_url": "https://www.tandfonline.com/doi/pdf/10.1080/21599165.2018.1532410?needAccess=true",
       "is_oa": true,
-      "cited_by_count": 39,
+      "cited_by_count": 40,
       "abstract": "New nearly member-less entrepreneurial parties formed in a top-down fashion are often electorally successful, which is possible within a wider environment, where members are not necessary for their existence and success. We analyse such parties’ membership strategies in detail in the two cases Czech VV and ANO, aiming to explain the mechanisms and logic behind their and other parties’ similar membership strategies. Our primary data indicate that full party members are not important for the studied parties electorally or financially. Secondly, the data demonstrate these parties’ preference for alternative party members – registered sympathisers and online supporters over full members, whose recruitment is highly restricted. We argue that such an organisational strategy is intentionally used to limit the impact of members on the internal functioning of parties.",
       "category": "article",
       "openalex_id": "https://openalex.org/W2900827978",
@@ -489,7 +489,7 @@
       "doi": "10.5817/cepsr.2015.34.249",
       "oa_url": "https://journals.muni.cz/cepsr/article/download/5340/4426",
       "is_oa": true,
-      "cited_by_count": 3,
+      "cited_by_count": 4,
       "abstract": "The overall stability of the party system is usually studied on the basis of system-level aggregates such as electoral volatility or the effective number of political parties. Such an approach can be problematic, because it primarily measures just one dimension of stability, which is defined as the stability of electoral support. The article argues that this external dimension of stability should be further analysed in the context of the development of intra-party structures. The institutionalisation theory includes both dimensions, so it is capable of interpreting complex relations between them. Based on empirical data, the article systematically compares nine relevant political parties in the Czech Republic to better understand differences in the stabilisation of different types of party organisations in the context of party system changes in recent years.",
       "category": "article",
       "openalex_id": "https://openalex.org/W2528349712",

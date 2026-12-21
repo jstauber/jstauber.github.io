@@ -1,10 +1,20 @@
 {
-  "updated_at": "2026-12-15 01:22 UTC",
-  "total_count": 18,
-  "tv_count": 8,
+  "updated_at": "2026-12-21 14:53 UTC",
+  "total_count": 17,
+  "tv_count": 7,
   "podcast_count": 2,
   "online_count": 8,
   "appearances": [
+    {
+      "date": "2026-10-12",
+      "outlet": "Česká televize",
+      "format": "tv",
+      "language": "cs",
+      "title": "27. října 05:59 - Studio 6",
+      "topic": "Automated media mention tracked via Google News RSS",
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9JaVNHQVNMeVBaRVQwNjR0WlZRZ1Q3REpVSG5oR1hkOTNySUtUV2RXRWV2NzFLQldTYzN0N2JOSENEX2VsVUIydDg5WklzTkU4LWVlQUJGRzBFSnVkYUJEdUdabl83UHpKRnlwaGdZWldiMHNfZkVsNTQxZjg?oc=5",
+      "auto_discovered": true
+    },
     {
       "date": "2026-10-07",
       "outlet": "Česká televize",
@@ -25,13 +35,13 @@
       "url": "https://ct24.ceskatelevize.cz/clanek/domaci/vyroky-o-zaujatych-soudech-podryvaji-duveru-v-justici-varuje-pavel-375804"
     },
     {
-      "date": "2026-05-25",
-      "outlet": "Česká televize",
-      "format": "tv",
+      "date": "2026-07-21",
+      "outlet": "ČT24",
+      "format": "online",
       "language": "cs",
-      "title": "12. června 05:59 - Studio 6",
+      "title": "Politolog Jakub Stauber o důvěře občanů v justici",
       "topic": "Automated media mention tracked via Google News RSS",
-      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1iZmZyQTNXNkpVV0JvWXlUZmxuQUNzSk8zeUN5d2IxZW02c1daVEJwNG9GUEhnSThSSTNxT2ExT1ltNHhHbkNHN1l5cUpWVnpoQ3lscVoxOXhGZ0lReTIzNWh2QktBZXRKMzhraDRXbEZRWXd5dWY5MVVFZEM?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPcHNjaFRSU2VqWm4wTjZYOHotX1dKcHhkc3IwYXprVVlrLW45VXdhakZ5UllYQmlZd1dRSG1oZUtpdEJqc2JmdGlJc011c0xGZ2VwX2R6QV84WWZDZUE3b0lzLWlKUjFnZTBWT3J5cjN3ejNYQ2dsRVhfMXc1bkpUVFBBeE8zakFrZXF0ZXhPc21MelpneXpN?oc=5",
       "auto_discovered": true
     },
     {
@@ -42,6 +52,16 @@
       "title": "Zasedání koaliční rady (Studio 6)",
       "topic": "Live morning television broadcast analyzing coalition council negotiations and government agenda",
       "url": "https://www.ceskatelevize.cz/porady/1096902795-studio-6/226411010100126/cast/1165195/"
+    },
+    {
+      "date": "2026-01-26",
+      "outlet": "Česká televize",
+      "format": "tv",
+      "language": "cs",
+      "title": "Vláda Andreje Babiše má důvěru sněmovny - 16. ledna 05:59 - Studio 6",
+      "topic": "Automated media mention tracked via Google News RSS",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOd1lpZmhzbzVYdUVQMXdQdmN3NWI4WEJxcHcyVWsyd3J3ZlQ0ZVVSUDhUZi12NjhrTG5BNzNyQ3BqeGMteHFqclFJaXB1WEF1TXBmM1VtUmw2aUFualdyZUlLT2Zpb3Z3ZktWZHoweDlQcDluLTR1UFZMWFBvV2RHdG1wQ3B5YURTbmpoeUJ3?oc=5",
+      "auto_discovered": true
     },
     {
       "date": "2026-01-18",
@@ -62,16 +82,6 @@
       "url": "https://ct24.ceskatelevize.cz/clanek/domaci/hrib-bude-obhajovat-kreslo-predsedy-piratu-vyzve-ho-witosz-369309"
     },
     {
-      "date": "2025-11-12",
-      "outlet": "Česká televize",
-      "format": "tv",
-      "language": "cs",
-      "title": "Předsedou TOP 09 se stal Matěj Ondřej Havel; Sundavání ukrajinských vlajek ze státních budov; Kritika návrhu státního rozpočtu ze strany ANO - 10. listopadu 2025 05:59 - Studio 6",
-      "topic": "Automated media mention tracked via Google News RSS",
-      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOYk1qT211bThwOWJDemNqb2tZaklTUXp5U0NpN0lELWsybmpyTU0wZ3hzWlV5RVpBSzhjbzRTUXZDTmlXdVVGMmpJNTZmQ25sNFM1dmF5dFJyMTAybWo2Q3VGSGRNeUlzSTBoclJVODFqQnhFcTVsU0pmRFJmaVlxY0FOYmQ4cUZhSFZ6dENn?oc=5",
-      "auto_discovered": true
-    },
-    {
       "date": "2025-11-10",
       "outlet": "Česká televize — Studio 6",
       "format": "tv",
@@ -88,16 +98,6 @@
       "title": "Babiš chce řešit údajné starší Turkovy výroky, věc považuje za závažnou",
       "topic": "Political analysis of post-election cabinet negotiations and ministerial nominations",
       "url": "https://ct24.ceskatelevize.cz/clanek/domaci/babis-chce-resit-turkovy-starsi-vyroky-vec-povazuje-za-zavaznou-365968"
-    },
-    {
-      "date": "2025-10-10",
-      "outlet": "Česká televize",
-      "format": "tv",
-      "language": "cs",
-      "title": "Památný den sokolstva - 7. října 2025 05:59 - Studio 6",
-      "topic": "Automated media mention tracked via Google News RSS",
-      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOSTh1SDA5ZUpib21Gc1R2SlRwbjB5ay02NXdhb0Nzc0ZNMGd3djhkQllNQjBEYWk2RHlOamdzR3ZjdmxJNk50Q0dGRHJGYXFnbWYwdWJLS3hlajNGaU1YdjJfLVY1RlZZU19wSS1xU3NaZ3Y5ZkNUeFFSSnV2WU05ZDBWZGdtTlV3UHlRVGFR?oc=5",
-      "auto_discovered": true
     },
     {
       "date": "2025-09-23",
@@ -145,16 +145,6 @@
       "title": "Pavel může dopadnout jako Drahoš. Odborníci popsali přesuny voličů",
       "topic": "Analysis of voter transitions between the first and second rounds of the 2023 Czech presidential election",
       "url": "https://tn.nova.cz/zpravodajstvi/clanek/484549-pavel-muze-dopadnout-jako-drahos-odbornici-popsali-presuny-volicu"
-    },
-    {
-      "date": "2022-04-28",
-      "outlet": "INFO.CZ",
-      "format": "online",
-      "language": "cs",
-      "title": "Kofroň & Svoboda v Insideru speciál: Putinovi nejde o pár kilometrů na východě Ukrajiny. „Maximalistický scénář“ je stále ve hře, rychlého vítězství ale Rusko není schopné",
-      "topic": "Automated media mention tracked via Google News RSS",
-      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBCZjZHcDFZWEQyZ0laZmhMUG16UEVBQ1pQcWZnQnZ5WWRnakRkZmpJdXo5SUZmVnU2Q1ZWX0NiZ3FPWVpUZUNVdC1QRERESzhDTWZoRHFSbHp5b19NOUFlRTMyWm90N3I2TV9mM3ZNMXBHaDhUel9V?oc=5",
-      "auto_discovered": true
     },
     {
       "date": "2022-04-26",
