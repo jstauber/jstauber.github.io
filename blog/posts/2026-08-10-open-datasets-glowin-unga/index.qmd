@@ -3,8 +3,19 @@ title: "Open Datasets on Global News Visibility (GLOWIN) and UN General Assembly
 description: "Overview and variable guide for two open-access datasets on OSF: cross-sectional international news visibility across 147 states (GLOWIN V1) and country-year Bayesian IRT estimates of UNGA roll-call voting distance from the United States."
 author: "Jakub Stauber"
 date: "2026-08-10"
+image: cover.jpg
 categories: [Open Data, NLP, International Relations, R]
 ---
+
+```{=html}
+<figure class="note-cover-plate">
+  <img src="cover.jpg" alt="United Nations General Assembly Hall during a plenary session in New York" width="1280" height="800">
+  <figcaption>
+    <span>UNITED NATIONS GENERAL ASSEMBLY HALL · NEW YORK</span>
+    <span>PHOTO: BASIL D SOUFI (CC BY-SA 3.0)</span>
+  </figcaption>
+</figure>
+```
 
 Two open-access empirical datasets and replication packages are available on the **Open Science Framework (OSF)** for researchers working on international news flows and foreign-policy alignment.
 
@@ -32,3 +43,5 @@ In **[United Nations General Assembly Voting Alignment with the United States, 2
 ---
 
 *Interactive visualizations generated directly from both raw CSV files are available on the [Homepage Empirical Data Lab](../../index.html#empirical-sandbox), and BibTeX citations can be copied on the [Publications & Open Data](../../publications.html) page.*
+
+{{< include ../../../_generated/author_colophon.html >}}

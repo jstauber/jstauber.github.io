@@ -3,8 +3,19 @@ title: "Don’t Count on the U.S.: Monte Carlo Modeling of Conventional Deterren
 description: "Interactive replication note for our European Security article (with Jan Kofroň): 500,000 Monte Carlo runs of Stephen Biddle’s formal force-employment model across Russian contract vs. conscript scenarios in northeastern Poland."
 author: "Jakub Stauber"
 date: "2025-08-10"
+image: cover.jpg
 categories: [European Security, NATO, Monte Carlo Simulation, Open Data]
 ---
+
+```{=html}
+<figure class="note-cover-plate">
+  <img src="cover.jpg" alt="NATO Enhanced Forward Presence troops servicing an armored tank barrel in a Baltic forest" width="1280" height="709">
+  <figcaption>
+    <span>NATO ENHANCED FORWARD PRESENCE · BALTIC REGION EXERCISE</span>
+    <span>PHOTO: LCPL CRAIG WILLIAMS / UK MOD (OGL V1.0)</span>
+  </figcaption>
+</figure>
+```
 
 What happens to European conventional deterrence if the United States is temporarily unable or unwilling to commit substantial ground reinforcements to Europe? In **[“Don’t count on the U.S.: can Russia achieve a rapid breakthrough in central Europe?”](https://doi.org/10.1080/09662839.2025.2523031)** (*European Security*, 35(1): 23–48, co-authored with **Jan Kofroň**; replication archive **[OSF: `10.17605/OSF.IO/BJ5M8`](https://osf.io/bj5m8/)**), we model the probability of a Russian breakthrough in **northeastern Poland (the Suwałki Gap)** by pairing **Stephen Biddle’s (2004) formal model of force employment** with a **250,000-draw Monte Carlo simulation** per scenario.
 
@@ -51,3 +62,5 @@ Together with our NATO panel study on within-budget trade-offs ([*European Secur
 ---
 
 *Replication R scripts (`pol_invasion_war_simulation_biddle.r`, `pol_invasion_war_simulation_analysis.r`) and *The Military Balance 2024* equipment spreadsheet are permanently archived at **[https://doi.org/10.17605/OSF.IO/BJ5M8](https://osf.io/bj5m8/)**. For related public commentary, see our March 2022 essay on ECPR’s **The Loop** ([“Why Russia’s invasion of Ukraine has struggled to achieve breakthrough”](https://theloop.ecpr.eu/why-russian-invasion-of-ukraine-has-struggled-to-achieve-breakthrough/)) and our 104-minute Czech-language podcast discussion on **Podcast 10:35** ([“Evropa v osamění: Ubráníme Suvalský koridor bez USA?”](https://www.youtube.com/watch?v=14vv4h56sWA), September 2025).*
+
+{{< include ../../../_generated/author_colophon.html >}}

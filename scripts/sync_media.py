@@ -140,6 +140,72 @@ def fetch_google_news_rss() -> list[dict[str, Any]]:
     return discovered
 
 
+def sig_tokens(text: str) -> set[str]:
+    return {
+        tok
+        for tok in re.findall(r"[a-z0-9]+", normalize_title(text))
+        if len(tok) >= 4
+    }
+
+
+CZECH_MONTHS_GEN = {
+    "ledna": 1, "února": 2, "března": 3, "dubna": 4, "května": 5, "června": 6,
+    "července": 7, "srpna": 8, "září": 9, "října": 10, "listopadu": 11, "prosince": 12,
+}
+
+
+def extract_czech_broadcast_date(title: str, fallback_year: int | None) -> str | None:
+    m = re.search(r"(\d{1,2})\.\s*([a-záčďéěíňóřšťúůýž]+)(?:\s+(\d{4}))?", title.lower())
+    if not m:
+        return None
+    day = int(m.group(1))
+    month = CZECH_MONTHS_GEN.get(m.group(2))
+    if not month:
+        return None
+    year = int(m.group(3)) if m.group(3) else fallback_year
+    if not year:
+        return None
+    return f"{year:04d}-{month:02d}-{day:02d}"
+
+
+def is_duplicate_rss(rss_item: dict[str, Any], existing_items: list[dict[str, Any]]) -> bool:
+    rss_tokens = sig_tokens(rss_item.get("title", ""))
+    rss_outlet = (rss_item.get("outlet") or "").lower()
+    rss_date_str = rss_item.get("date") or ""
+    try:
+        rss_dt = datetime.strptime(rss_date_str, "%Y-%m-%d").date()
+    except Exception:
+        rss_dt = None
+
+    rss_bcast_date = extract_czech_broadcast_date(
+        rss_item.get("title", ""), rss_dt.year if rss_dt else None
+    )
+
+    for ex in existing_items:
+        if rss_bcast_date and ex.get("date") == rss_bcast_date and ex.get("format") == "tv":
+            return True
+        ex_tokens = sig_tokens(ex.get("title", ""))
+        overlap = len(rss_tokens & ex_tokens)
+        if rss_tokens and ex_tokens:
+            sim = overlap / max(1, min(len(rss_tokens), len(ex_tokens)))
+            if sim >= 0.45:
+                return True
+        ex_outlet = (ex.get("outlet") or "").lower()
+        same_outlet = bool(
+            rss_outlet
+            and ex_outlet
+            and (rss_outlet in ex_outlet or ex_outlet in rss_outlet)
+        )
+        if same_outlet and rss_dt and ex.get("date") and overlap >= 2:
+            try:
+                ex_dt = datetime.strptime(ex["date"], "%Y-%m-%d").date()
+                if abs((rss_dt - ex_dt).days) <= 4:
+                    return True
+            except Exception:
+                pass
+    return False
+
+
 def merge_appearances(do_fetch: bool) -> dict[str, Any]:
     yml_path = DATA_DIR / "media_appearances.yml"
     cfg = yaml.safe_load(yml_path.read_text(encoding="utf-8")) if yml_path.exists() else {}
@@ -161,6 +227,8 @@ def merge_appearances(do_fetch: bool) -> dict[str, Any]:
                 continue
             # Also avoid duplicate ODS congress clip already linked to canonical CT24 article
             if "ods" in rss_item["title"].lower() and any("ods" in x["title"].lower() for x in curated):
+                continue
+            if is_duplicate_rss(rss_item, list(by_key.values())):
                 continue
             by_key[tkey] = rss_item
             seen_urls.add(rss_item["url"])

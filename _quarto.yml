@@ -14,6 +14,11 @@ project:
     - assets/favicon.svg
     - assets/profile.webp
     - assets/profile.jpg
+    - assets/jakub-stauber-portrait.jpg
+    - assets/art/fsv-uk-plate.jpg
+    - assets/art/note-polarization.jpg
+    - assets/art/note-suwalki.jpg
+    - assets/art/note-glowin-unga.jpg
 
 website:
   title: "Jakub Stauber"
@@ -50,19 +55,6 @@ website:
         text: CV
       - href: about.qmd
         text: Contact
-    right:
-      - icon: mortarboard-fill
-        href: https://scholar.google.com/citations?user=RZ_TSfwAAAAJ&hl=en
-        aria-label: Google Scholar
-      - icon: person-badge
-        href: https://orcid.org/0000-0002-5548-5178
-        aria-label: ORCID Profile
-      - icon: github
-        href: https://github.com/jstauber
-        aria-label: GitHub
-      - icon: rss
-        href: blog/index.xml
-        aria-label: RSS Feed
   page-footer:
     left: "© 2026 Mgr. Jakub Stauber, Ph.D. · Institute of Political Studies, FSV UK, Charles University"
     right:

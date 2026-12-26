@@ -615,16 +615,18 @@ def render_publication_card(pub: dict[str, Any], idx: int, compact: bool = False
     }
     cat_badge = cat_labels.get(cat, "Publication")
 
-    badges_html = [f'<span class="pub-badge pub-badge-type">{cat_badge}</span>']
-    if pub.get("is_oa"):
-        badges_html.append('<span class="pub-badge pub-badge-oa"><i class="bi bi-unlock-fill"></i> Open Access</span>')
-    if pub.get("replication_url"):
-        badges_html.append('<span class="pub-badge pub-badge-rep"><i class="bi bi-database-check"></i> Replication Data</span>')
-    if citations and citations > 0:
-        badges_html.append(f'<span class="pub-badge pub-badge-cite" title="OpenAlex citation count"><i class="bi bi-quote"></i> {citations} citations</span>')
-
-    for t in tags[:3]:
-        badges_html.append(f'<span class="pub-tag">{html.escape(t)}</span>')
+    badges_row_html = ""
+    if not compact:
+        badges_html = [f'<span class="pub-badge pub-badge-type">{cat_badge}</span>']
+        if pub.get("is_oa"):
+            badges_html.append('<span class="pub-badge pub-badge-oa"><i class="bi bi-unlock-fill"></i> Open Access</span>')
+        if pub.get("replication_url"):
+            badges_html.append('<span class="pub-badge pub-badge-rep"><i class="bi bi-database-check"></i> Replication Data</span>')
+        if citations and citations > 0:
+            badges_html.append(f'<span class="pub-badge pub-badge-cite" title="OpenAlex citation count"><i class="bi bi-quote"></i> {citations} citations</span>')
+        for t in tags[:3]:
+            badges_html.append(f'<span class="pub-tag">{html.escape(t)}</span>')
+        badges_row_html = f'<div class="pub-badges">{"".join(badges_html)}</div>'
 
     actions: list[str] = []
     if doi:
@@ -632,17 +634,17 @@ def render_publication_card(pub: dict[str, Any], idx: int, compact: bool = False
             f'<a class="pub-btn pub-btn-primary" href="https://doi.org/{html.escape(doi)}" target="_blank" rel="noopener">'
             f'<i class="bi bi-box-arrow-up-right"></i> DOI</a>'
         )
-    if pub.get("oa_url") and (not doi or pub.get("oa_url") != f"https://doi.org/{doi}"):
+    if not compact and pub.get("oa_url") and (not doi or pub.get("oa_url") != f"https://doi.org/{doi}"):
         actions.append(
             f'<a class="pub-btn" href="{html.escape(pub["oa_url"])}" target="_blank" rel="noopener">'
             f'<i class="bi bi-file-earmark-pdf"></i> Full Text</a>'
         )
-    if pub.get("replication_url"):
+    if not compact and pub.get("replication_url"):
         actions.append(
             f'<a class="pub-btn pub-btn-accent" href="{html.escape(pub["replication_url"])}" target="_blank" rel="noopener">'
             f'<i class="bi bi-code-square"></i> Replication</a>'
         )
-    if pub.get("download_url"):
+    if not compact and pub.get("download_url"):
         actions.append(
             f'<a class="pub-btn pub-btn-accent" href="{html.escape(pub["download_url"])}" target="_blank" rel="noopener">'
             f'<i class="bi bi-download"></i> Download Data</a>'
@@ -692,7 +694,7 @@ def render_publication_card(pub: dict[str, Any], idx: int, compact: bool = False
     <h3 class="pub-title">{title_html}</h3>
     <div class="pub-authors">{authors_html}</div>
     {venue_html}
-    <div class="pub-badges">{''.join(badges_html)}</div>
+    {badges_row_html}
     <div class="pub-actions">{''.join(actions)}</div>
     {''.join(drawers)}
   </div>

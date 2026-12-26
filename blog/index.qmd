@@ -8,7 +8,9 @@ listing:
   type: default
   categories: true
   feed: true
-  fields: [date, title, description, categories, reading-time]
+  image-align: right
+  image-height: 144px
+  fields: [image, date, title, description, categories, reading-time]
 page-layout: full
 toc: false
 ---

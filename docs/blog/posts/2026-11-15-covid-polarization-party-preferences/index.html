@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.3.450">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Jakub Stauber">
+<meta name="dcterms.date" content="2026-11-01">
+<meta name="description" content="Research note on our newly published Political Studies Review (Vol. 24, Issue 4, pp.&nbsp;663–684) article with Tomáš Cirhan examining partisan polarization and anti-pandemic measures in Czechia.">
+
+<title>Jakub Stauber - Party Preferences and Crisis Polarization: Evidence from the Czech COVID-19 Panel Survey</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../../">
+<link href="../../../assets/favicon.svg" rel="icon" type="image/svg+xml">
+<script src="../../../site_libs/quarto-html/quarto.js"></script>
+<script src="../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-dark.css" rel="prefetch" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../../site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-dark.min.css" rel="prefetch" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 20,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@200;800&amp;family=JetBrains+Mono:wght@300;700&amp;family=Plus+Jakarta+Sans:wght@200;400;800&amp;display=swap" rel="stylesheet">
+<meta name="author" content="Mgr. Jakub Stauber, Ph.D.">
+<meta name="keywords" content="Jakub Stauber, Political Science, Charles University, FSV UK, Political Parties, Quantitative Methods, Natural Language Processing, European Security, GLOWIN, SYRI, AuthLIB, Czech Politics">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://jakubstauber.com/#person",
+  "name": "Jakub Stauber",
+  "honorificPrefix": "Mgr.",
+  "honorificSuffix": "Ph.D.",
+  "jobTitle": "Assistant Professor of Political Science",
+  "url": "https://jakubstauber.com/",
+  "image": "https://jakubstauber.com/assets/profile.jpg",
+  "email": "mailto:jakub.stauber@fsv.cuni.cz",
+  "worksFor": {
+    "@type": "CollegeOrUniversity",
+    "name": "Charles University, Faculty of Social Sciences, Institute of Political Studies",
+    "url": "https://ips.fsv.cuni.cz/"
+  },
+  "knowsAbout": [
+    "Political Parties and Party Systems",
+    "Quantitative Methods in Political Science",
+    "Natural Language Processing and Political Text Analysis",
+    "Large Language Models in Social Science",
+    "European Security and Defense Spending",
+    "Central and Eastern European Politics"
+  ],
+  "award": [
+    "Annual Best Paper Prize (2025), ECPR Standing Group on Central and East European Politics"
+  ],
+  "knowsLanguage": ["cs", "en", "fr", "de"],
+  "sameAs": [
+    "https://orcid.org/0000-0002-5548-5178",
+    "https://scholar.google.com/citations?user=RZ_TSfwAAAAJ&hl=en",
+    "https://github.com/jstauber",
+    "https://www.researchgate.net/profile/Jakub-Stauber",
+    "https://www.linkedin.com/in/jakub-stauber-51124750/",
+    "https://science.fsv.cuni.cz/lide/mgr-jakub-stauber-ph-d/",
+    "https://cs.wikipedia.org/wiki/Jakub_Stauber",
+    "https://www.wikidata.org/wiki/Q138018421",
+    "https://x.com/jstauber01"
+  ]
+}
+</script>
+<!-- Umami Cloud Analytics (Hobby Plan — Cookieless, GDPR-Compliant) -->
+<script defer="" src="https://cloud.umami.is/script.js" data-website-id="bc446604-0b1a-4065-b5ef-5770be96f341" data-domains="jakubstauber.com,www.jakubstauber.com,jstauber.github.io" data-exclude-search="true" data-exclude-hash="true"></script>
+
+
+<link rel="stylesheet" href="../../../assets/editorial-v3.css">
+<meta property="og:title" content="Jakub Stauber - Party Preferences and Crisis Polarization: Evidence from the Czech COVID-19 Panel Survey">
+<meta property="og:description" content="Research note on our newly published Political Studies Review (Vol. 24, Issue 4, pp.&nbsp;663–684) article with Tomáš Cirhan examining partisan polarization and anti-pandemic measures in Czechia.">
+<meta property="og:image" content="https://jakubstauber.com/blog/posts/2026-11-15-covid-polarization-party-preferences/assets/og-card.png">
+<meta property="og:site-name" content="Jakub Stauber, Ph.D. | Charles University">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:title" content="Jakub Stauber - Party Preferences and Crisis Polarization: Evidence from the Czech COVID-19 Panel Survey">
+<meta name="twitter:description" content="Research note on our newly published Political Studies Review (Vol. 24, Issue 4, pp.&nbsp;663–684) article with Tomáš Cirhan examining partisan polarization and anti-pandemic measures in Czechia.">
+<meta name="twitter:image" content="https://jakubstauber.com/blog/posts/2026-11-15-covid-polarization-party-preferences/assets/og-card.png">
+<meta name="twitter:creator" content="@jstauber01">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body class="nav-fixed">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg navbar-dark ">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container">
+    <a href="../../../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../../../assets/logo-v3.svg" alt="Jakub Stauber Monogram Logo" class="navbar-logo">
+    </a>
+    <a class="navbar-brand" href="../../../index.html">
+    <span class="navbar-title">Jakub Stauber</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../../index.html" rel="" target="">
+ <span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../research.html" rel="" target="">
+ <span class="menu-text">Research</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../publications.html" rel="" target="">
+ <span class="menu-text">Publications</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../teaching.html" rel="" target="">
+ <span class="menu-text">Teaching</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../media.html" rel="" target="">
+ <span class="menu-text">Media</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../blog/index.html" rel="" target="">
+ <span class="menu-text">Notes</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../cv.html" rel="" target="">
+ <span class="menu-text">CV</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../about.html" rel="" target="">
+ <span class="menu-text">Contact</span></a>
+  </li>  
+</ul>
+            <div class="quarto-navbar-tools ms-auto">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+          </div> <!-- /navcollapse -->
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#research-question-longitudinal-design" id="toc-research-question-longitudinal-design" class="nav-link active" data-scroll-target="#research-question-longitudinal-design">1. Research Question &amp; Longitudinal Design</a></li>
+  <li><a href="#core-findings" id="toc-core-findings" class="nav-link" data-scroll-target="#core-findings">2. Core Findings</a></li>
+  <li><a href="#broader-context-companion-research" id="toc-broader-context-companion-research" class="nav-link" data-scroll-target="#broader-context-companion-research">3. Broader Context &amp; Companion Research</a></li>
+  <li><a href="#citation-open-access" id="toc-citation-open-access" class="nav-link" data-scroll-target="#citation-open-access">4. Citation &amp; Open Access</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Party Preferences and Crisis Polarization: Evidence from the Czech COVID-19 Panel Survey</h1>
+  <div class="quarto-categories">
+    <div class="quarto-category">Political Parties</div>
+    <div class="quarto-category">Polarization</div>
+    <div class="quarto-category">Panel Survey</div>
+    <div class="quarto-category">Czechia</div>
+    <div class="quarto-category">SYRI</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    Research note on our newly published Political Studies Review (Vol. 24, Issue 4, pp.&nbsp;663–684) article with Tomáš Cirhan examining partisan polarization and anti-pandemic measures in Czechia.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Jakub Stauber </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">November 1, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+</header>
+
+<figure class="note-cover-plate figure">
+  <img src="cover.jpg" alt="Plenary hall of the Chamber of Deputies of the Parliament of the Czech Republic in Prague" width="920" height="575" class="figure-img">
+  <figcaption class="figure-caption">
+    <span>CHAMBER OF DEPUTIES · PARLIAMENT OF THE CZECH REPUBLIC, PRAGUE</span>
+    <span>PHOTO: ERVINPOSPISIL (CC BY-SA 3.0)</span>
+  </figcaption>
+</figure>
+<p>Our article <strong><a href="https://doi.org/10.1177/14789299251410829">“Party Preferences as a Polarizing Factor During the COVID-19 crisis? The Evidence From Panel Survey”</a></strong>—co-authored with <strong>Tomáš Cirhan</strong> (Charles University)—is now published in the print issue of <strong><em>Political Studies Review</em></strong> (<strong>Vol. 24, Issue 4, pp.&nbsp;663–684</strong>, November 2026; published online first February 1, 2026; Open Access under <strong>CC BY-NC 4.0</strong>). The research was supported by the Ministry of Education, Youth and Sports (MŠMT) through the <strong>SYRI — National Institute for Research on Socioeconomic Impacts of Diseases and Systemic Risks</strong> (<code>LX22NPO5101</code>, NextGenerationEU).</p>
+<section id="research-question-longitudinal-design" class="level2">
+<h2 class="anchored" data-anchor-id="research-question-longitudinal-design">1. Research Question &amp; Longitudinal Design</h2>
+<p>Public health crises test whether existing partisan divisions harden into deeper societal polarization—especially when governments introduce restrictions that impose asymmetric costs across the electorate. In this study, we examine the impact of <strong>party preferences on societal polarization in Czechia during the COVID-19 pandemic</strong>, focusing specifically on public responses to anti-pandemic measures.</p>
+<p>Rather than relying on a single cross-sectional snapshot, the analysis uses <strong>panel survey data collected throughout the pandemic</strong>. Tracking the same respondents across changing phases of the crisis lets us assess how <strong>varying levels of stringency in safety measures</strong> influenced polarization within the population over time.</p>
+</section>
+<section id="core-findings" class="level2">
+<h2 class="anchored" data-anchor-id="core-findings">2. Core Findings</h2>
+<p>The published study highlights two complementary mechanisms linking party loyalty, ideology, and institutional position to crisis attitudes:</p>
+<ol type="1">
+<li><strong>Concentrated, intensifying opposition among radical-right populist voters:</strong> Polarization was <em>not</em> spread evenly across the party spectrum. It was most pronounced among a <strong>small group of voters supporting a radical-right populist party</strong>, whose politicization and opposition to anti-pandemic measures <strong>intensified over time</strong> as the crisis unfolded.</li>
+<li><strong>Government-versus-opposition conditioning of compliance:</strong> Notably, when populist parties were <strong>part of the governing coalition</strong>, their voters demonstrated <strong>increased compliance with anti-pandemic measures</strong>.</li>
+</ol>
+<p>Taken together, these findings underscore the complex interaction between <strong>party loyalty</strong>, <strong>ideological positions</strong>, and <strong>political context</strong> in shaping societal responses during crises—showing that institutional responsibility (governing vs.&nbsp;opposing) can strongly mediate how populist electorates react to stringent policy interventions under stress.</p>
+</section>
+<section id="broader-context-companion-research" class="level2">
+<h2 class="anchored" data-anchor-id="broader-context-companion-research">3. Broader Context &amp; Companion Research</h2>
+<p>This issue article forms part of our broader research program within <strong>SYRI</strong> (WP 5: <em>Polarisation and Populism</em>) and <strong>AuthLIB</strong> investigating crisis attitudes, party systems, and electoral stability in Central Europe:</p>
+<ul>
+<li><strong>Companion book chapter (2026):</strong> Jakub Stauber, <em>“Activating populist attitudes in times of crisis: evidence from the Czech COVID-19 experience”</em>, in P. Guasti and M. Zulianello (eds.), <em>Understanding Populism: Between Myth and Reality</em> (Prague: Karolinum Press, pp.&nbsp;285–287).</li>
+<li><strong>2025 ECPR Best Paper Prize:</strong> Tomáš Cirhan &amp; Jakub Stauber, <a href="https://ecpr.eu/Events/Event/PaperDetails/79850"><em>“Czech Party System Erosion in the Context of Global Crises: Searching for Stability”</em></a>, awarded the Annual Best Paper Prize of the <a href="https://ecpr.eu/Group/central-east-european-politics">ECPR Standing Group on Central and East European Politics</a> at the 2025 ECPR General Conference (Aristotle University of Thessaloniki).</li>
+</ul>
+</section>
+<section id="citation-open-access" class="level2">
+<h2 class="anchored" data-anchor-id="citation-open-access">4. Citation &amp; Open Access</h2>
+<p>The full Open Access article is available via SAGE Journals at <strong><a href="https://doi.org/10.1177/14789299251410829">https://doi.org/10.1177/14789299251410829</a></strong>.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bibtex code-with-copy"><code class="sourceCode bibtex"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="va">@article</span>{<span class="ot">cirhan2026party</span>,</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">author</span> = {Tomáš Cirhan and Jakub Stauber},</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">title</span> = {Party Preferences as a Polarizing Factor During the COVID-19 crisis? The Evidence From Panel Survey},</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">year</span> = {2026},</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">journal</span> = {Political Studies Review},</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">volume</span> = {24},</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="dt">number</span> = {4},</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="dt">pages</span> = {663--684},</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  <span class="dt">doi</span> = {10.1177/14789299251410829},</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  <span class="dt">url</span> = {https://doi.org/10.1177/14789299251410829},</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="author-colophon" role="complementary" aria-label="About the Author">
+  <a class="author-colophon-portrait" href="../../../about.html" aria-label="Academic profile of Jakub Stauber">
+    <picture>
+      <source srcset="../../../assets/profile.webp" type="image/webp">
+      <img src="../../../assets/profile.jpg" alt="Portrait of Jakub Stauber, Ph.D." width="72" height="96" loading="lazy">
+    </picture>
+  </a>
+  <div class="author-colophon-body">
+    <div class="author-colophon-kicker">AUTHOR · CHARLES UNIVERSITY (IPS FSV UK)</div>
+    <div class="author-colophon-name"><a href="../../../about.html">Mgr. Jakub Stauber, Ph.D.</a></div>
+    <p class="author-colophon-bio">Assistant Professor of Political Science at the Institute of Political Studies, Faculty of Social Sciences, Charles University. Researching quantitative methods, natural language processing (NLP), political parties, and European defense.</p>
+    <div class="author-colophon-links">
+      <a href="../../../about.html">Academic Profile →</a>
+      <a href="../../../publications.html">Publications &amp; Open Data →</a>
+    </div>
+  </div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<div id="js-scroll-progress" aria-hidden="true"></div>
+<div id="js-toast" class="js-toast" role="status" aria-live="polite"></div>
+
+<!-- Global Cmd+K / Ctrl+K Editorial Command Dialog -->
+<div id="cmdk-backdrop" class="cmdk-backdrop" hidden="">
+  <div class="cmdk-modal" role="dialog" aria-modal="true" aria-label="Quick Navigation &amp; Command Palette">
+    <div class="cmdk-input-row">
+      <i class="bi bi-terminal" style="color:var(--color-accent); font-size:1rem;"></i>
+      <input type="text" id="cmdk-input" class="cmdk-input" placeholder="Jump to page, dataset, course, or action ('BibTeX', 'GLOWIN', 'email', 'dark')..." autocomplete="off">
+      <span class="cmdk-kbd">ESC</span>
+    </div>
+    <div id="cmdk-list" class="cmdk-list"></div>
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const toastEl = document.getElementById("js-toast");
+  function showToast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(window.__jsToastTimer);
+    window.__jsToastTimer = setTimeout(function () {
+      toastEl.classList.remove("show");
+    }, 2200);
+  }
+
+  function cssVar(name, fallback) {
+    const val = getComputedStyle(document.body).getPropertyValue(name).trim();
+    return val || fallback;
+  }
+
+  // Umami Cloud (Hobby Plan) helper: flat zero-property event names so event properties never burn the 100k/mo Hobby quota
+  function trackUmami(eventName) {
+    try {
+      if (window.umami && typeof window.umami.track === "function") {
+        window.umami.track(eventName);
+      }
+    } catch (_) {}
+  }
+
+  // 1. Reading Progress Hairline
+  const progressBar = document.getElementById("js-scroll-progress");
+  function updateProgress() {
+    if (!progressBar) return;
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    progressBar.style.width = height > 0 ? Math.min(100, (scrollTop / height) * 100) + "%" : "0%";
+  }
+  window.addEventListener("scroll", updateProgress, { passive: true });
+  updateProgress();
+
+  // 2. Inject Cmd+K Quick Jumper into Broadsheet Masthead
+  const navTools = document.querySelector(".quarto-navbar-tools");
+  const isMac = /Mac|iPod|iPhone|iPad/.test(navigator.platform);
+  if (navTools) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "cmdk-trigger-btn";
+    btn.setAttribute("aria-label", "Open Command Palette");
+    btn.innerHTML = '<span class="cmdk-label">INDEX</span><span class="cmdk-kbd">' + (isMac ? "⌘K" : "Ctrl+K") + "</span>";
+    btn.addEventListener("click", openCmdk);
+    navTools.insertBefore(btn, navTools.firstChild);
+  }
+
+  const offsetMeta = document.querySelector('meta[name="quarto:offset"]');
+  const rootPrefix = offsetMeta ? offsetMeta.getAttribute("content") : "./";
+
+  const commands = [
+    { label: "Home — Editorial Masthead & Empirical Data Lab", tag: "Page", href: rootPrefix + "index.html", icon: "bi-arrow-up-right" },
+    { label: "Publications & Open Data Archive", tag: "Page", href: rootPrefix + "publications.html", icon: "bi-journal-text" },
+    { label: "Research Consortia (GLOWIN · SYRI · AuthLIB)", tag: "Page", href: rootPrefix + "research.html", icon: "bi-globe2" },
+    { label: "Teaching — AI & LLMs in Politics / Quantitative Methods", tag: "Page", href: rootPrefix + "teaching.html", icon: "bi-mortarboard" },
+    { label: "Media & Public Commentary (ČT24 · Studio 6 · Press)", tag: "Page", href: rootPrefix + "media.html", icon: "bi-broadcast" },
+    { label: "Research Note: Party Preferences & COVID-19 Polarization (PSR 2026)", tag: "Note", href: rootPrefix + "blog/posts/2026-11-15-covid-polarization-party-preferences/index.html", icon: "bi-journal-richtext" },
+    { label: "Research Note: Suwałki Gap Monte Carlo Deterrence Explorer", tag: "Simulation", href: rootPrefix + "blog/posts/2025-08-10-suwalki-gap-monte-carlo-deterrence/index.html", icon: "bi-graph-up" },
+    { label: "Research Notes & Dispatches", tag: "Page", href: rootPrefix + "blog/index.html", icon: "bi-newspaper" },
+    { label: "Curriculum Vitae (Print-Ready Ledger)", tag: "Page", href: rootPrefix + "cv.html", icon: "bi-file-earmark-person" },
+    { label: "Download Master Bibliography (references.bib)", tag: "BibTeX", href: rootPrefix + "references.bib", icon: "bi-download" },
+    { label: "OSF Dataset: Global Media Visibility of States V1 (2024)", tag: "Dataset", href: "https://osf.io/2x9r3/", ext: true, icon: "bi-database" },
+    { label: "OSF Dataset: UNGA Voting Alignment with U.S. 2004–2025 (2026)", tag: "Dataset", href: "https://osf.io/6j9ts/", ext: true, icon: "bi-database-check" },
+    { label: "Copy Institutional Email (jakub.stauber@fsv.cuni.cz)", tag: "Action", action: "copy-email", icon: "bi-clipboard-check" },
+    { label: "Toggle Dark / Light Broadsheet Theme", tag: "Theme", action: "toggle-theme", icon: "bi-circle-half" },
+    { label: "Open Google Scholar Profile", tag: "External", href: "https://scholar.google.com/citations?user=RZ_TSfwAAAAJ&hl=en", ext: true, icon: "bi-google" },
+    { label: "Open ORCID Registry (0000-0002-5548-5178)", tag: "External", href: "https://orcid.org/0000-0002-5548-5178", ext: true, icon: "bi-person-badge" }
+  ];
+
+  const backdrop = document.getElementById("cmdk-backdrop");
+  const cmdInput = document.getElementById("cmdk-input");
+  const cmdList = document.getElementById("cmdk-list");
+  let activeIdx = 0;
+  let filteredCmds = commands.slice();
+
+  function renderCmdList() {
+    if (!cmdList) return;
+    cmdList.innerHTML = "";
+    filteredCmds.forEach(function (cmd, idx) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "cmdk-item" + (idx === activeIdx ? " selected" : "");
+      btn.innerHTML = '<span><i class="bi ' + cmd.icon + '" style="margin-right:8px;"></i>' + cmd.label + '</span><span class="cmdk-item-tag">' + cmd.tag + "</span>";
+      btn.addEventListener("click", function () { runCommand(cmd); });
+      cmdList.appendChild(btn);
+    });
+  }
+
+  function runCommand(cmd) {
+    closeCmdk();
+    if (cmd.action === "copy-email") {
+      navigator.clipboard && navigator.clipboard.writeText("jakub.stauber@fsv.cuni.cz");
+      trackUmami("email-copy");
+      showToast("COPIED: jakub.stauber@fsv.cuni.cz");
+    } else if (cmd.action === "toggle-theme") {
+      const toggle = document.querySelector(".quarto-color-scheme-toggle");
+      if (toggle) toggle.click();
+    } else if (cmd.href) {
+      if (cmd.ext) window.open(cmd.href, "_blank", "noopener");
+      else window.location.href = cmd.href;
+    }
+  }
+
+  function openCmdk() {
+    if (!backdrop) return;
+    backdrop.removeAttribute("hidden");
+    cmdInput.value = "";
+    filteredCmds = commands.slice();
+    activeIdx = 0;
+    renderCmdList();
+    setTimeout(function () { cmdInput.focus(); }, 20);
+  }
+
+  function closeCmdk() {
+    if (backdrop) backdrop.setAttribute("hidden", "");
+  }
+
+  document.addEventListener("keydown", function (e) {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      if (backdrop.hasAttribute("hidden")) openCmdk(); else closeCmdk();
+    } else if (e.key === "Escape" && backdrop && !backdrop.hasAttribute("hidden")) {
+      closeCmdk();
+    } else if (backdrop && !backdrop.hasAttribute("hidden")) {
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        activeIdx = (activeIdx + 1) % Math.max(1, filteredCmds.length);
+        renderCmdList();
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        activeIdx = (activeIdx - 1 + Math.max(1, filteredCmds.length)) % Math.max(1, filteredCmds.length);
+        renderCmdList();
+      } else if (e.key === "Enter" && filteredCmds[activeIdx]) {
+        e.preventDefault();
+        runCommand(filteredCmds[activeIdx]);
+      }
+    }
+  });
+
+  if (backdrop) {
+    backdrop.addEventListener("click", function (e) {
+      if (e.target === backdrop) closeCmdk();
+    });
+  }
+  if (cmdInput) {
+    cmdInput.addEventListener("input", function () {
+      const q = cmdInput.value.trim().toLowerCase();
+      filteredCmds = commands.filter(function (c) {
+        return !q || c.label.toLowerCase().indexOf(q) !== -1 || c.tag.toLowerCase().indexOf(q) !== -1;
+      });
+      activeIdx = 0;
+      renderCmdList();
+    });
+  }
+
+  // 3. Animated Count-Up for Monumental Fraunces 200 Metrics
+  if ("IntersectionObserver" in window) {
+    const metricObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        metricObs.unobserve(el);
+        const target = parseInt(el.getAttribute("data-count") || el.textContent, 10);
+        if (isNaN(target) || target <= 0) return;
+        const duration = 800;
+        const start = performance.now();
+        function step(now) {
+          const p = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = Math.round(eased * target);
+          if (p < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
+    }, { threshold: 0.3 });
+    document.querySelectorAll(".metric-value").forEach(function (el) {
+      el.setAttribute("data-count", el.textContent.trim());
+      metricObs.observe(el);
+    });
+  }
+
+  // 4. One-Click Email Copy & Hobby-Plan Academic Outbound Event Tracking
+  document.addEventListener("click", function (e) {
+    const emailBtn = e.target.closest(".dossier-copy-email");
+    if (emailBtn) {
+      navigator.clipboard && navigator.clipboard.writeText("jakub.stauber@fsv.cuni.cz");
+      trackUmami("email-copy");
+      showToast("COPIED: jakub.stauber@fsv.cuni.cz");
+      return;
+    }
+
+    const link = e.target.closest("a[href]");
+    if (link) {
+      const href = (link.getAttribute("href") || "").toLowerCase();
+      if (href.indexOf("references.bib") !== -1) {
+        trackUmami("bibtex-download");
+      } else if (href.indexOf("osf.io") !== -1 || href.indexOf("figshare") !== -1 || href.indexOf("v4dashboard") !== -1) {
+        trackUmami("replication-data-click");
+      } else if (href.indexOf("doi.org") !== -1) {
+        trackUmami("doi-article-click");
+      } else if (link.closest(".media-row") || link.closest("#sec-media-home")) {
+        trackUmami("media-appearance-click");
+      }
+    }
+  });
+
+  // 7. Interactive Empirical Data Lab — Hydrated 100% from script-generated #empirical-lab-data JSON (Zero hardcoded values!)
+  const labStage = document.getElementById("lab-svg-container");
+  const labDataEl = document.getElementById("empirical-lab-data");
+  if (labStage && labDataEl) {
+    const payload = JSON.parse(labDataEl.textContent);
+    const datasets = payload.datasets;
+
+    let currentMode = datasets.biddle ? "biddle" : "unga";
+    let selectedId = datasets[currentMode].default_id || "CZE";
+    const controlsWrap = document.getElementById("lab-country-controls");
+    const titleEl = document.getElementById("lab-chart-title");
+    const subEl = document.getElementById("lab-chart-sub");
+    const noteEl = document.getElementById("lab-chart-note");
+
+    function renderLineChart(ds, items, accentHex, inkHex, bgHex) {
+      const W = 560, H = 220, padL = 42, padR = 24, padT = 22, padB = 34;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const yrs = ds.years;
+      const maxY = ds.max_y;
+
+      function xPos(i) { return padL + (i / (yrs.length - 1)) * plotW; }
+      function yPos(v) { return padT + plotH - (v / maxY) * plotH; }
+
+      let svg = '<svg viewBox="0 0 ' + W + " " + H + '" width="100%" height="220" role="img" aria-label="' + ds.title + '">';
+      const unitSuffix = ds.unit_suffix || "";
+      for (let g = 0; g <= 3; g++) {
+        const gv = (maxY / 3) * g;
+        const gy = yPos(gv);
+        const lbl = unitSuffix === "%" ? Math.round(gv) + "%" : gv.toFixed(1);
+        svg += '<line x1="' + padL + '" y1="' + gy + '" x2="' + (W - padR) + '" y2="' + gy + '" stroke="' + inkHex + '" stroke-opacity="0.14" stroke-dasharray="2 3"/>';
+        svg += '<text x="' + (padL - 8) + '" y="' + (gy + 4) + '" text-anchor="end" font-size="10.5" fill="' + inkHex + '" opacity="0.55" font-family="JetBrains Mono, monospace">' + lbl + "</text>";
+      }
+      // Show all x-ticks for 7-point campaign day grids, or every 4 years for 21-year UNGA grid
+      yrs.forEach(function (yr, idx) {
+        if (ds.show_all_xticks || idx % 4 === 0 || idx === yrs.length - 1) {
+          svg += '<text x="' + xPos(idx) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="10.5" fill="' + inkHex + '" opacity="0.7" font-family="JetBrains Mono, monospace">' + yr + "</text>";
+        }
+      });
+
+      items.slice().sort(function (a, b) { return a.id === selectedId ? 1 : (b.id === selectedId ? -1 : 0); }).forEach(function (item) {
+        const isHi = item.id === selectedId;
+        const strokeCol = isHi ? accentHex : inkHex;
+        const pts = item.values.map(function (v, idx) { return xPos(idx) + "," + yPos(v); }).join(" ");
+        svg += '<polyline fill="none" stroke="' + strokeCol + '" stroke-width="' + (isHi ? "2.5" : "1.15") + '" stroke-opacity="' + (isHi ? "1" : "0.22") + '" points="' + pts + '"/>';
+        if (isHi) {
+          const midIdx = Math.floor(item.values.length / 2);
+          item.values.forEach(function (v, idx) {
+            svg += '<circle cx="' + xPos(idx) + '" cy="' + yPos(v) + '" r="3.2" fill="' + accentHex + '" stroke="' + bgHex + '" stroke-width="1.2"/>';
+            if (idx === 0 || idx === midIdx || idx === item.values.length - 1) {
+              const vStr = unitSuffix === "%" ? (v.toFixed(1) + "%") : v.toFixed(2);
+              const anchor = idx === 0 ? "start" : (idx === item.values.length - 1 ? "end" : "middle");
+              const lx = idx === 0 ? (xPos(idx) + 4) : (idx === item.values.length - 1 ? (xPos(idx) - 2) : xPos(idx));
+              svg += '<text x="' + lx + '" y="' + (yPos(v) - 8) + '" text-anchor="' + anchor + '" font-size="10" font-weight="700" fill="' + accentHex + '" font-family="JetBrains Mono, monospace">' + vStr + "</text>";
+            }
+          });
+        }
+      });
+      svg += "</svg>";
+      return svg;
+    }
+
+    function renderBarChart(ds, items, accentHex, inkHex) {
+      const rowH = 22;
+      const padL = 74, padR = 66, padT = 10, padB = 18;
+      const W = 560;
+      const H = padT + items.length * rowH + padB;
+      const plotW = W - padL - padR;
+      const maxX = ds.max_x;
+
+      let svg = '<svg viewBox="0 0 ' + W + " " + H + '" width="100%" height="' + H + '" role="img" aria-label="' + ds.title + '">';
+      items.forEach(function (item, idx) {
+        const isHi = item.id === selectedId;
+        const y = padT + idx * rowH;
+        const barW = Math.max(2, (item.value / maxX) * plotW);
+        const fillCol = isHi ? accentHex : inkHex;
+        const fillOp = isHi ? "1" : "0.24";
+        const weight = isHi ? "700" : "300";
+
+        svg += '<text x="' + (padL - 8) + '" y="' + (y + 14) + '" text-anchor="end" font-size="10.5" font-weight="' + weight + '" fill="' + (isHi ? accentHex : inkHex) + '" font-family="JetBrains Mono, monospace">#' + item.rank + " " + item.iso3 + "</text>";
+        svg += '<rect x="' + padL + '" y="' + (y + 3) + '" width="' + barW.toFixed(1) + '" height="13" fill="' + fillCol + '" fill-opacity="' + fillOp + '"/>';
+        svg += '<text x="' + (padL + barW + 6).toFixed(1) + '" y="' + (y + 14) + '" text-anchor="start" font-size="10" font-weight="' + weight + '" fill="' + (isHi ? accentHex : inkHex) + '" font-family="JetBrains Mono, monospace">' + item.value.toFixed(3) + "%</text>";
+      });
+      svg += "</svg>";
+      return svg;
+    }
+
+    function renderLab() {
+      const ds = datasets[currentMode];
+      const items = ds.items || [];
+      let currentItem = items.find(function (it) { return it.id === selectedId; }) || items[0];
+      selectedId = currentItem.id;
+
+      const accentHex = cssVar("--color-accent", "#B91C1C");
+      const inkHex = cssVar("--color-ink", "#0F1419");
+      const bgHex = cssVar("--color-surface-raised", "#FAF9F6");
+
+      titleEl.textContent = ds.title;
+      subEl.textContent = ds.subtitle;
+      noteEl.innerHTML =
+        "<strong>" + currentItem.label.toUpperCase() + " —</strong> " + currentItem.note +
+        '<div style="margin-top:8px;font-family:\'JetBrains Mono\',monospace;font-size:11px;opacity:0.75;">' +
+        "PROVENANCE: <code>" + ds.source_file + "</code> (N=" + ds.n_obs + ", sha256:" + ds.sha256 + ") &rarr; <code>" + payload.pipeline + "</code> &rarr; <a href=\"" + ds.source_url + "\" target=\"_blank\" rel=\"noopener\">Verify raw CSV on OSF</a></div>";
+
+      const unitSuffix = ds.unit_suffix || "";
+      controlsWrap.innerHTML = "";
+      items.forEach(function (item) {
+        const isHi = item.id === selectedId;
+        const metricRight = ds.chart_type === "bar"
+          ? ("#" + item.rank + " · " + item.value.toFixed(2) + "%")
+          : (unitSuffix === "%" ? (item.latest.toFixed(1) + "%") : item.latest.toFixed(2));
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "lab-country-btn" + (isHi ? " active" : "");
+        b.innerHTML =
+          "<span>" + item.label + "</span>" +
+          '<span style="font-family:\'JetBrains Mono\',monospace;font-size:11.5px;flex-shrink:0;margin-left:8px;">' + metricRight + "</span>";
+        b.addEventListener("click", function () {
+          selectedId = item.id;
+          renderLab();
+        });
+        controlsWrap.appendChild(b);
+      });
+
+      if (ds.chart_type === "bar") {
+        labStage.innerHTML = renderBarChart(ds, items, accentHex, inkHex);
+      } else {
+        labStage.innerHTML = renderLineChart(ds, items, accentHex, inkHex, bgHex);
+      }
+    }
+
+    document.querySelectorAll(".lab-tab-btn").forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        document.querySelectorAll(".lab-tab-btn").forEach(function (t) { t.classList.remove("active"); });
+        tab.classList.add("active");
+        currentMode = tab.getAttribute("data-lab") || "unga";
+        selectedId = datasets[currentMode].default_id || "CZE";
+        renderLab();
+      });
+    });
+
+    const themeToggle = document.querySelector(".quarto-color-scheme-toggle");
+    if (themeToggle) {
+      themeToggle.addEventListener("click", function () {
+        setTimeout(renderLab, 60);
+      });
+    }
+
+    renderLab();
+  }
+
+  // 8. Expand / Collapse Abstract & BibTeX Drawers + Copy BibTeX
+  document.addEventListener("click", function (e) {
+    const toggleBtn = e.target.closest(".pub-toggle-btn");
+    if (toggleBtn) {
+      const targetId = toggleBtn.getAttribute("data-target");
+      const drawer = document.getElementById(targetId);
+      if (drawer) {
+        const isHidden = drawer.hasAttribute("hidden");
+        if (isHidden) {
+          drawer.removeAttribute("hidden");
+          toggleBtn.setAttribute("aria-expanded", "true");
+        } else {
+          drawer.setAttribute("hidden", "");
+          toggleBtn.setAttribute("aria-expanded", "false");
+        }
+      }
+      return;
+    }
+
+    const copyBtn = e.target.closest(".pub-copy-bib");
+    if (copyBtn) {
+      const key = copyBtn.getAttribute("data-bib");
+      const pre = document.getElementById("bib-code-" + key);
+      if (pre && navigator.clipboard) {
+        navigator.clipboard.writeText(pre.innerText).then(function () {
+          const orig = copyBtn.innerHTML;
+          copyBtn.innerHTML = "COPIED";
+          trackUmami("bibtex-copy");
+          showToast("COPIED BIBTEX CITATION");
+          setTimeout(function () { copyBtn.innerHTML = orig; }, 1600);
+        });
+      }
+    }
+  });
+
+  // 9. Interactive Publications Search, Filter Pills & Clickable Year Histogram
+  const searchInput = document.getElementById("pub-search-input");
+  const filterPills = document.querySelectorAll(".pub-filter-pill");
+  const catalog = document.getElementById("pub-catalog-container");
+  const emptyState = document.getElementById("pub-empty-state");
+  const countEl = document.getElementById("pub-visible-count");
+  const histWrap = document.getElementById("pub-year-histogram");
+
+  if (catalog) {
+    const cards = Array.from(catalog.querySelectorAll(".pub-card"));
+    let activeFilter = "all";
+    let activeYear = null;
+
+    if (histWrap) {
+      const yearCounts = {};
+      cards.forEach(function (c) {
+        const y = c.getAttribute("data-year");
+        if (y && /^\d{4}$/.test(y)) yearCounts[y] = (yearCounts[y] || 0) + 1;
+      });
+      const yearsSorted = Object.keys(yearCounts).sort();
+      const maxC = Math.max.apply(null, Object.values(yearCounts).concat([1]));
+      histWrap.innerHTML = "";
+      yearsSorted.forEach(function (yr) {
+        const cnt = yearCounts[yr];
+        const pct = Math.max(12, Math.round((cnt / maxC) * 48));
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pub-year-bar-btn";
+        btn.setAttribute("data-yr", yr);
+        btn.setAttribute("title", yr + ": " + cnt + " output(s) — click to filter");
+        btn.innerHTML =
+          '<span style="font-family:\'JetBrains Mono\',monospace;font-size:11px;">' + cnt + "</span>" +
+          '<span class="pub-year-bar-fill" style="height:' + pct + 'px;"></span>' +
+          '<span class="pub-year-bar-lbl">' + yr + "</span>";
+        btn.addEventListener("click", function () {
+          if (activeYear === yr) {
+            activeYear = null;
+            btn.classList.remove("active");
+          } else {
+            activeYear = yr;
+            histWrap.querySelectorAll(".pub-year-bar-btn").forEach(function (b) { b.classList.remove("active"); });
+            btn.classList.add("active");
+          }
+          applyFilters();
+        });
+        histWrap.appendChild(btn);
+      });
+    }
+
+    function applyFilters() {
+      const q = (searchInput ? searchInput.value : "").trim().toLowerCase();
+      let shown = 0;
+
+      cards.forEach(function (card) {
+        const cat = card.getAttribute("data-category");
+        const yr = card.getAttribute("data-year");
+        const hasRep = card.getAttribute("data-replication") === "true";
+        const isOa = card.getAttribute("data-oa") === "true";
+        const blob = card.getAttribute("data-search") || "";
+
+        let matchesType = true;
+        if (activeFilter === "replication") matchesType = hasRep || isOa;
+        else if (activeFilter !== "all") matchesType = cat === activeFilter;
+
+        const matchesYear = !activeYear || yr === activeYear;
+        const matchesQuery = !q || blob.indexOf(q) !== -1;
+
+        if (matchesType && matchesYear && matchesQuery) {
+          card.style.display = "";
+          shown += 1;
+        } else {
+          card.style.display = "none";
+        }
+      });
+
+      if (countEl) {
+        countEl.textContent = "SHOWING " + shown + " OF " + cards.length + (activeYear ? " · YEAR " + activeYear : "");
+      }
+      if (emptyState) {
+        if (shown === 0) emptyState.removeAttribute("hidden");
+        else emptyState.setAttribute("hidden", "");
+      }
+    }
+
+    filterPills.forEach(function (pill) {
+      pill.addEventListener("click", function () {
+        filterPills.forEach(function (p) { p.classList.remove("active"); });
+        pill.classList.add("active");
+        activeFilter = pill.getAttribute("data-filter") || "all";
+        applyFilters();
+      });
+    });
+
+    if (searchInput) searchInput.addEventListener("input", applyFilters);
+  }
+
+  // 10. Subtle Scroll-Reveal Micro-Interaction (Progressive Enhancement)
+  if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.documentElement.classList.add("js-motion-ready");
+    const revealObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-visible");
+        revealObs.unobserve(entry.target);
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll(".studio-plate, .editorial-section, .editorial-dispatch-bar").forEach(function (el) {
+      el.classList.add("js-reveal");
+      revealObs.observe(el);
+    });
+  }
+});
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const disableStylesheet = (stylesheets) => {
+    for (let i=0; i < stylesheets.length; i++) {
+      const stylesheet = stylesheets[i];
+      stylesheet.rel = 'prefetch';
+    }
+  }
+  const enableStylesheet = (stylesheets) => {
+    for (let i=0; i < stylesheets.length; i++) {
+      const stylesheet = stylesheets[i];
+      stylesheet.rel = 'stylesheet';
+    }
+  }
+  const manageTransitions = (selector, allowTransitions) => {
+    const els = window.document.querySelectorAll(selector);
+    for (let i=0; i < els.length; i++) {
+      const el = els[i];
+      if (allowTransitions) {
+        el.classList.remove('notransition');
+      } else {
+        el.classList.add('notransition');
+      }
+    }
+  }
+  const toggleColorMode = (alternate) => {
+    // Switch the stylesheets
+    const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+    manageTransitions('#quarto-margin-sidebar .nav-link', false);
+    if (alternate) {
+      enableStylesheet(alternateStylesheets);
+      for (const sheetNode of alternateStylesheets) {
+        if (sheetNode.id === "quarto-bootstrap") {
+          toggleBodyColorMode(sheetNode);
+        }
+      }
+    } else {
+      disableStylesheet(alternateStylesheets);
+      toggleBodyColorPrimary();
+    }
+    manageTransitions('#quarto-margin-sidebar .nav-link', true);
+    // Switch the toggles
+    const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+    for (let i=0; i < toggles.length; i++) {
+      const toggle = toggles[i];
+      if (toggle) {
+        if (alternate) {
+          toggle.classList.add("alternate");     
+        } else {
+          toggle.classList.remove("alternate");
+        }
+      }
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455)
+    if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+      manageTransitions("body", false);
+      window.scrollTo(0, 1);
+      setTimeout(() => {
+        window.scrollTo(0, 0);
+        manageTransitions("body", true);
+      }, 40);  
+    }
+  }
+  const isFileUrl = () => { 
+    return window.location.protocol === 'file:';
+  }
+  const hasAlternateSentinel = () => {  
+    let styleSentinel = getColorSchemeSentinel();
+    if (styleSentinel !== null) {
+      return styleSentinel === "alternate";
+    } else {
+      return false;
+    }
+  }
+  const setStyleSentinel = (alternate) => {
+    const value = alternate ? "alternate" : "default";
+    if (!isFileUrl()) {
+      window.localStorage.setItem("quarto-color-scheme", value);
+    } else {
+      localAlternateSentinel = value;
+    }
+  }
+  const getColorSchemeSentinel = () => {
+    if (!isFileUrl()) {
+      const storageValue = window.localStorage.getItem("quarto-color-scheme");
+      return storageValue != null ? storageValue : localAlternateSentinel;
+    } else {
+      return localAlternateSentinel;
+    }
+  }
+  let localAlternateSentinel = 'default';
+  // Dark / light mode switch
+  window.quartoToggleColorScheme = () => {
+    // Read the current dark / light value 
+    let toAlternate = !hasAlternateSentinel();
+    toggleColorMode(toAlternate);
+    setStyleSentinel(toAlternate);
+  };
+  // Ensure there is a toggle, if there isn't float one in the top right
+  if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+    const a = window.document.createElement('a');
+    a.classList.add('top-right');
+    a.classList.add('quarto-color-scheme-toggle');
+    a.href = "";
+    a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+    const i = window.document.createElement("i");
+    i.classList.add('bi');
+    a.appendChild(i);
+    window.document.body.appendChild(a);
+  }
+  // Switch to dark mode if need be
+  if (hasAlternateSentinel()) {
+    toggleColorMode(true);
+  } else {
+    toggleColorMode(false);
+  }
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button', {
+    text: function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+  });
+  clipboard.on('success', function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  });
+  function tippyHover(el, contentFn) {
+    const config = {
+      allowHTML: true,
+      content: contentFn,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start'
+    };
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      return note.innerHTML;
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">© 2026 Mgr. Jakub Stauber, Ph.D.&nbsp;· Institute of Political Studies, FSV UK, Charles University</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item">
+    <a class="nav-link" href="https://orcid.org/0000-0002-5548-5178">ORCID: 0000-0002-5548-5178</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="https://scholar.google.com/citations?user=RZ_TSfwAAAAJ&amp;hl=en">Google Scholar</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="../../../references.bib">BibTeX (.bib)</a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
+
+
+
+<script src="../../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

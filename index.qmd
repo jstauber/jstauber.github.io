@@ -8,17 +8,13 @@ page-layout: full
 ```{=html}
 <div class="editorial-wrap">
 
-  <!-- ASYMMETRIC FLUSH-LEFT EDITORIAL MASTHEAD (UNBOXED OPEN CANVAS) -->
+  <!-- ASYMMETRIC FLUSH-LEFT EDITORIAL MASTHEAD (PURE ARCHIVAL PAPER) -->
   <section class="hero-masthead" aria-label="Introduction">
-    <canvas id="hero-network-canvas" aria-hidden="true"></canvas>
-
     <div class="hero-main">
       <div class="hero-meta-bar">
-        <span class="hero-meta-accent">CHARLES UNIVERSITY · FSV UK</span>
+        <span class="hero-meta-accent">CHARLES UNIVERSITY · IPS FSV UK</span>
         <span>/</span>
-        <span>INSTITUTE OF POLITICAL STUDIES</span>
-        <span>/</span>
-        <span>PRAGUE · JINONICE C513</span>
+        <span>PRAGUE</span>
       </div>
 
       <h1 class="hero-name">Jakub Stauber, <span class="degree-light">Ph.D.</span></h1>
@@ -28,18 +24,19 @@ page-layout: full
       </p>
 
       <div class="hero-actions">
-        <a class="btn-academic btn-academic-primary" href="publications.html">Publications &amp; BibTeX</a>
-        <a class="btn-academic" href="#empirical-sandbox">Empirical Data Lab</a>
+        <a class="btn-academic btn-academic-primary" href="publications.html">Publications</a>
         <a class="btn-academic" href="cv.html">Curriculum Vitae</a>
       </div>
     </div>
 
     <div class="hero-colophon" role="complementary" aria-label="Portrait & Academic Identifiers">
       <div class="hero-portrait-frame">
-        <picture>
-          <source srcset="assets/profile.webp" type="image/webp">
-          <img src="assets/profile.jpg" alt="Portrait of Jakub Stauber, Assistant Professor at Charles University" class="hero-avatar" width="272" height="292">
-        </picture>
+        <div class="hero-portrait-img-wrap">
+          <picture>
+            <source srcset="assets/profile.webp" type="image/webp">
+            <img src="assets/profile.jpg" alt="Mgr. Jakub Stauber, Ph.D. — Assistant Professor of Political Science, Charles University (IPS FSV UK)" class="hero-avatar" width="344" height="458" fetchpriority="high">
+          </picture>
+        </div>
       </div>
       <div class="colophon-spec">
         <div class="colophon-row">
@@ -60,6 +57,18 @@ page-layout: full
 ```
 
 {{< include _generated/metrics_bar.html >}}
+
+```{=html}
+  <figure class="studio-plate">
+    <div class="studio-plate-frame">
+      <img src="assets/art/fsv-uk-plate.jpg" alt="Modern brass-lattice facade of the Faculty of Social Sciences, Charles University (FSV UK) Jinonice Campus in Prague bearing the Charles University seal" width="1280" height="520" loading="lazy">
+    </div>
+    <figcaption>
+      <span>PRAGUE · FACULTY OF SOCIAL SCIENCES, CHARLES UNIVERSITY (FSV UK JINONICE)</span>
+      <span>PHOTO: MOJMÍR CHURAVÝ (CC BY-SA 4.0)</span>
+    </figcaption>
+  </figure>
+```
 
 {{< include _generated/empirical_data_script.html >}}
 
@@ -152,7 +161,7 @@ page-layout: full
         Automatically synchronized weekly via ORCID, OpenAlex, and CrossRef.
       </p>
       <p style="margin-top:24px;">
-        <a class="btn-academic" href="publications.html">Full Archive (17) &rarr;</a>
+        <a class="btn-academic" href="publications.html">Full Archive &rarr;</a>
       </p>
     </div>
 

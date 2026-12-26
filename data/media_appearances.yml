@@ -1,6 +1,22 @@
 # Verified Public Media Appearances & Commentary — Mgr. Jakub Stauber, Ph.D.
 # Merged with automated Google News RSS discovery by scripts/sync_media.py
 appearances:
+  - date: "2026-12-22"
+    outlet: "Česká televize — Studio 6"
+    format: "tv"
+    language: "cs"
+    title: "Závěry jednání vlády a koaliční rady (Studio 6)"
+    topic: "Live morning television broadcast analyzing government decisions and coalition council negotiations"
+    url: "https://www.ceskatelevize.cz/porady/1096902795-studio-6/226411010101222/cast/1227275/"
+
+  - date: "2026-10-27"
+    outlet: "Česká televize — Studio 6"
+    format: "tv"
+    language: "cs"
+    title: "Koalice podpořila zrušení poplatků za ČT a ČRo; Debata o financování veřejnoprávních médií (Studio 6)"
+    topic: "Live Studio 6 analysis of coalition proposals to abolish public-service broadcasting fees and public-media governance"
+    url: "https://www.ceskatelevize.cz/porady/1096902795-studio-6/226411010101027/cast/1216333/"
+
   - date: "2026-07-21"
     outlet: "ČT24 (Česká televize)"
     format: "online"
@@ -8,6 +24,14 @@ appearances:
     title: "Výroky o zaujatých soudech podrývají důvěru v justici, varuje Pavel"
     topic: "Expert commentary on constitutional relations and institutional statements regarding the judiciary"
     url: "https://ct24.ceskatelevize.cz/clanek/domaci/vyroky-o-zaujatych-soudech-podryvaji-duveru-v-justici-varuje-pavel-375804"
+
+  - date: "2026-06-12"
+    outlet: "Česká televize — Studio 6"
+    format: "tv"
+    language: "cs"
+    title: "Mimořádná sněmovna (Studio 6)"
+    topic: "Live morning television broadcast commentary on an extraordinary session of the Chamber of Deputies"
+    url: "https://www.ceskatelevize.cz/porady/1096902795-studio-6/226411010100612/cast/1193228/"
 
   - date: "2026-01-26"
     outlet: "Česká televize — Studio 6"
@@ -33,6 +57,14 @@ appearances:
     topic: "Commentary on intra-party leadership competition and organizational trajectory of the Czech Pirate Party"
     url: "https://ct24.ceskatelevize.cz/clanek/domaci/hrib-bude-obhajovat-kreslo-predsedy-piratu-vyzve-ho-witosz-369309"
 
+  - date: "2026-01-16"
+    outlet: "Česká televize — Studio 6"
+    format: "tv"
+    language: "cs"
+    title: "Vláda Andreje Babiše má důvěru sněmovny (Studio 6)"
+    topic: "Live morning television broadcast analysis following the parliamentary confidence vote for the government of Andrej Babiš"
+    url: "https://www.ceskatelevize.cz/porady/1096902795-studio-6/226411010100116/cast/1163278/"
+
   - date: "2025-11-10"
     outlet: "Česká televize — Studio 6"
     format: "tv"
@@ -48,6 +80,14 @@ appearances:
     title: "Babiš chce řešit údajné starší Turkovy výroky, věc považuje za závažnou"
     topic: "Political analysis of post-election cabinet negotiations and ministerial nominations"
     url: "https://ct24.ceskatelevize.cz/clanek/domaci/babis-chce-resit-turkovy-starsi-vyroky-vec-povazuje-za-zavaznou-365968"
+
+  - date: "2025-10-07"
+    outlet: "Česká televize — Studio 6"
+    format: "tv"
+    language: "cs"
+    title: "Pokračuje povolební vyjednávání (Studio 6)"
+    topic: "Live Studio 6 analysis of ongoing post-election coalition negotiations"
+    url: "https://www.ceskatelevize.cz/porady/1096902795-studio-6/225411010101007/cast/1143412/"
 
   - date: "2025-09-23"
     outlet: "Podcast 10:35 (YouTube Music & YouTube)"

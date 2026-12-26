@@ -8,9 +8,33 @@ page-layout: full
 
 ```{=html}
 <div class="editorial-wrap">
-  <p class="hero-lead" style="margin-top:16px; margin-bottom:48px;">
-    <strong>Mgr. Jakub Stauber, Ph.D.</strong> is an Assistant Professor at the Department of Political Science, Institute of Political Studies, Faculty of Social Sciences, Charles University (<strong>IPS FSV UK</strong>) in Prague.
-  </p>
+  <section class="about-dossier" aria-label="Faculty Dossier">
+    <div class="about-dossier-media">
+      <figure class="hero-portrait-frame">
+        <div class="hero-portrait-img-wrap">
+          <picture>
+            <source srcset="assets/profile.webp" type="image/webp">
+            <img src="assets/profile.jpg" alt="Official faculty portrait of Mgr. Jakub Stauber, Ph.D. at Charles University" class="hero-avatar" width="264" height="352">
+          </picture>
+        </div>
+        <figcaption class="hero-portrait-caption">
+          <span>IPS FSV UK · JINONICE</span>
+          <a href="assets/jakub-stauber-portrait.jpg" download="Jakub-Stauber-Charles-University.jpg">PRESS JPG &darr;</a>
+        </figcaption>
+      </figure>
+    </div>
+    <div class="about-dossier-body">
+      <span class="editorial-kicker">Faculty Dossier · Charles University</span>
+      <p class="hero-lead" style="margin-top:8px; margin-bottom:24px;">
+        <strong>Mgr. Jakub Stauber, Ph.D.</strong> is an Assistant Professor at the Department of Political Science, Institute of Political Studies, Faculty of Social Sciences, Charles University (<strong>IPS FSV UK</strong>) in Prague, specializing in <strong>quantitative methods</strong>, <strong>natural language processing (NLP)</strong>, <strong>political parties</strong>, and <strong>European security</strong>.
+      </p>
+      <div class="hero-actions">
+        <a class="btn-academic btn-academic-primary" href="mailto:jakub.stauber@fsv.cuni.cz">jakub.stauber@fsv.cuni.cz</a>
+        <a class="btn-academic" href="cv.html">Curriculum Vitae</a>
+        <a class="btn-academic" href="assets/jakub-stauber-portrait.jpg" download="Jakub-Stauber-Charles-University.jpg">Download Press Portrait</a>
+      </div>
+    </div>
+  </section>
 
   <section class="editorial-section" aria-labelledby="about-bio">
     <div class="editorial-section-aside">

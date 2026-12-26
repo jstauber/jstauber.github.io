@@ -73,6 +73,7 @@ document.addEventListener("DOMContentLoaded", function () {
     { label: "Research Consortia (GLOWIN · SYRI · AuthLIB)", tag: "Page", href: rootPrefix + "research.html", icon: "bi-globe2" },
     { label: "Teaching — AI & LLMs in Politics / Quantitative Methods", tag: "Page", href: rootPrefix + "teaching.html", icon: "bi-mortarboard" },
     { label: "Media & Public Commentary (ČT24 · Studio 6 · Press)", tag: "Page", href: rootPrefix + "media.html", icon: "bi-broadcast" },
+    { label: "Research Note: Party Preferences & COVID-19 Polarization (PSR 2026)", tag: "Note", href: rootPrefix + "blog/posts/2026-11-15-covid-polarization-party-preferences/index.html", icon: "bi-journal-richtext" },
     { label: "Research Note: Suwałki Gap Monte Carlo Deterrence Explorer", tag: "Simulation", href: rootPrefix + "blog/posts/2025-08-10-suwalki-gap-monte-carlo-deterrence/index.html", icon: "bi-graph-up" },
     { label: "Research Notes & Dispatches", tag: "Page", href: rootPrefix + "blog/index.html", icon: "bi-newspaper" },
     { label: "Curriculum Vitae (Print-Ready Ledger)", tag: "Page", href: rootPrefix + "cv.html", icon: "bi-file-earmark-person" },
@@ -197,138 +198,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // 4. Monochrome Ink + Charles Crimson Network Graph Canvas in Masthead
-  const canvas = document.getElementById("hero-network-canvas");
-  if (canvas && canvas.getContext) {
-    const ctx = canvas.getContext("2d");
-    let w = 0, h = 0;
-    const nodes = [];
-    const NODE_COUNT = 22;
-    const mouse = { x: -999, y: -999 };
-
-    function resize() {
-      const rect = canvas.parentElement.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      w = rect.width;
-      h = rect.height;
-      canvas.width = w * dpr;
-      canvas.height = h * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-    resize();
-    window.addEventListener("resize", resize);
-
-    for (let i = 0; i < NODE_COUNT; i++) {
-      nodes.push({
-        x: Math.random() * (w || 900),
-        y: Math.random() * (h || 380),
-        vx: (Math.random() - 0.5) * 0.28,
-        vy: (Math.random() - 0.5) * 0.28,
-        r: i % 6 === 0 ? 2.8 : 1.6,
-        accent: i % 5 === 0
-      });
-    }
-
-    canvas.parentElement.addEventListener("mousemove", function (e) {
-      const r = canvas.parentElement.getBoundingClientRect();
-      mouse.x = e.clientX - r.left;
-      mouse.y = e.clientY - r.top;
-    });
-    canvas.parentElement.addEventListener("mouseleave", function () {
-      mouse.x = -999; mouse.y = -999;
-    });
-
-    function drawGraph() {
-      ctx.clearRect(0, 0, w, h);
-      const isDark = document.body.classList.contains("quarto-dark");
-      const inkRgb = isDark ? "243,241,236" : "15,20,25";
-      const accRgb = isDark ? "239,68,68" : "185,28,28";
-
-      for (let i = 0; i < nodes.length; i++) {
-        const n = nodes[i];
-        n.x += n.vx;
-        n.y += n.vy;
-        if (n.x < 0 || n.x > w) n.vx *= -1;
-        if (n.y < 0 || n.y > h) n.vy *= -1;
-
-        for (let j = i + 1; j < nodes.length; j++) {
-          const m = nodes[j];
-          const dx = n.x - m.x;
-          const dy = n.y - m.y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 130) {
-            const alpha = (1 - dist / 130) * (isDark ? 0.16 : 0.09);
-            ctx.strokeStyle = "rgba(" + inkRgb + "," + alpha + ")";
-            ctx.lineWidth = 1;
-            ctx.beginPath();
-            ctx.moveTo(n.x, n.y);
-            ctx.lineTo(m.x, m.y);
-            ctx.stroke();
-          }
-        }
-
-        const mdx = n.x - mouse.x;
-        const mdy = n.y - mouse.y;
-        const mdist = Math.sqrt(mdx * mdx + mdy * mdy);
-        if (mdist < 150) {
-          ctx.strokeStyle = "rgba(" + accRgb + "," + ((1 - mdist / 150) * 0.28) + ")";
-          ctx.beginPath();
-          ctx.moveTo(n.x, n.y);
-          ctx.lineTo(mouse.x, mouse.y);
-          ctx.stroke();
-        }
-
-        ctx.fillStyle = n.accent
-          ? "rgba(" + accRgb + ",0.55)"
-          : "rgba(" + inkRgb + ",0.28)";
-        ctx.beginPath();
-        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      requestAnimationFrame(drawGraph);
-    }
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      requestAnimationFrame(drawGraph);
-    }
-  }
-
-  // 5. Dynamic Research Stream Typewriter
-  const tickerEl = document.getElementById("hero-stream-text");
-  if (tickerEl) {
-    const phrases = [
-      "GLOWIN DATASET V1 (OSF 2X9R3): 147 STATES · >3.4M ARTICLES · >2,200 OUTLETS · 63 LANGUAGES",
-      "UNGA VOTING IRT (OSF 6J9TS): 4,238 COUNTRY-YEAR IDEAL POINTS (2004–2025, PSCL::IDEAL)",
-      "EUROPEAN SECURITY (2024, 2026): NATO 2005–2019 PANEL & SUWAŁKI GAP MONTE CARLO MODELS",
-      "POLITICAL STUDIES REVIEW (2026) & EAST EUROPEAN POLITICS (2018, 2024): PARTY POLITICS"
-    ];
-    let pIdx = 0, cIdx = 0, deleting = false;
-    function tick() {
-      const current = phrases[pIdx];
-      if (!deleting) {
-        cIdx++;
-        tickerEl.textContent = current.slice(0, cIdx);
-        if (cIdx >= current.length) {
-          deleting = true;
-          setTimeout(tick, 2800);
-          return;
-        }
-        setTimeout(tick, 28);
-      } else {
-        cIdx--;
-        tickerEl.textContent = current.slice(0, cIdx);
-        if (cIdx <= 0) {
-          deleting = false;
-          pIdx = (pIdx + 1) % phrases.length;
-          setTimeout(tick, 240);
-          return;
-        }
-        setTimeout(tick, 14);
-      }
-    }
-    tick();
-  }
-
-  // 6. One-Click Email Copy & Hobby-Plan Academic Outbound Event Tracking
+  // 4. One-Click Email Copy & Hobby-Plan Academic Outbound Event Tracking
   document.addEventListener("click", function (e) {
     const emailBtn = e.target.closest(".dossier-copy-email");
     if (emailBtn) {
@@ -633,6 +503,22 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     if (searchInput) searchInput.addEventListener("input", applyFilters);
+  }
+
+  // 10. Subtle Scroll-Reveal Micro-Interaction (Progressive Enhancement)
+  if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.documentElement.classList.add("js-motion-ready");
+    const revealObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-visible");
+        revealObs.unobserve(entry.target);
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll(".studio-plate, .editorial-section, .editorial-dispatch-bar").forEach(function (el) {
+      el.classList.add("js-reveal");
+      revealObs.observe(el);
+    });
   }
 });
 </script>

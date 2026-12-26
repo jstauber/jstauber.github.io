@@ -22,7 +22,7 @@ page-layout: full
     </div>
 
     <div class="editorial-ledger">
-      <article class="ledger-row" id="glowin">
+      <article class="ledger-row ledger-row-media" id="glowin">
         <span class="ledger-num">01</span>
         <div class="ledger-body">
           <div class="ledger-meta">CHARLES UNIVERSITY (PRIMUS PROGRAMME · PI: DOC. MICHAL PARÍZEK, PH.D.)</div>
@@ -33,9 +33,12 @@ page-layout: full
             <a class="pub-btn" href="https://osf.io/2x9r3/" target="_blank" rel="noopener">OSF Dataset V1 (147 States)</a>
           </div>
         </div>
+        <a class="research-thumb" href="blog/posts/2026-08-10-open-datasets-glowin-unga/index.html" aria-label="Read GLOWIN and UNGA open datasets note">
+          <img src="assets/art/note-glowin-unga.jpg" alt="United Nations General Assembly Hall during a plenary session in New York" width="1280" height="800" loading="lazy">
+        </a>
       </article>
 
-      <article class="ledger-row" id="authlib-syri">
+      <article class="ledger-row ledger-row-media" id="authlib-syri">
         <span class="ledger-num">02</span>
         <div class="ledger-body">
           <div class="ledger-meta">MASARYK UNIVERSITY · CHARLES UNIVERSITY · CZECH ACADEMY OF SCIENCES</div>
@@ -44,8 +47,12 @@ page-layout: full
           <div class="pub-actions" style="margin-top:16px;">
             <a class="pub-btn pub-btn-primary" href="https://www.syri.institute/" target="_blank" rel="noopener">SYRI Institute</a>
             <a class="pub-btn" href="https://doi.org/10.1177/14789299251410829" target="_blank" rel="noopener">2026 PSR Panel Study</a>
+            <a class="pub-btn" href="blog/posts/2026-11-15-covid-polarization-party-preferences/index.html">Research Note &rarr;</a>
           </div>
         </div>
+        <a class="research-thumb" href="blog/posts/2026-11-15-covid-polarization-party-preferences/index.html" aria-label="Read polarization research note">
+          <img src="assets/art/note-polarization.jpg" alt="Plenary hall of the Chamber of Deputies of the Parliament of the Czech Republic in Prague" width="920" height="575" loading="lazy">
+        </a>
       </article>
 
       <article class="ledger-row">
@@ -84,6 +91,22 @@ page-layout: full
     </div>
 
     <div class="editorial-ledger">
+      <article class="ledger-row ledger-row-media">
+        <span class="ledger-num">26</span>
+        <div class="ledger-body">
+          <div class="ledger-meta">DOI: 10.17605/OSF.IO/BJ5M8 · JAN KOFROŇ &amp; JAKUB STAUBER (EUROPEAN SECURITY 35(1))</div>
+          <h3>Suwałki Gap Deterrence Simulation Replication Archive</h3>
+          <p>R simulation scripts implementing Stephen Biddle’s (2004) formal force-employment model across 500,000 Monte Carlo draws alongside <em>The Military Balance 2024</em> European NATO equipment dataset.</p>
+          <div class="pub-actions" style="margin-top:16px;">
+            <a class="pub-btn pub-btn-primary" href="https://osf.io/bj5m8/" target="_blank" rel="noopener">OSF Repository</a>
+            <a class="pub-btn" href="blog/posts/2025-08-10-suwalki-gap-monte-carlo-deterrence/index.html">Interactive Note &rarr;</a>
+          </div>
+        </div>
+        <a class="research-thumb" href="blog/posts/2025-08-10-suwalki-gap-monte-carlo-deterrence/index.html" aria-label="Open Suwałki Gap interactive simulation note">
+          <img src="assets/art/note-suwalki.jpg" alt="NATO Enhanced Forward Presence troops servicing an armored tank barrel in a Baltic forest" width="1280" height="709" loading="lazy">
+        </a>
+      </article>
+
       <article class="ledger-row">
         <span class="ledger-num">26</span>
         <div class="ledger-body">

@@ -16,14 +16,23 @@ page-layout: full
 {{< include _generated/media_list.html >}}
 
 ```{=html}
-  <div class="editorial-dispatch-bar" style="margin-top:48px;">
-    <div>
-      <span class="editorial-kicker">Press Inquiries</span>
-      <h3>Media Availability (Czech &amp; English)</h3>
-      <p style="margin-bottom:0;">For broadcast interviews, background briefings, or data commentary, contact me at <strong>jakub.stauber@fsv.cuni.cz</strong> (Institute of Political Studies, FSV UK, Jinonice Campus).</p>
+  <div class="editorial-dispatch-bar press-kit-bar" style="margin-top:48px;">
+    <div class="press-kit-identity">
+      <a class="press-kit-thumb" href="assets/jakub-stauber-portrait.jpg" download="Jakub-Stauber-Charles-University.jpg" title="Download high-resolution official press portrait (864×1152 JPG)">
+        <picture>
+          <source srcset="assets/profile.webp" type="image/webp">
+          <img src="assets/profile.jpg" alt="Official press portrait of Jakub Stauber, Ph.D." width="88" height="117" loading="lazy">
+        </picture>
+      </a>
+      <div>
+        <span class="editorial-kicker">Press &amp; Broadcast Kit</span>
+        <h3>Media Availability (Czech &amp; English)</h3>
+        <p style="margin-bottom:0;">For broadcast interviews, background briefings, or quantitative political commentary, contact me at <strong>jakub.stauber@fsv.cuni.cz</strong> (Institute of Political Studies, FSV UK, Jinonice Campus). Official high-resolution press portrait cleared for editorial and broadcast use.</p>
+      </div>
     </div>
-    <div>
+    <div class="press-kit-actions">
       <a class="btn-academic btn-academic-primary" href="mailto:jakub.stauber@fsv.cuni.cz">jakub.stauber@fsv.cuni.cz</a>
+      <a class="btn-academic" href="assets/jakub-stauber-portrait.jpg" download="Jakub-Stauber-Charles-University.jpg">Press Portrait (Hi-Res)</a>
     </div>
   </div>
 </div>
