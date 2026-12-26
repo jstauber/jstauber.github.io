@@ -1,13 +1,13 @@
 {
   "summary": {
-    "updated_at": "2026-12-21 14:53 UTC",
+    "updated_at": "2026-12-26 23:52 UTC",
     "orcid": "0000-0002-5548-5178",
     "openalex_id": "https://openalex.org/A5004056923",
     "total_publications": 17,
     "peer_reviewed_articles": 10,
-    "total_citations": 120,
+    "total_citations": 121,
     "h_index": 6,
-    "i10_index": 3,
+    "i10_index": 4,
     "open_access_count": 11
   },
   "publications": [
@@ -343,7 +343,7 @@
       "doi": "10.1002/pa.2054",
       "oa_url": null,
       "is_oa": false,
-      "cited_by_count": 9,
+      "cited_by_count": 10,
       "abstract": "High level of distrust in political elites accompanied with a strong perception of corruption in Czech Republic has led to an increase of several anti‐corruption nongovernmental organisations' activities. About 18 organisations have created in 2013 an open coalition and established a project called “Reconstruction of the State” (Rekonstrukce státu). This project is oriented towards political parties and political elites to lead them to adopt nine anti‐corruption legislative proposals. This paper analyses how the project operates in its formal and informal aspects, which communication means are preferred and how the lobbyists interact with the politicians and political parties. Apart from the analysis of publicly available pieces of information from the project's website and official printed materials, semistructured interviews with activists and field research were performed. It can be seen that Reconstruction of the state has been most successful regarding agenda‐setting, but in the context of the legislative process, it has to face many obstacles either from legislators themselves or competitors with different goals.",
       "category": "article",
       "openalex_id": "https://openalex.org/W2992002527",
