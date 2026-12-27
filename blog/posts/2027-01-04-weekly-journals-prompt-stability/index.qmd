@@ -1,0 +1,43 @@
+---
+title: "Is Your Prompt Part of Your Finding? New LLM Papers in the Journals"
+description: "A new test for how much LLM annotations depend on prompt wording, plus four recent journal articles on rare threats, moral rhetoric, Kremlin propaganda and Russian embassies."
+author: "Jakub Stauber"
+date: "2027-01-04"
+categories: [Weekly, Journals, LLMs, Text Annotation]
+draft: true
+---
+
+*This is the journals issue of a weekly series on LLMs and tools for political data analysis. The other weeks cover new models, preprints, and tools. The papers come from the [Paper Picnic](https://paper-picnic.com/) lists of 13 November to 25 December 2026.*
+
+## Paper of the week: does rewording the prompt change the labels?
+
+Anyone who has coded political texts with an LLM has made small choices about how to word the prompt. In *Political Science Research and Methods*, [Barrie, Palaiologou and Törnberg](https://doi.org/10.1017/psrm.2026.10159) offer a way to measure how much those choices matter.
+
+They treat each run of the model as if it were a separate human coder and then compute Krippendorff's alpha across the runs. The result is a *prompt stability score*, and it comes in two versions:
+
+- **Same prompt, repeated.** Does the model agree with itself?
+- **Reworded prompts.** Does it still agree when the instruction is paraphrased but means the same thing?
+
+Across six datasets and 12 outcomes, including senators' tweets, UK manifestos and news articles, repeating the same prompt was mostly safe, with scores well above 0.8. Rewording it was riskier. Several tasks, among them stance detection in tweets, fell below 0.8 even when the paraphrases stayed close to the original.
+
+**What to do with it.** The authors provide a Python package, `promptstability`. If scores are low, they suggest checking the output format, sharpening the definition of the concept, and asking whether the data suit the task. They also advise against choosing the prompt variants by hand, because that opens the door to selective reporting.
+
+**What it does not tell you.** A prompt can be perfectly stable and consistently wrong, so this step comes before validation against human coding and does not replace it. The main results also use GPT-3.5-turbo, an old model by now, so the scores themselves may not carry over to current ones.
+
+::: {.callout-note title="Jakub: your take goes here"}
+Two or three sentences. For example, would you report this score in your own work, and what would you expect for Czech texts?
+:::
+
+## Also new
+
+**LLMs struggle with rare events.** [Norton and colleagues](https://doi.org/10.1177/10659129261503387) in *Political Research Quarterly* coded social media posts by candidates, parties, journalists and influencers in South Africa, India and Germany. Incitement to violence appeared in only 0.2% of posts. On such rare categories the models raised many false alarms, and for the two rarest their ability to catch true cases depended on a sample deliberately enriched with them. This matters for anyone who studies threats or hate speech.
+
+**Moralizing is an opposition habit.** [Malik and colleagues](https://doi.org/10.1111/lsq.70099) in *Legislative Studies Quarterly* used an LLM to find moral framing in Swedish parliamentary debates from 1991 to 2023. It was substantially higher among parties outside government and rose before elections.
+
+**Chatbots repeat Kremlin propaganda less than feared.** [Greene and Shapiro](https://doi.org/10.1073/pnas.2617315123) in *PNAS* tested five prominent models with an automated audit. Rates were substantially lower than earlier small studies suggested, especially for ordinary questions about Ukraine.
+
+**Russian embassies as storytellers.** [Dubé, Boucher and Farouk](https://doi.org/10.1017/s0007123426101926) in the *British Journal of Political Science* mapped more than 219,000 posts from embassy-affiliated accounts in 101 countries of the Global South, using text embeddings and topic modelling. They argue that routine diplomatic posts make the confrontational ones look like normal official speech.
+
+## Try it this week
+
+Take a prompt you already use and run `promptstability` on a small sample of your texts, letting the package write the reworded versions. If you work in R, [quallmer](https://quallmer.github.io/quallmer/) can rerun the same coding with a different model or codebook and report the agreement between runs.
