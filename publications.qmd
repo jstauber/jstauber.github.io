@@ -1,6 +1,6 @@
 ---
 title: "Publications & Open Data"
-pagetitle: "Publications & Datasets — Jakub Stauber, Ph.D."
+pagetitle: "Publications & Datasets"
 description: "Peer-reviewed journal articles, book chapters, replication datasets, and working papers by Jakub Stauber (Charles University). Automatically synced via ORCID, CrossRef, and OpenAlex."
 toc: false
 page-layout: full

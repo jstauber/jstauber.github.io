@@ -359,7 +359,8 @@ document.addEventListener("DOMContentLoaded", function () {{
 
     # Compact recent 3 appearances for Homepage (one-line ledger; full topics on media.html)
     recent_rows = []
-    for it in items[:3]:
+    # Only hand-verified entries reach the homepage; automatic finds stay on media.html
+    for it in [x for x in items if not x.get("auto_discovered")][:3]:
         recent_rows.append(
             f'<div class="news-item">'
             f'<span class="news-date">{html.escape(it["date"])}</span>'

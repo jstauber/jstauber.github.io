@@ -570,7 +570,7 @@ def merge_catalog() -> dict[str, Any]:
         "total_citations": total_citations,
         "h_index": metrics.get("h_index", 0),
         "i10_index": metrics.get("i10_index", 0),
-        "open_access_count": sum(1 for r in final_list if r.get("is_oa") or r.get("replication_url") or r.get("download_url")),
+        "open_access_count": sum(1 for r in final_list if r.get("is_oa")),
     }
 
     return {"summary": summary, "publications": final_list}
@@ -728,11 +728,20 @@ def generate_html_fragments(catalog: dict[str, Any]) -> None:
   </div>
   <div class="metric-item">
     <span class="metric-value">{summary['open_access_count']}</span>
-    <span class="metric-label">Open Science / Data Outputs</span>
+    <span class="metric-label">Open-Access Outputs</span>
   </div>
 </div>
 """
     (GEN_DIR / "metrics_bar.html").write_text(wrap_raw_html(metrics_html), encoding="utf-8")
+
+    # 1b. CV bibliometrics row, so the CV never disagrees with the homepage
+    cv_html = f"""
+<div class="cv-entry">
+  <div class="cv-period">Bibliometrics</div>
+  <div class="cv-org">OpenAlex: h-index <strong>{summary['h_index']}</strong>, <strong>{summary['total_citations']}</strong> citations · Google Scholar: h-index <strong>6</strong>, <strong>117+</strong> citations · Web of Science: h-index <strong>4</strong>, <strong>32+</strong> citations</div>
+</div>
+"""
+    (GEN_DIR / "cv_bibliometrics.html").write_text(wrap_raw_html(cv_html), encoding="utf-8")
 
     # 2. Featured publications for Homepage (top 4 flagship works for uncluttered pacing)
     featured = [p for p in pubs if p.get("featured")][:4]

@@ -1,6 +1,6 @@
 ---
 title: "Teaching & Supervision"
-pagetitle: "Teaching & Thesis Supervision — Jakub Stauber, Ph.D."
+pagetitle: "Teaching & Thesis Supervision"
 description: "Courses taught and guaranteed by Mgr. Jakub Stauber, Ph.D. at the Faculty of Social Sciences, Charles University (FSV UK), including JPM097, JTM060, JPB262, and JPB032/JPB567."
 toc: false
 page-layout: full

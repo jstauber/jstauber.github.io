@@ -27,7 +27,7 @@
 
   --color-ink: #0F1419;
   --color-ink-muted: #4A525D;
-  --color-ink-subtle: #7A828E;
+  --color-ink-subtle: #5F6772;
   --color-border: #D8D3C8;
   --color-border-strong: #0F1419;
 
@@ -334,7 +334,8 @@ body.quarto-light .navbar-dark .navbar-toggler-icon {
 }
 
 @media (max-width: 991px) {
-  .cmdk-trigger-btn span.cmdk-label {
+  /* Keyboard palette: not usable on touch widths, site search covers it */
+  .cmdk-trigger-btn {
     display: none;
   }
 }
@@ -1656,7 +1657,7 @@ a {
   color: var(--color-ink-subtle) !important;
   font-family: var(--font-mono) !important;
   font-size: var(--text-micro) !important;
-  padding: var(--space-4) 0 !important;
+  padding: var(--space-4) !important;
   margin-top: var(--space-12) !important;
 }
 
@@ -1886,7 +1887,90 @@ html.js-motion-ready .js-reveal.is-visible {
   .cv-entry { grid-template-columns: 1fr; gap: 4px; }
 }
 
+/* Line page titles up with the content column below them */
+main:has(.editorial-wrap) #title-block-header {
+  width: 100%;
+  max-width: 1184px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0 var(--space-4);
+}
+
+.navbar .navbar-nav:first-of-type {
+  margin-left: var(--space-2);
+}
+
+.hero-prize {
+  margin: var(--space-3) 0 0;
+  font-size: 0.94rem;
+}
+
+.lab-finding {
+  margin: 0;
+  color: var(--color-ink);
+}
+
+.lab-method {
+  margin-top: var(--space-2);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-border);
+  font-size: 0.88rem;
+}
+
+.lab-method summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.lab-method p {
+  margin: var(--space-1) 0 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 720px) {
+  main:has(.editorial-wrap) #title-block-header {
+    padding: 0 var(--space-2);
+  }
+  .navbar .navbar-nav:first-of-type {
+    margin-left: 0;
+  }
+  .navbar .quarto-navbar-tools {
+    margin-left: var(--space-1);
+  }
+  .lab-chart-stage {
+    padding: var(--space-2);
+  }
+  .pub-year-bars {
+    gap: 4px;
+  }
+  .pub-year-bar-btn {
+    min-width: 0;
+  }
+  .pub-year-bar-lbl {
+    font-size: 0.65rem;
+  }
+}
+
 @media print {
+  /* Sections fade in on scroll; on paper they must always be visible */
+  html.js-motion-ready .js-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .editorial-wrap .btn-academic, .js-toast, #cmdk-backdrop {
+    display: none !important;
+  }
+  .editorial-section {
+    padding-top: var(--space-2) !important;
+    padding-bottom: var(--space-2) !important;
+  }
+  .editorial-section-aside {
+    break-after: avoid;
+  }
+  .cv-entry {
+    break-inside: avoid;
+  }
   #quarto-header, .nav-footer, .pub-controls-panel, .pub-analytics-bar, #TOC {
     display: none !important;
   }

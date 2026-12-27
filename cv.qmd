@@ -1,6 +1,6 @@
 ---
 title: "Curriculum Vitae"
-pagetitle: "Academic CV & Contact — Jakub Stauber, Ph.D."
+pagetitle: "Academic CV & Contact"
 description: "Academic Curriculum Vitae, appointments, degrees, research projects, and contact details of Mgr. Jakub Stauber, Ph.D. at Charles University in Prague."
 toc: false
 page-layout: full
@@ -133,6 +133,27 @@ page-layout: full
     </div>
     <div class="cv-timeline">
       <div class="cv-entry">
+        <div class="cv-period">2027 – 2029</div>
+        <div>
+          <div class="cv-role">DISSOFT — Disruptive Actions and State Soft Power: Evidence from Global News–Large Language Models Analysis</div>
+          <div class="cv-org">Czech Science Foundation (GA ČR 27-26627S) · Team member · PI: doc. Michal Parízek, Ph.D. (Charles University)</div>
+        </div>
+      </div>
+      <div class="cv-entry">
+        <div class="cv-period">2026 – 2028</div>
+        <div>
+          <div class="cv-role">UniBridge-AI — Connecting Disciplines to Strengthen AI, Data Skills and Misinformation Resilience</div>
+          <div class="cv-org">Erasmus+ KA2 Cooperation Partnership · Team member · PI: Mgr. Viera Martinková, Ph.D. (Charles University)</div>
+        </div>
+      </div>
+      <div class="cv-entry">
+        <div class="cv-period">Ongoing</div>
+        <div>
+          <div class="cv-role">CAPS-Lab Prague — Computational &amp; AI Political Science Lab</div>
+          <div class="cv-org">Institute of Political Studies, Charles University · Lab member · <a href="https://caps-lab-prague.github.io/" target="_blank" rel="noopener">caps-lab-prague.github.io</a></div>
+        </div>
+      </div>
+      <div class="cv-entry">
         <div class="cv-period">2024 – 2025</div>
         <div>
           <div class="cv-role">Identifying News Slant in Crisis Communication Using Artificial Intelligence</div>
@@ -226,10 +247,11 @@ page-layout: full
         <div class="cv-period">Methods &amp; Code</div>
         <div class="cv-org">Quantitative methods (panel regression, Bayesian IRT scaling via <code>pscl</code>, Monte Carlo simulation), natural language processing (NLP, machine learning, and Large Language Models on multilingual political/news corpora), R (<code>tidyverse</code>, Quarto), Git, OSF, and Figshare.</div>
       </div>
-      <div class="cv-entry">
-        <div class="cv-period">Bibliometrics</div>
-        <div class="cv-org">h-index: <strong>6</strong> (Google Scholar / OpenAlex), <strong>4</strong> (Web of Science) · Citations: <strong>135</strong> (OpenAlex), <strong>117+</strong> (Google Scholar), <strong>32+</strong> (Web of Science)</div>
-      </div>
+```
+
+{{< include _generated/cv_bibliometrics.html >}}
+
+```{=html}
       <div class="cv-entry">
         <div class="cv-period">Languages</div>
         <div class="cv-org">Czech (native) · English (fluent) · French (working knowledge) · German (working knowledge)</div>

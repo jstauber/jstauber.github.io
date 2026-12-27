@@ -1,6 +1,6 @@
 ---
 title: "Research Notes & Insights"
-pagetitle: "Research Notes & Blog — Jakub Stauber, Ph.D."
+pagetitle: "Research Notes & Blog"
 description: "Short research briefs, methodological tutorials on NLP & LLMs in political science, and data notes on European security and party politics by Jakub Stauber."
 listing:
   contents: posts
