@@ -5,7 +5,8 @@
       "chart_type": "line",
       "show_all_xticks": true,
       "unit_suffix": "%",
-      "title": "Suwałki Gap Breakthrough Probability by Campaign Day (Monte Carlo, N = 500,000)",
+      "title": "Simulated chance of a Russian breakthrough at the Suwałki Gap, by day of the campaign",
+      "finding": "A simulated Russian force of 120,000 breaks through within 28 days in 55% of all runs, but in only 22% when at least 80,000 well-concealed European NATO troops defend.",
       "subtitle": "Kofroň & Stauber (2026, European Security 35(1): 23–48) · Biddle (2004) model, 250k draws/scenario · OSF DOI: 10.17605/OSF.IO/BJ5M8",
       "source_file": "pol_invasion_war_simulation_biddle.r",
       "source_url": "https://osf.io/bj5m8/",
@@ -25,7 +26,7 @@
       "items": [
         {
           "id": "SC1_IDEAL_80K",
-          "label": "Scen. 1 (R=120k) · ≥80k NATO, Ideal Skill",
+          "label": "120k Russian troops, 80k+ NATO, well concealed",
           "values": [
             0.0,
             0.1,
@@ -40,7 +41,7 @@
         },
         {
           "id": "SC1_ALL",
-          "label": "Scen. 1 (R=120k) · All Draws (Fig. 1)",
+          "label": "120k Russian troops, all runs",
           "values": [
             0.0,
             1.3,
@@ -55,7 +56,7 @@
         },
         {
           "id": "SC2_LT100",
-          "label": "Scen. 2 (R=200k) · NATO < 100k (Fig. 4)",
+          "label": "200k Russian troops, under 100k NATO",
           "values": [
             0.0,
             3.2,
@@ -70,7 +71,7 @@
         },
         {
           "id": "SC2_GT100",
-          "label": "Scen. 2 (R=200k) · NATO ≥ 100k (Fig. 4)",
+          "label": "200k Russian troops, 100k+ NATO",
           "values": [
             0.0,
             1.1,
@@ -85,7 +86,7 @@
         },
         {
           "id": "SC2_IDEAL_120K",
-          "label": "Scen. 2 (R=200k) · ≥120k NATO, Ideal Skill",
+          "label": "200k Russian troops, 120k+ NATO, well concealed",
           "values": [
             0.0,
             0.3,
@@ -102,7 +103,8 @@
     },
     "unga": {
       "chart_type": "line",
-      "title": "UNGA Voting Distance from the United States (2004–2024 Complete Sessions)",
+      "title": "How far states vote from the United States in the UN General Assembly, 2004–2024",
+      "finding": "Czechia's estimated voting distance from the United States peaked at 4.5 in 2006 and was at its lowest, 1.7, in 2024. Lower values mean closer voting.",
       "subtitle": "Variable: USA_geodist = |USA − D1| (pscl::ideal 1D Bayesian IRT; 2025 partial session n_rc=32 omitted per ideal_UNGA_251022.R) · OSF DOI: 10.17605/OSF.IO/6J9TS",
       "source_file": "ideal_UNGA_2004_2025.csv",
       "source_url": "https://osf.io/6j9ts/",
@@ -341,7 +343,8 @@
     },
     "glowin": {
       "chart_type": "bar",
-      "title": "Global Media Visibility of States Dataset V1 (Cross-Sectional, N = 147 States)",
+      "title": "Which states appear most in other countries' news, 2018–2021",
+      "finding": "The United States receives 13.8% of the global news visibility of states, compared with 7.2% for Russia. Czechia ranks 40th of 147.",
       "subtitle": "Variable: Visibility_GlobalShare (%) · Aggregate 2018–2021 across >3.4M articles, >2,200 outlets, 63 languages · OSF DOI: 10.17605/OSF.IO/2X9R3",
       "source_file": "Global Media Visibility of States Dataset V1 - GLOWIN.csv",
       "source_url": "https://osf.io/2x9r3/",

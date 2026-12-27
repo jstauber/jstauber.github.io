@@ -1,5 +1,9 @@
 # Verified Public Media Appearances & Commentary — Mgr. Jakub Stauber, Ph.D.
 # Merged with automated Google News RSS discovery by scripts/sync_media.py
+# Titles the weekly Google News search must never add (matched anywhere in the title)
+exclude_titles:
+  - "Deník cesty do pravěku"
+
 appearances:
   - date: "2026-12-22"
     outlet: "Česká televize — Studio 6"

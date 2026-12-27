@@ -211,6 +211,8 @@ def merge_appearances(do_fetch: bool) -> dict[str, Any]:
     cfg = yaml.safe_load(yml_path.read_text(encoding="utf-8")) if yml_path.exists() else {}
     curated: list[dict[str, Any]] = cfg.get("appearances") or []
 
+    excluded = [t.lower() for t in cfg.get("exclude_titles") or []]
+
     by_key: dict[str, dict[str, Any]] = {}
     seen_urls: set[str] = set()
 
@@ -221,6 +223,8 @@ def merge_appearances(do_fetch: bool) -> dict[str, Any]:
 
     if do_fetch:
         for rss_item in fetch_google_news_rss():
+            if any(t in rss_item["title"].lower() for t in excluded):
+                continue
             tkey = normalize_title(rss_item["title"])
             # Skip if already covered by curated entry on same topic/date window
             if tkey in by_key or rss_item["url"] in seen_urls:
@@ -359,7 +363,8 @@ document.addEventListener("DOMContentLoaded", function () {{
 
     # Compact recent 3 appearances for Homepage (one-line ledger; full topics on media.html)
     recent_rows = []
-    for it in items[:3]:
+    # Only hand-verified entries reach the homepage; automatic finds stay on media.html
+    for it in [x for x in items if not x.get("auto_discovered")][:3]:
         recent_rows.append(
             f'<div class="news-item">'
             f'<span class="news-date">{html.escape(it["date"])}</span>'

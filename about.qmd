@@ -1,6 +1,6 @@
 ---
 title: "About & Contact"
-pagetitle: "About & Contact — Jakub Stauber, Ph.D."
+pagetitle: "About & Contact"
 description: "Academic biography, institutional contact information, and media commentary availability for Mgr. Jakub Stauber, Ph.D., Assistant Professor of Political Science at Charles University."
 toc: false
 page-layout: full
@@ -43,7 +43,7 @@ page-layout: full
     </div>
     <div>
       <p>He studied political science at the University of West Bohemia in Pilsen (Bc., 2009–2012) and at the Faculty of Social Sciences, Charles University in Prague (Mgr., 2012–2014; Ph.D., 2020). He joined the Institute of Political Studies at FSV UK in 2018 and has served as Assistant Professor (<em>odborný asistent</em>) since September 2020.</p>
-      <p>His research focuses on political parties and party institutionalization, leader personalization and alternative membership strategies, societal polarization during crises, quantitative methods and natural language processing (NLP), and European military expenditures. He participates in the <strong>GLOWIN</strong> (<em>Global Flows of Political Information</em>), <strong>SYRI</strong> (<em>National Institute for Research on Socioeconomic Impacts of Diseases and Systemic Risks</em>), and <strong>AuthLIB</strong> (<em>Neo-Authoritarianisms in Europe and the Liberal Democratic Response</em>) research projects, and is a co-recipient (with Tomáš Cirhan) of the <strong>2025 Annual Best Paper Prize</strong> from the <a href="https://ecpr.eu/Group/central-east-european-politics" target="_blank" rel="noopener">ECPR Standing Group on Central and East European Politics</a>.</p>
+      <p>His research focuses on political parties and party institutionalization, leader personalization and alternative membership strategies, societal polarization during crises, quantitative methods and natural language processing (NLP), and European military expenditures. He is a member of <a href="https://caps-lab-prague.github.io/" target="_blank" rel="noopener"><strong>CAPS-Lab Prague</strong></a> and of the <strong>DISSOFT</strong> (Czech Science Foundation) and <strong>UniBridge-AI</strong> (Erasmus+) project teams. He previously took part in the <strong>GLOWIN</strong> (<em>Global Flows of Political Information</em>), <strong>SYRI</strong> (<em>National Institute for Research on Socioeconomic Impacts of Diseases and Systemic Risks</em>), and <strong>AuthLIB</strong> (<em>Neo-Authoritarianisms in Europe and the Liberal Democratic Response</em>) research projects. He is a co-recipient (with Tomáš Cirhan) of the <strong>2025 Annual Best Paper Prize</strong> from the <a href="https://ecpr.eu/Group/central-east-european-politics" target="_blank" rel="noopener">ECPR Standing Group on Central and East European Politics</a>.</p>
     </div>
   </section>
 

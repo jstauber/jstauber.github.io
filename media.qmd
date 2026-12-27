@@ -1,6 +1,6 @@
 ---
 title: "Media & Public Commentary"
-pagetitle: "Public Appearances & Media Commentary — Jakub Stauber, Ph.D."
+pagetitle: "Public Appearances & Media Commentary"
 description: "Selected television broadcasts (ČT24, Studio 6, Studio ČT24), podcasts (Podcast 10:35), and print/online political commentary (Seznam Zprávy, TN.cz, INFO.CZ) by Jakub Stauber, Assistant Professor at Charles University."
 toc: false
 page-layout: full

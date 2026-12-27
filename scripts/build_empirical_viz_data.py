@@ -138,9 +138,14 @@ def build_glowin_cross_sectional() -> dict[str, Any]:
             }
         )
 
+    usa, rus, cze = by_iso["USA"], by_iso["RUS"], by_iso["CZE"]
     return {
         "chart_type": "bar",
-        "title": "Global Media Visibility of States Dataset V1 (Cross-Sectional, N = 147 States)",
+        "title": "Which states appear most in other countries' news, 2018–2021",
+        "finding": (
+            f"The United States receives {usa['global_share']:.1f}% of the global news visibility of states, "
+            f"compared with {rus['global_share']:.1f}% for Russia. Czechia ranks {cze['rank']}th of {n_states}."
+        ),
         "subtitle": "Variable: Visibility_GlobalShare (%) · Aggregate 2018–2021 across >3.4M articles, >2,200 outlets, 63 languages · OSF DOI: 10.17605/OSF.IO/2X9R3",
         "source_file": "Global Media Visibility of States Dataset V1 - GLOWIN.csv",
         "source_url": "https://osf.io/2x9r3/",
@@ -223,9 +228,16 @@ def build_unga_panel() -> dict[str, Any]:
     max_series_val = max(max(s["values"]) for s in series_list)
     computed_max_y = round((int(max_series_val * 2) + 1) / 2.0, 1)
 
+    cze_vals = series_list[0]["values"]
+    cze_min, cze_max = min(cze_vals), max(cze_vals)
     return {
         "chart_type": "line",
-        "title": "UNGA Voting Distance from the United States (2004–2024 Complete Sessions)",
+        "title": "How far states vote from the United States in the UN General Assembly, 2004–2024",
+        "finding": (
+            f"Czechia's estimated voting distance from the United States peaked at {cze_max:.1f} in "
+            f"{full_years[cze_vals.index(cze_max)]} and was at its lowest, {cze_min:.1f}, in "
+            f"{full_years[cze_vals.index(cze_min)]}. Lower values mean closer voting."
+        ),
         "subtitle": "Variable: USA_geodist = |USA − D1| (pscl::ideal 1D Bayesian IRT; 2025 partial session n_rc=32 omitted per ideal_UNGA_251022.R) · OSF DOI: 10.17605/OSF.IO/6J9TS",
         "source_file": "ideal_UNGA_2004_2025.csv",
         "source_url": "https://osf.io/6j9ts/",
@@ -422,7 +434,7 @@ def build_biddle_simulation() -> tuple[dict[str, Any], dict[str, Any]]:
     homepage_items = [
         {
             "id": "SC1_IDEAL_80K",
-            "label": "Scen. 1 (R=120k) · ≥80k NATO, Ideal Skill",
+            "label": "120k Russian troops, 80k+ NATO, well concealed",
             "values": sc1["ideal_strong_pct"],
             "latest": sc1["ideal_strong_pct"][-1],
             "note": (
@@ -432,7 +444,7 @@ def build_biddle_simulation() -> tuple[dict[str, Any], dict[str, Any]]:
         },
         {
             "id": "SC1_ALL",
-            "label": "Scen. 1 (R=120k) · All Draws (Fig. 1)",
+            "label": "120k Russian troops, all runs",
             "values": sc1["all_pct"],
             "latest": sc1["all_pct"][-1],
             "note": (
@@ -442,7 +454,7 @@ def build_biddle_simulation() -> tuple[dict[str, Any], dict[str, Any]]:
         },
         {
             "id": "SC2_LT100",
-            "label": "Scen. 2 (R=200k) · NATO < 100k (Fig. 4)",
+            "label": "200k Russian troops, under 100k NATO",
             "values": sc2["lt100_pct"],
             "latest": sc2["lt100_pct"][-1],
             "note": (
@@ -452,7 +464,7 @@ def build_biddle_simulation() -> tuple[dict[str, Any], dict[str, Any]]:
         },
         {
             "id": "SC2_GT100",
-            "label": "Scen. 2 (R=200k) · NATO ≥ 100k (Fig. 4)",
+            "label": "200k Russian troops, 100k+ NATO",
             "values": sc2["gt100_pct"],
             "latest": sc2["gt100_pct"][-1],
             "note": (
@@ -462,7 +474,7 @@ def build_biddle_simulation() -> tuple[dict[str, Any], dict[str, Any]]:
         },
         {
             "id": "SC2_IDEAL_120K",
-            "label": "Scen. 2 (R=200k) · ≥120k NATO, Ideal Skill",
+            "label": "200k Russian troops, 120k+ NATO, well concealed",
             "values": sc2["ideal_strong_pct"],
             "latest": sc2["ideal_strong_pct"][-1],
             "note": (
@@ -476,7 +488,11 @@ def build_biddle_simulation() -> tuple[dict[str, Any], dict[str, Any]]:
         "chart_type": "line",
         "show_all_xticks": True,
         "unit_suffix": "%",
-        "title": "Suwałki Gap Breakthrough Probability by Campaign Day (Monte Carlo, N = 500,000)",
+        "title": "Simulated chance of a Russian breakthrough at the Suwałki Gap, by day of the campaign",
+        "finding": (
+            f"A simulated Russian force of 120,000 breaks through within 28 days in {sc1['all_pct'][-1]:.0f}% of all runs, "
+            f"but in only {sc1['ideal_strong_pct'][-1]:.0f}% when at least 80,000 well-concealed European NATO troops defend."
+        ),
         "subtitle": "Kofroň & Stauber (2026, European Security 35(1): 23–48) · Biddle (2004) model, 250k draws/scenario · OSF DOI: 10.17605/OSF.IO/BJ5M8",
         "source_file": "pol_invasion_war_simulation_biddle.r",
         "source_url": "https://osf.io/bj5m8/",

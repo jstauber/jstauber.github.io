@@ -75,7 +75,7 @@ All colors MUST reference these exact variables—never hardcoded hex values in 
   /* ONE Dominant Color (Archival Ink) + tonal steps */
   --color-ink: #0F1419;
   --color-ink-muted: #4A525D;
-  --color-ink-subtle: #7A828E;
+  --color-ink-subtle: #5F6772;
   --color-border: #D8D3C8;
   --color-border-strong: #0F1419;
 
