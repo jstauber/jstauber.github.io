@@ -2,7 +2,7 @@
 title: "Is Your Prompt Part of Your Finding? New LLM Papers in the Journals"
 description: "How much do LLM labels depend on prompt wording? A paper that measures it, a reanalysis of its data, and four more journal articles on rare threats, moral rhetoric, Kremlin propaganda and Russian embassies."
 author: "Jakub Stauber"
-date: "2027-01-04"
+date: "2026-12-27"
 image: cover.png
 image-alt: "Dot chart: 72 wordings of one prompt give very different shares of pro-Trump labels for the same 100 tweets"
 categories: [Weekly, Journals, LLMs, Text Annotation]
