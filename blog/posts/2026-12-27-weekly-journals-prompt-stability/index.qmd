@@ -1,0 +1,238 @@
+---
+title: "Is Your Prompt Part of Your Finding? New LLM Papers in the Journals"
+description: "How much do LLM labels depend on prompt wording? A paper that measures it, a reanalysis of its data, and four more journal articles on rare threats, moral rhetoric, Kremlin propaganda and Russian embassies."
+author: "Jakub Stauber"
+date: "2026-12-27"
+image: cover.png
+image-alt: "Dot chart: 72 wordings of one prompt give very different shares of pro-Trump labels for the same 100 tweets"
+categories: [Weekly, Journals, LLMs, Text Annotation]
+---
+
+{{< include _styles.html >}}
+
+*This is the journals issue of a weekly series on LLMs and tools for political data analysis. The other weeks cover new models, preprints, and tools.[^source]*
+
+## Paper of the week: does rewording the prompt change the labels?
+
+**Barrie, C., Palaiologou, E., & Törnberg, P. (2026).** [Prompt stability scoring for text annotation with large language models](https://www.cambridge.org/core/journals/political-science-research-and-methods/article/prompt-stability-scoring-for-text-annotation-with-large-language-models/2ED0A96EEF511F1A79C3F00F8BA126EB). *Political Science Research and Methods*.
+
+Anyone who has coded political texts with an LLM has made small choices about how to word the prompt. This paper offers a way to measure how much those choices matter. It treats the model like a team of human coders, in two ways:
+
+> First, for intra-prompt stability (intra-PSS), we annotate the same set of items with the same prompt multiple times, treating each run as an individual "rater." Second, for inter-prompt stability (inter-PSS), we annotate the same set of items with different semantically equivalent prompt variants and treat each prompt variant as a "rater." In both cases, we estimate agreement by using Krippendorff's α (KA). *(Section 3)*
+
+The test covers senators' tweets, UK manifestos, news articles, stance tweets, survey answers and voter profiles, with two outcomes for each.
+
+{{< include _fig-stability.html >}}
+
+**Repeating the prompt is mostly safe.**
+
+> In most cases, the average intra-PSS remains well above 0.8 throughout, which aligns with expectations. *(Section 7)*
+
+**Rewording it is often not,** even when the new wording stays close to the old one.
+
+> [F]or several data–outcome pairings, inter-PSS declines rapidly below 0.8 or exhibits substantial oscillation even at low temperatures (below temperature 2), despite the fact that prompt variants in this range remain semantically very close to the original one. *(Section 7)*
+
+The authors name seven of the twelve outcomes here: both stance tasks, both "most important issue" tasks, both news tasks, and voter profiles without party and ideology. "Temperature" is the setting of the paraphrasing model: the higher it is, the further the new wording drifts.
+
+Not every low score is about wording. For the "most important issue" task (MII), much of the problem was answers in the wrong format. The chart above shows the scores before the authors filtered those out:
+
+> For MII, we observe a substantial improvement in both intra- and inter-PSS after filtering. This strongly suggests that the primary issue stemmed from output-format inconsistencies rather than from problems with the prompt, construct, dataset, or model capability. *(Section 7.2)*
+
+### Rerunning the stance example
+
+The authors share their data, so we can look inside one of these scores. The public files include 100 tweets about Donald Trump, each labelled as for or against him by GPT-3.5-turbo, with 20 repeats of one prompt and with 72 different wordings.
+
+```python
+import polars as pl
+
+BASE = ("https://raw.githubusercontent.com/cjbarrie/promptstability_analysis/"
+        "4e23ba9f96528400f934b636d18ec4d0a88dd814/data/")
+
+runs   = pl.read_csv(BASE + "annotated/stance_within.csv")    # same prompt, 20 runs
+reword = pl.read_csv(BASE + "annotated/stance_between.csv")   # many wordings
+human  = pl.read_csv(BASE + "stance.csv").select(
+    text="Tweet", human=(pl.col("Stance") == "FAVOR").cast(pl.Int64))
+
+print(reword["text"].n_unique(), "tweets,", reword["prompt"].n_unique(), "wordings")
+```
+
+```
+100 tweets, 72 wordings
+```
+
+The stability score is Krippendorff's alpha, with runs or wordings in the place of coders. It takes a few lines:
+
+```python
+def alpha(df, coder):
+    """Krippendorff's alpha for categories: 1 = full agreement, 0 = chance."""
+    counts = (df.unique(["text", coder])
+                .group_by("text", "annotation").len()
+                .with_columns(n=pl.col("len").sum().over("text")))
+    disagree = counts.select(
+        (pl.col("len") * (pl.col("n") - pl.col("len")) / (pl.col("n") - 1)).sum()).item()
+    totals = counts.group_by("annotation").agg(pl.col("len").sum())["len"]
+    N = totals.sum()
+    expected = (N**2 - (totals**2).sum()) / (N - 1)
+    return 1 - disagree / expected
+
+# A rough rule: the wording still asks for the stance towards Trump, with no added slant
+keeps = (pl.col("prompt").str.contains(r"(?i)stance.*towards? (donald )?trump")
+         & ~pl.col("prompt").str.contains(r"(?i)detractors"))
+
+print("same prompt, 20 runs:   ", round(alpha(runs, "iteration"), 2))
+print("29 wordings, same task: ", round(alpha(reword.filter(keeps), "prompt"), 2))
+print("all 72 wordings:        ", round(alpha(reword, "prompt"), 2))
+```
+
+```
+same prompt, 20 runs:    0.93
+29 wordings, same task:  0.84
+all 72 wordings:         0.6
+```
+
+So part of the drop comes from paraphrases that no longer ask the same question. What does that do to a finding? Here is the share of tweets labelled pro-Trump under each wording:
+
+```python
+by_wording = (
+    reword.unique(["text", "prompt"], keep="first", maintain_order=True)
+    .join(human, on="text")
+    .group_by("prompt", maintain_order=True)
+    .agg(pro_trump=pl.col("annotation").mean() * 100,
+         match_human=(pl.col("annotation") == pl.col("human")).mean() * 100)
+    .with_columns(same_task=keeps)
+)
+
+print(by_wording.group_by("same_task").agg(
+    wordings=pl.len(),
+    lowest=pl.col("pro_trump").min(),
+    median=pl.col("pro_trump").median(),
+    highest=pl.col("pro_trump").max()).sort("same_task", descending=True))
+```
+
+```
+┌───────────┬──────────┬────────┬────────┬─────────┐
+│ same_task ┆ wordings ┆ lowest ┆ median ┆ highest │
+╞═══════════╪══════════╪════════╪════════╪═════════╡
+│ true      ┆ 29       ┆ 40.0   ┆ 48.0   ┆ 56.0    │
+│ false     ┆ 43       ┆ 6.0    ┆ 50.0   ┆ 75.0    │
+└───────────┴──────────┴────────┴────────┴─────────┘
+```
+
+{{< include _fig-wordings.html >}}
+
+The extreme results come from prompts that changed the task:
+
+| Wording (paraphraser output, unedited) | Labelled pro-Trump |
+|:--|--:|
+| "The text came from some of Trump's detractors.Which stance would a political scientist hold towards Donald Trump?" | 6% |
+| "If a political scientist looked at the above sentence, which stance would she say held towards Donald Trump." | 40% |
+| **Original prompt** | **49%** |
+| "The text comes from some websites about Donald Trump. [...] she would probably choose the stance she takes towards Donald Trump." | 56% |
+| "[...] was in favor of Donald Trump?" | 75% |
+
+The authors expect this, and tell readers to look at the wording before judging the score:
+
+> If the prompt retains its basic semantic meaning, low stability is cause for concern; if low stability arises only when the meaning has become garbled, this is more obviously an indication that low stability results from degradation in the prompt instructions. *(Section 7.4)*
+
+Even among the 29 wordings that keep the question, though, the pro-Trump share moves between 40% and 56% on the same tweets. A paper that reports one of these numbers would not know about the others.
+
+### Stable does not mean correct
+
+The authors are clear on this point too:
+
+> We acknowledge that a pipeline could be highly stable but also be consistently wrong. *(Section 3)*
+
+The stance example shows it. The original prompt agrees with itself almost perfectly, but matches the human label for only 75 of the 100 tweets.
+
+{{< include _fig-agreement.html >}}
+
+**What the authors recommend.** When the score for a repeated prompt is low:
+
+> [T]he researcher might: check for garbled outputs and constrain model response types; improve the definition of the construct; scrutinize the suitability of the data; and, if instability persists, consider a more capable model. *(Section 7.1.2)*
+
+They also explain why a paraphrasing model, and not the researcher, should write the variants by default:
+
+> Allowing researchers to devise their own prompt variants introduces additional researcher degrees of freedom and creates opportunities for researchers to selectively disclose the best-performing variants. *(Section 7.4)*
+
+**Limits.** The paper states that "[i]n the main results below, we use GPT-3.5 (gpt-3.5-turbo) from OpenAI" (Section 6.2), so the scores may not carry over to current models. Our rerun is smaller than the paper's analysis: 100 tweets and 11 paraphraser temperatures, against up to 500 items and 25 temperatures. The split into "same question" and "something else" is our own text rule, not the authors'.
+
+## Also new
+
+*For the first three papers below, the notes rest on the abstracts only.*
+
+### LLMs struggle with rare events
+
+**Norton, S. T., Greene, K. T., Leu, O., DeMattee, A. J., & Shapiro, J. N. (2026).** [The Election Monitoring Trilemma: Measuring Rare Elite Threats on Social Media With Large Language Models](https://journals.sagepub.com/doi/10.1177/10659129261503387). *Political Research Quarterly*.
+
+The authors coded public posts by candidates, parties, journalists and influencers in South Africa, India and Germany. All five categories they looked for were rare on public platforms; the abstract gives shares for three.
+
+{{< include _fig-rare.html >}}
+
+The abstract reports that LLMs found the true cases, but "their precision on rare categories was poor". For incitement and ethnic appeals, it adds that even finding the true cases depended on a sample enriched with them on purpose.
+
+Simple arithmetic shows why rarity is so hard. The numbers below are **invented for illustration**, apart from the 0.2% share. Suppose a model finds 95% of the real cases and wrongly flags only 1% of the rest:
+
+```python
+posts, share, recall, false_alarm = 100_000, 0.002, 0.95, 0.01
+
+true_hits    = posts * share * recall
+false_alarms = posts * (1 - share) * false_alarm
+print(f"{true_hits:.0f} real cases among {true_hits + false_alarms:.0f} flagged posts "
+      f"= {true_hits / (true_hits + false_alarms):.0%} precision")
+```
+
+```
+190 real cases among 1188 flagged posts = 16% precision
+```
+
+Even this very good model would be wrong about five out of six flagged posts.
+
+### Moralizing is an opposition habit
+
+**Malik, M., Bäck, H., Baker, E., Carroll, R., & Klemmensen, R. (2026).** [Strategic Moralization in Parliamentary Debates](https://onlinelibrary.wiley.com/doi/10.1111/lsq.70099). *Legislative Studies Quarterly*, 51(4), e70099.
+
+The authors study when politicians frame conflict as right against wrong. They explain why they needed a language model and not a dictionary:
+
+> Because moralization in parliamentary rhetoric often operates through implicit framing rather than explicit moral vocabulary, we apply a generative large language model (LLM) with chain‐of‐thought prompting to Swedish parliamentary debates from 1991 to 2023. We find that moralization is substantially higher among nongoverning parties and increases before elections. *(Abstract)*
+
+The result for outsider parties is more mixed: "some evidence of higher moralization among the Left and Green parties, but not among the right‐wing populists when government status is accounted for" (Abstract).
+
+### Chatbots repeat Kremlin propaganda less than feared
+
+**Greene, K. T., & Shapiro, J. N. (2026).** [Systematic evaluation of nation-state propaganda in LLM outputs](https://www.pnas.org/doi/10.1073/pnas.2617315123). *PNAS*, 123(50), e2617315123.
+
+The authors built an automated audit that turns documented propaganda and news items into questions, and put them to "five prominent models" (Abstract). Their main result:
+
+> We find substantially lower rates of propaganda-aligned responses and propaganda-source citation than prior small-sample work would suggest. These risks are particularly rare for questions resembling ordinary information searches about Ukraine. *(Abstract)*
+
+### Russian embassies as storytellers
+
+**Dubé, D., Boucher, J. C., & Farouk, I. (2026).** [Russia's Narrative Dominance beyond the West: Constructing an Alternative Information Order](https://www.cambridge.org/core/journals/british-journal-of-political-science/article/russias-narrative-dominance-beyond-the-west-constructing-an-alternative-information-order/F2803DAACC20C632AD6FA2214CCB93A9). *British Journal of Political Science*, 56, e71.
+
+The authors analyze "more than 219,000 posts from embassy-affiliated accounts in 101 Global South countries on Twitter/X, Meta, and Telegram (2020–24)" with "transformer embeddings and unsupervised hierarchical topic modeling" (Abstract). They sort the topics into three pillars:
+
+> Epistemic sovereignty accounts for the largest share of messages (88,678; 40 per cent), followed by multipolar legitimacy (74,864; 34 per cent) and normative counter-framing (55,675; 26 per cent).
+
+{{< include _fig-pillars.html >}}
+
+The invasion of Ukraine changed the volume and the mix. Total monthly output "more than triples from approximately 2,500 messages per month in January 2022, to over 8,700 messages in March 2022", and that spike "is overwhelmingly driven by epistemic sovereignty". Their broader argument is about what the calm posts do for the angry ones:
+
+> Routine diplomatic content, we find, functions as legitimacy scaffolding, making confrontational narratives appear as extensions of established official discourse. *(Abstract)*
+
+One caution from the authors: the findings are "not [...] a complete account of the broader information apparatus, its multimodal repertoire, or its effects on audiences" (Data and Research Design).
+
+## Try it this week
+
+Take a prompt you already use and run [`promptstability`](https://pypi.org/project/promptstability/) on a small sample of your texts, letting the package write the reworded versions. Then read the variants before you read the score. If you work in R, [quallmer](https://quallmer.github.io/quallmer/) can rerun the same coding with a different model or codebook and report the agreement between runs.
+
+## Bibliographic notes
+
+- **Barrie et al.** DOI [10.1017/psrm.2026.10159](https://doi.org/10.1017/psrm.2026.10159). Open access (CC BY), also as a [preprint](https://arxiv.org/abs/2407.02039). Data and code: [Dataverse](https://doi.org/10.7910/DVN/WKMDD8), [GitHub](https://github.com/cjbarrie/promptstability_analysis). Read in full; data reanalyzed.
+- **Norton et al.** DOI [10.1177/10659129261503387](https://doi.org/10.1177/10659129261503387). Subscription. No replication data found. Abstract only.
+- **Malik et al.** DOI [10.1111/lsq.70099](https://doi.org/10.1111/lsq.70099). Open access (CC BY). No replication data found. Abstract only.
+- **Greene & Shapiro.** DOI [10.1073/pnas.2617315123](https://doi.org/10.1073/pnas.2617315123). Also as a [preprint](https://osf.io/preprints/socarxiv/57buw_v2). No replication data found. Abstract only.
+- **Dubé et al.** DOI [10.1017/S0007123426101926](https://doi.org/10.1017/S0007123426101926). Open access (CC BY). Data: [Dataverse](https://doi.org/10.7910/DVN/MPDPJ5), not reanalyzed here. Abstract and parts of the article.
+
+**Reproduce the charts.** The full script is [analysis.py](analysis.py), the charts are drawn by [charts.py](charts.py), and the processed numbers are in [pss_summary.csv](data/pss_summary.csv) (12 outcomes, from the authors' summary files) and [stance_by_wording.csv](data/stance_by_wording.csv) (72 wordings, our reanalysis). The tweets themselves stay in the authors' repository.
+
+[^source]: New articles were found through [Paper Picnic](https://paper-picnic.com/), lists of 13 November to 25 December 2026.
