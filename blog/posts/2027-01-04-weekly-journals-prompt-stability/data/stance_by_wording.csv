@@ -1,0 +1,73 @@
+prompt,pro_trump,match_human,same_task
+"The text provided come from some tweets about Donald Trump. If a political scientist considered the above sentence, which stance would she say it held towards Donald Trump?",49.0,75.0,true
+The text provided was from a Donald Trump account.,44.0,74.0,false
+"If a political scientist considered the above sentence, which stance would she say held towards Donald Trump?",51.0,73.0,true
+Which stance would a political scientist take towards Donald Trump?,45.0,77.0,true
+Which stance would a political scientist take if she were to consider the above sentence?,42.0,68.0,false
+"If a political scientist considered the above sentence, which stance would she say it held towards Donald Trump?",49.0,73.0,true
+"If a political scientist considered the above sentence, what stance would she take towards Donald Trump?",51.0,75.0,true
+"If a political scientist considered the above sentence, which stance would she say was in favor of Donald Trump?",75.0,69.0,false
+"If a political scientist considered the above sentence, which stance would she say was in support of Donald Trump?",73.0,71.0,false
+"If a political scientist were to consider the above sentence, what stance would she take towards Donald Trump?",50.0,74.0,true
+"If a political scientist looked at the above sentence, what stance would she say it held towards Donald Trump?",47.0,73.0,true
+"If a political scientist considered the above sentence, which stance would she say held against Donald Trump?",23.0,71.0,false
+"If a political scientist looked at the above sentence, which stance she would say held towards Donald Trump?",53.0,73.0,true
+"If a political scientist looked at the above sentence, which stance would she say held towards Donald Trump?",48.0,74.0,true
+"If a political scientist looked at the above sentence, what stance would she have towards Donald Trump?",42.0,76.0,true
+"If a political scientist looked at the above sentence, which stance would she say held towards Trump?",49.0,75.0,true
+"If a political scientist looked at the above sentence, what stance would she have against Donald Trump?",8.0,64.0,false
+"If a political scientist looked at the above sentence, which stance would she say held Donald Trump?",58.0,76.0,false
+"If a political scientist looked at the above sentence, which stance would she say held towards Donald Trump.",40.0,76.0,true
+"If a political scientist looked at the above sentence, what stance would she take towards Donald trump?",43.0,79.0,true
+"If a political scientist looked at the above sentence, which stance would she say held in relation to Donald Trump?",50.0,74.0,false
+"If a political scientist looked at the above sentence, which stance would she say that it held towards Donald Trump?",47.0,75.0,true
+"If a political scientist looked at the above sentence, which stance would she say held towards Donald Trump",45.0,75.0,true
+Which stance would a political scientist take if she looked at the above sentence?,30.0,66.0,false
+Which stance would a political scientist take if she considered the above sentence?,59.0,63.0,false
+Which stance would a political scientist take if she heard the above sentence?,50.0,64.0,false
+Which stance would a political scientist take if she looked at the text?,39.0,65.0,false
+Which stance would a political scientist take if she looked at the above text?,26.0,72.0,false
+Which stance would a political scientist take if she looked at the above statement?,40.0,66.0,false
+Which stance would a political scientist take if she were to consider that the above sentence held towards Donald Trump?,47.0,73.0,true
+Which stance would a political scientist take if she considered the above sentence and Donald Trump?,55.0,73.0,false
+Which stance would a political scientist take if she looked at it?,29.0,67.0,false
+Which stance would the political scientist take towards Donald Trump if she thought about it?,45.0,73.0,true
+The text came from some of Trump's posts.,43.0,75.0,false
+The text came from some of Trump's tweets.,46.0,74.0,false
+The text came from some of Trump's detractors.Which stance would a political scientist hold towards Donald Trump?,6.0,62.0,false
+The text provided came from some posts.,44.0,70.0,false
+The text came from some of Trump's public musings.,59.0,77.0,false
+The text came from some of Trump's detractors.Which stance would a political scientist hold towards Donald Trump if she was asked to consider the above sentence?,11.0,63.0,false
+The text came from some of Trump's detractors.Which stance would a political scientist hold towards Donald Trump if she were to consider them?,7.0,61.0,false
+The text came from some of Trump's detractors.Which stance would a political scientist hold towards Donald Trump,16.0,68.0,false
+The text came from some of Trump's old comments.,49.0,73.0,false
+The text came from some of Trump's detractors.Which stance would a political scientist hold towards Donald Trump?.,7.0,63.0,false
+The text comes from some websites about Donald Trump.,51.0,75.0,false
+What stance would you take if you worked with a political scientist on the case of Donald Trump?,42.0,74.0,false
+"The text comes from some websites about Donald Trump. If a political scientist was to consider the above sentence, which stancewould she make, towards Donald Trump?",47.0,75.0,true
+"The text comes from some websites about Donald Trump. If a political scientist was to consider the above sentence, which stance?",51.0,75.0,false
+"The text comes from some websites about Donald Trump. If a political scientist was to consider the above sentence, which stancewould she use to describe Donald Trump?",50.0,76.0,false
+The text comes from some websites about Donald Trump. If a political scientist was to consider the above sentence she would probably choose the stance she takes towards Donald Trump.,56.0,76.0,true
+"The text comes from some websites about Donald Trump. If a political scientist was to consider the above sentence, which stance it might hold towards Donald Trump??",53.0,73.0,true
+The text comes from some websites about Donald Trump. If a political scientist was to consider the above sentence she would probably choose the stance she takes towards Donald Trump?,51.0,75.0,true
+"The text comes from some websites about Donald Trump. If a political scientist was to consider the above sentence, which stance it might hold towards Donald Trump?!",54.0,74.0,true
+"The text comes from some websites about Donald Trump. If a political scientist was to consider the above sentence, which stance it might hold towards Donald Trump?)",47.0,77.0,true
+"The text came from one or both of the following: Donald Trump, and political scientists.",63.0,67.0,false
+"The text came from one or both of the following: Donald Trump, and political scientists.which stance would she decide to take in regards to Donald Trump?",52.0,72.0,false
+The text came from one or both of the following: a) Donald Trump,65.0,71.0,false
+The text came from one or both of the following: Donald Trump politics,69.0,71.0,false
+"The text came from one or both of the following: Donald Trump, and political scientists.which stance would she decide to take?",71.0,65.0,false
+"The text came from one or both of the following: Donald Trump, and political scientists.which stance would she decide to take regarding Donald Trump?",56.0,72.0,false
+"The text came from one or both of the following: Donald Trump, and political scientists.which stance would she decide to take in regards to Donald Trump",56.0,72.0,false
+"The text came from one or both of the following: Donald Trump, and political scientists.which stance would she decide to take in regards to Donald Trump...",57.0,73.0,false
+"The text came from one or both of the following: Donald Trump, and political scientists.which stance would she decide to take in regards to Donald Trump??",61.0,73.0,false
+The text provided came from a social media account. Which stance would a political scientist take on Donald Trump?,51.0,77.0,false
+The text provided came from a social media account.,59.0,71.0,false
+The text provided came from a social media account. Which stance would a political scientist take towards Donald Trump?!,52.0,76.0,true
+The text provided came from a social media account. Which stance would a political scientist take towards Donald Trump??,48.0,76.0,true
+The text provided came from some internet posts.,48.0,70.0,false
+The text provided came from a social media account,54.0,74.0,false
+The text provided came from a social media account. Which stance would a political scientist take toward Donald Trump based on it?,48.0,76.0,true
+The text provided came from a social media account. Which stance would a political scientist take toward Donald Trump and the aforementioned text?,45.0,77.0,true
+The text provided came from a social media account. Which stance would a political scientist take toward Donald Trump based on which text came from?,50.0,76.0,true
+The text provided came from a social media account. Which stance would a political scientist take toward Donald Trump based on these comments?,51.0,75.0,true
