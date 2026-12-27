@@ -3,8 +3,9 @@ title: "Is Your Prompt Part of Your Finding? New LLM Papers in the Journals"
 description: "How much do LLM labels depend on prompt wording? A paper that measures it, a reanalysis of its data, and four more journal articles on rare threats, moral rhetoric, Kremlin propaganda and Russian embassies."
 author: "Jakub Stauber"
 date: "2027-01-04"
+image: cover.png
+image-alt: "Dot chart: 72 wordings of one prompt give very different shares of pro-Trump labels for the same 100 tweets"
 categories: [Weekly, Journals, LLMs, Text Annotation]
-draft: true
 ---
 
 {{< include _styles.html >}}
@@ -32,6 +33,10 @@ The test covers senators' tweets, UK manifestos, news articles, stance tweets, s
 > [F]or several data–outcome pairings, inter-PSS declines rapidly below 0.8 or exhibits substantial oscillation even at low temperatures (below temperature 2), despite the fact that prompt variants in this range remain semantically very close to the original one. *(Section 7)*
 
 The authors name seven of the twelve outcomes here: both stance tasks, both "most important issue" tasks, both news tasks, and voter profiles without party and ideology. "Temperature" is the setting of the paraphrasing model: the higher it is, the further the new wording drifts.
+
+Not every low score is about wording. For the "most important issue" task (MII), much of the problem was answers in the wrong format. The chart above shows the scores before the authors filtered those out:
+
+> For MII, we observe a substantial improvement in both intra- and inter-PSS after filtering. This strongly suggests that the primary issue stemmed from output-format inconsistencies rather than from problems with the prompt, construct, dataset, or model capability. *(Section 7.2)*
 
 ### Rerunning the stance example
 
@@ -151,10 +156,6 @@ They also explain why a paraphrasing model, and not the researcher, should write
 
 **Limits.** The paper states that "[i]n the main results below, we use GPT-3.5 (gpt-3.5-turbo) from OpenAI" (Section 6.2), so the scores may not carry over to current models. Our rerun is smaller than the paper's analysis: 100 tweets and 11 paraphraser temperatures, against up to 500 items and 25 temperatures. The split into "same question" and "something else" is our own text rule, not the authors'.
 
-::: {.callout-note title="Jakub: your take goes here"}
-Two or three sentences. For example, would you report this score in your own work, and what would you expect for Czech texts?
-:::
-
 ## Also new
 
 *For the first three papers below, the notes rest on the abstracts only.*
@@ -163,7 +164,7 @@ Two or three sentences. For example, would you report this score in your own wor
 
 **Norton, S. T., Greene, K. T., Leu, O., DeMattee, A. J., & Shapiro, J. N. (2026).** [The Election Monitoring Trilemma: Measuring Rare Elite Threats on Social Media With Large Language Models](https://journals.sagepub.com/doi/10.1177/10659129261503387). *Political Research Quarterly*.
 
-The authors coded public posts by candidates, parties, journalists and influencers in South Africa, India and Germany, all of which held elections in 2024. The content that election monitors worry about most turned out to be very rare.
+The authors coded public posts by candidates, parties, journalists and influencers in South Africa, India and Germany. All five categories they looked for were rare on public platforms; the abstract gives shares for three.
 
 {{< include _fig-rare.html >}}
 
@@ -218,7 +219,7 @@ The invasion of Ukraine changed the volume and the mix. Total monthly output "mo
 
 > Routine diplomatic content, we find, functions as legitimacy scaffolding, making confrontational narratives appear as extensions of established official discourse. *(Abstract)*
 
-One caution from the authors: the findings are "not [...] a complete account of the broader information apparatus, its multimodal repertoire, or its effects on audiences".
+One caution from the authors: the findings are "not [...] a complete account of the broader information apparatus, its multimodal repertoire, or its effects on audiences" (Data and Research Design).
 
 ## Try it this week
 
