@@ -175,7 +175,7 @@ page-layout: full
         </div>
       </div>
       <div class="cv-entry">
-        <div class="cv-period">2020 – 2023</div>
+        <div class="cv-period">2021 – 2024</div>
         <div>
           <div class="cv-role">GLOWIN — Global Flows of Political Information</div>
           <div class="cv-org">Charles University PRIMUS Programme · PI: doc. Michal Parízek, Ph.D. (Charles University)</div>

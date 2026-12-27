@@ -125,7 +125,7 @@ page-layout: full
       <article class="ledger-row ledger-row-media" id="glowin">
         <span class="ledger-num">—</span>
         <div class="ledger-body">
-          <div class="ledger-meta">CHARLES UNIVERSITY (PRIMUS PROGRAMME · PI: DOC. MICHAL PARÍZEK, PH.D.)</div>
+          <div class="ledger-meta">CHARLES UNIVERSITY (PRIMUS PROGRAMME, 2021–2024 · PI: DOC. MICHAL PARÍZEK, PH.D.)</div>
           <h3>GLOWIN — Global Flows of Political Information</h3>
           <p>Global Flows of Political Information (<a href="https://glowin.cuni.cz/" target="_blank" rel="noopener">GLOWIN</a>) was a research project that created the first map of the flows of political information across countries. As social sciences have lacked systematic measurements of the extent to which politically relevant information reported in mass media travels across nations, GLOWIN opened the space for empirical exploration of this dimension of globalization and international politics.</p>
           <div class="pub-actions" style="margin-top:16px;">
