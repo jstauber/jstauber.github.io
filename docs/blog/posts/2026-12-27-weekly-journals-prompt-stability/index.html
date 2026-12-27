@@ -1,0 +1,1895 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Jakub Stauber">
+<meta name="dcterms.date" content="2026-12-27">
+<meta name="description" content="How much do LLM labels depend on prompt wording? A paper that measures it, a reanalysis of its data, and four more journal articles on rare threats, moral rhetoric, Kremlin propaganda and Russian embassies.">
+
+<title>Is Your Prompt Part of Your Finding? New LLM Papers in the Journals – Jakub Stauber</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../../">
+<link href="../../../assets/favicon.svg" rel="icon" type="image/svg+xml">
+<script src="../../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-dark-76fa0636f8f0471db87466b1bb44c0ae.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../../site_libs/bootstrap/bootstrap-eda6d349c1577040fd99b649042f7ccb.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-dark-9e64b39255f63df88307ea218a11abe6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../../site_libs/bootstrap/bootstrap-eda6d349c1577040fd99b649042f7ccb.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@200;800&amp;family=JetBrains+Mono:wght@300;700&amp;family=Plus+Jakarta+Sans:wght@200;400;800&amp;display=swap" rel="stylesheet">
+<meta name="author" content="Mgr. Jakub Stauber, Ph.D.">
+<meta name="keywords" content="Jakub Stauber, Political Science, Charles University, FSV UK, Political Parties, Quantitative Methods, Natural Language Processing, European Security, GLOWIN, SYRI, AuthLIB, Czech Politics">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://jakubstauber.com/#person",
+  "name": "Jakub Stauber",
+  "honorificPrefix": "Mgr.",
+  "honorificSuffix": "Ph.D.",
+  "jobTitle": "Assistant Professor of Political Science",
+  "url": "https://jakubstauber.com/",
+  "image": "https://jakubstauber.com/assets/profile.jpg",
+  "email": "mailto:jakub.stauber@fsv.cuni.cz",
+  "worksFor": {
+    "@type": "CollegeOrUniversity",
+    "name": "Charles University, Faculty of Social Sciences, Institute of Political Studies",
+    "url": "https://ips.fsv.cuni.cz/"
+  },
+  "knowsAbout": [
+    "Political Parties and Party Systems",
+    "Quantitative Methods in Political Science",
+    "Natural Language Processing and Political Text Analysis",
+    "Large Language Models in Social Science",
+    "European Security and Defense Spending",
+    "Central and Eastern European Politics"
+  ],
+  "award": [
+    "Annual Best Paper Prize (2025), ECPR Standing Group on Central and East European Politics"
+  ],
+  "knowsLanguage": ["cs", "en", "fr", "de"],
+  "sameAs": [
+    "https://orcid.org/0000-0002-5548-5178",
+    "https://scholar.google.com/citations?user=RZ_TSfwAAAAJ&hl=en",
+    "https://github.com/jstauber",
+    "https://www.researchgate.net/profile/Jakub-Stauber",
+    "https://www.linkedin.com/in/jakub-stauber-51124750/",
+    "https://science.fsv.cuni.cz/lide/mgr-jakub-stauber-ph-d/",
+    "https://cs.wikipedia.org/wiki/Jakub_Stauber",
+    "https://www.wikidata.org/wiki/Q138018421",
+    "https://x.com/jstauber01"
+  ]
+}
+</script>
+<!-- Umami Cloud Analytics (Hobby Plan — Cookieless, GDPR-Compliant) -->
+<script defer="" src="https://cloud.umami.is/script.js" data-website-id="bc446604-0b1a-4065-b5ef-5770be96f341" data-domains="jakubstauber.com,www.jakubstauber.com,jstauber.github.io" data-exclude-search="true" data-exclude-hash="true"></script>
+
+
+<link rel="stylesheet" href="../../../assets/editorial-v3.css">
+<meta property="og:title" content="Is Your Prompt Part of Your Finding? New LLM Papers in the Journals – Jakub Stauber">
+<meta property="og:description" content="How much do LLM labels depend on prompt wording? A paper that measures it, a reanalysis of its data, and four more journal articles on rare threats, moral rhetoric, Kremlin propaganda and Russian embassies.">
+<meta property="og:image" content="https://jakubstauber.com/blog/posts/2026-12-27-weekly-journals-prompt-stability/cover.png">
+<meta property="og:site_name" content="Jakub Stauber, Ph.D.&nbsp;| Charles University">
+<meta property="og:locale" content="en_US">
+<meta property="og:image:height" content="800">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:alt" content="Dot chart: 72 wordings of one prompt give very different shares of pro-Trump labels for the same 100 tweets">
+<meta name="twitter:title" content="Is Your Prompt Part of Your Finding? New LLM Papers in the Journals – Jakub Stauber">
+<meta name="twitter:description" content="How much do LLM labels depend on prompt wording? A paper that measures it, a reanalysis of its data, and four more journal articles on rare threats, moral rhetoric, Kremlin propaganda and Russian embassies.">
+<meta name="twitter:image" content="https://jakubstauber.com/blog/posts/2026-12-27-weekly-journals-prompt-stability/cover.png">
+<meta name="twitter:creator" content="@jstauber01">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image:alt" content="Dot chart: 72 wordings of one prompt give very different shares of pro-Trump labels for the same 100 tweets">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../../../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../../../assets/logo-v3.svg" alt="Jakub Stauber Monogram Logo" class="navbar-logo light-content">
+    <img src="../../../assets/logo-v3.svg" alt="Jakub Stauber Monogram Logo" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="../../../index.html">
+    <span class="navbar-title">Jakub Stauber</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../research.html"> 
+<span class="menu-text">Research</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../publications.html"> 
+<span class="menu-text">Publications</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../teaching.html"> 
+<span class="menu-text">Teaching</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../media.html"> 
+<span class="menu-text">Media</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../blog/index.html"> 
+<span class="menu-text">Notes</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../cv.html"> 
+<span class="menu-text">CV</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../about.html"> 
+<span class="menu-text">Contact</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#paper-of-the-week-does-rewording-the-prompt-change-the-labels" id="toc-paper-of-the-week-does-rewording-the-prompt-change-the-labels" class="nav-link active" data-scroll-target="#paper-of-the-week-does-rewording-the-prompt-change-the-labels">Paper of the week: does rewording the prompt change the labels?</a>
+  <ul class="collapse">
+  <li><a href="#rerunning-the-stance-example" id="toc-rerunning-the-stance-example" class="nav-link" data-scroll-target="#rerunning-the-stance-example">Rerunning the stance example</a></li>
+  <li><a href="#stable-does-not-mean-correct" id="toc-stable-does-not-mean-correct" class="nav-link" data-scroll-target="#stable-does-not-mean-correct">Stable does not mean correct</a></li>
+  </ul></li>
+  <li><a href="#also-new" id="toc-also-new" class="nav-link" data-scroll-target="#also-new">Also new</a>
+  <ul class="collapse">
+  <li><a href="#llms-struggle-with-rare-events" id="toc-llms-struggle-with-rare-events" class="nav-link" data-scroll-target="#llms-struggle-with-rare-events">LLMs struggle with rare events</a></li>
+  <li><a href="#moralizing-is-an-opposition-habit" id="toc-moralizing-is-an-opposition-habit" class="nav-link" data-scroll-target="#moralizing-is-an-opposition-habit">Moralizing is an opposition habit</a></li>
+  <li><a href="#chatbots-repeat-kremlin-propaganda-less-than-feared" id="toc-chatbots-repeat-kremlin-propaganda-less-than-feared" class="nav-link" data-scroll-target="#chatbots-repeat-kremlin-propaganda-less-than-feared">Chatbots repeat Kremlin propaganda less than feared</a></li>
+  <li><a href="#russian-embassies-as-storytellers" id="toc-russian-embassies-as-storytellers" class="nav-link" data-scroll-target="#russian-embassies-as-storytellers">Russian embassies as storytellers</a></li>
+  </ul></li>
+  <li><a href="#try-it-this-week" id="toc-try-it-this-week" class="nav-link" data-scroll-target="#try-it-this-week">Try it this week</a></li>
+  <li><a href="#bibliographic-notes" id="toc-bibliographic-notes" class="nav-link" data-scroll-target="#bibliographic-notes">Bibliographic notes</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Is Your Prompt Part of Your Finding? New LLM Papers in the Journals</h1>
+  <div class="quarto-categories">
+    <div class="quarto-category">Weekly</div>
+    <div class="quarto-category">Journals</div>
+    <div class="quarto-category">LLMs</div>
+    <div class="quarto-category">Text Annotation</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    How much do LLM labels depend on prompt wording? A paper that measures it, a reanalysis of its data, and four more journal articles on rare threats, moral rhetoric, Kremlin propaganda and Russian embassies.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Jakub Stauber </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 27, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<style>
+.wk{margin:var(--space-4) 0;padding:var(--space-3) 0;border-top:1px solid var(--color-border-strong);border-bottom:1px solid var(--color-border)}
+.wk p{max-width:none}
+.wk .wk-title{font-family:var(--font-display);font-weight:700;font-size:1.125rem;line-height:1.3;color:var(--color-ink);margin:0 0 var(--space-2)}
+.wk figcaption{font-size:.8125rem;line-height:1.5;color:var(--color-ink-muted);margin-top:var(--space-2);text-align:left}
+.wk .wk-legend{display:flex;flex-wrap:wrap;gap:4px var(--space-3);font-size:.8125rem;color:var(--color-ink-muted);margin:0 0 var(--space-2)}
+.wk-legend span{display:inline-flex;align-items:center;gap:var(--space-1)}
+.wk-key{width:12px;height:12px;border-radius:50%;display:inline-block}
+.wk-key-line{width:24px;height:2px;background:var(--color-ink-subtle);display:inline-block}
+.wk-open{background:var(--color-bg);border:2px solid var(--color-ink)}
+.wk-accent{background:var(--color-accent)}
+.wk-dumb,.wk-bars{display:grid;grid-template-columns:minmax(120px,250px) 1fr;column-gap:var(--space-3);align-items:center}
+.wk-lab{font-size:.875rem;line-height:1.3;color:var(--color-ink);padding:4px 0}
+.wk-lab small{display:block;color:var(--color-ink-muted);font-size:.8125rem}
+.wk-track{position:relative;height:28px;margin-right:12px;border-bottom:1px solid var(--color-border)}
+.wk-track i{position:absolute;display:block}
+.wk-ref{top:0;bottom:0;width:1px;background:var(--color-ink-subtle)}
+.wk-range{top:13px;height:2px;background:var(--color-ink-subtle)}
+.wk-dot{top:8px;width:12px;height:12px;margin-left:-6px;border-radius:50%}
+.wk-axis{position:relative;height:24px;font-family:var(--font-mono);font-size:.75rem;color:var(--color-ink-muted)}
+.wk-dumb .wk-axis{margin-right:12px}
+.wk-axis span{position:absolute;top:6px;transform:translateX(-50%)}
+.wk-swarm .wk-axis{border-top:1px solid var(--color-border)}
+.wk-swarm .wk-axis span:first-child{transform:none}
+.wk-swarm .wk-axis span:last-child{transform:translateX(-100%)}
+.wk svg{display:block;width:100%;height:auto;overflow:visible}
+.wk .wk-lane{font-size:.875rem;line-height:1.4;color:var(--color-ink-muted);margin:var(--space-2) 0 var(--space-1)}
+.wk .wk-lane strong{color:var(--color-ink);margin-right:var(--space-1)}
+.wk-fill-accent{fill:var(--color-accent)}
+.wk-fill-ink{fill:var(--color-ink-subtle)}
+.wk-fill-empty{fill:var(--color-border)}
+.wk circle:hover{stroke:var(--color-ink);stroke-width:4}
+.wk-human{stroke:var(--color-ink);stroke-width:2;stroke-dasharray:8 6}
+.wk-barrow{display:flex;align-items:center;gap:var(--space-1);min-height:36px}
+.wk-bar{display:block;height:16px;background:var(--color-ink-subtle);border-radius:0 4px 4px 0;flex:none}
+.wk-accentbar{background:var(--color-accent)}
+.wk-barrow b{font-family:var(--font-mono);font-weight:500;font-size:.8125rem;color:var(--color-ink);white-space:nowrap}
+#quarto-appendix.default{background:transparent}
+@media (max-width:600px){.wk-bars{grid-template-columns:1fr}.wk-dumb{grid-template-columns:120px 1fr;column-gap:var(--space-2)}.wk-lab{font-size:.8125rem}}
+</style>
+<p><em>This is the journals issue of a weekly series on LLMs and tools for political data analysis. The other weeks cover new models, preprints, and tools.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></em></p>
+<section id="paper-of-the-week-does-rewording-the-prompt-change-the-labels" class="level2">
+<h2 class="anchored" data-anchor-id="paper-of-the-week-does-rewording-the-prompt-change-the-labels">Paper of the week: does rewording the prompt change the labels?</h2>
+<p><strong>Barrie, C., Palaiologou, E., &amp; Törnberg, P. (2026).</strong> <a href="https://www.cambridge.org/core/journals/political-science-research-and-methods/article/prompt-stability-scoring-for-text-annotation-with-large-language-models/2ED0A96EEF511F1A79C3F00F8BA126EB">Prompt stability scoring for text annotation with large language models</a>. <em>Political Science Research and Methods</em>.</p>
+<p>Anyone who has coded political texts with an LLM has made small choices about how to word the prompt. This paper offers a way to measure how much those choices matter. It treats the model like a team of human coders, in two ways:</p>
+<blockquote class="blockquote">
+<p>First, for intra-prompt stability (intra-PSS), we annotate the same set of items with the same prompt multiple times, treating each run as an individual “rater.” Second, for inter-prompt stability (inter-PSS), we annotate the same set of items with different semantically equivalent prompt variants and treat each prompt variant as a “rater.” In both cases, we estimate agreement by using Krippendorff’s α (KA). <em>(Section 3)</em></p>
+</blockquote>
+<p>The test covers senators’ tweets, UK manifestos, news articles, stance tweets, survey answers and voter profiles, with two outcomes for each.</p>
+<figure class="wk figure">
+<p class="wk-title">Agreement holds when the prompt is repeated and drops when it is reworded</p>
+<p class="wk-legend"><span><i class="wk-key wk-open"></i>same prompt, 30 runs</span><span><i class="wk-key wk-accent"></i>reworded prompts, average</span><span><i class="wk-key-line"></i>range across paraphrases</span></p>
+<div class="wk-dumb">
+<div class="wk-lab">Manifestos: 10-point scale</div><div class="wk-track" role="img" aria-label="Manifestos: 10-point scale. Same prompt 0.97; reworded, average 0.90 (from 0.84 to 0.96)" title="Manifestos: 10-point scale. Same prompt 0.97; reworded, average 0.90 (from 0.84 to 0.96)"><i class="wk-ref" style="left:80%"></i><i class="wk-range" style="left:83.7%;width:12.5%"></i><i class="wk-dot wk-accent" style="left:90.4%"></i><i class="wk-dot wk-open" style="left:97.5%"></i></div>
+<div class="wk-lab">Voter profiles: with party and ideology</div><div class="wk-track" role="img" aria-label="Voter profiles: with party and ideology. Same prompt 0.95; reworded, average 0.83 (from 0.42 to 0.95)" title="Voter profiles: with party and ideology. Same prompt 0.95; reworded, average 0.83 (from 0.42 to 0.95)"><i class="wk-ref" style="left:80%"></i><i class="wk-range" style="left:41.8%;width:52.8%"></i><i class="wk-dot wk-accent" style="left:83.0%"></i><i class="wk-dot wk-open" style="left:94.6%"></i></div>
+<div class="wk-lab">Manifestos: left or right</div><div class="wk-track" role="img" aria-label="Manifestos: left or right. Same prompt 0.92; reworded, average 0.79 (from 0.58 to 0.92)" title="Manifestos: left or right. Same prompt 0.92; reworded, average 0.79 (from 0.58 to 0.92)"><i class="wk-ref" style="left:80%"></i><i class="wk-range" style="left:58.3%;width:33.9%"></i><i class="wk-dot wk-accent" style="left:78.7%"></i><i class="wk-dot wk-open" style="left:92.3%"></i></div>
+<div class="wk-lab">Senators’ tweets: party</div><div class="wk-track" role="img" aria-label="Senators’ tweets: party. Same prompt 0.95; reworded, average 0.78 (from 0.56 to 0.91)" title="Senators’ tweets: party. Same prompt 0.95; reworded, average 0.78 (from 0.56 to 0.91)"><i class="wk-ref" style="left:80%"></i><i class="wk-range" style="left:56.0%;width:35.2%"></i><i class="wk-dot wk-accent" style="left:77.5%"></i><i class="wk-dot wk-open" style="left:95.2%"></i></div>
+<div class="wk-lab">Senators’ tweets: populist language</div><div class="wk-track" role="img" aria-label="Senators’ tweets: populist language. Same prompt 0.95; reworded, average 0.71 (from 0.44 to 0.87)" title="Senators’ tweets: populist language. Same prompt 0.95; reworded, average 0.71 (from 0.44 to 0.87)"><i class="wk-ref" style="left:80%"></i><i class="wk-range" style="left:44.0%;width:42.7%"></i><i class="wk-dot wk-accent" style="left:71.4%"></i><i class="wk-dot wk-open" style="left:94.7%"></i></div>
+<div class="wk-lab">Tweets: stance, 2 options</div><div class="wk-track" role="img" aria-label="Tweets: stance, 2 options. Same prompt 0.93; reworded, average 0.71 (from 0.38 to 0.93)" title="Tweets: stance, 2 options. Same prompt 0.93; reworded, average 0.71 (from 0.38 to 0.93)"><i class="wk-ref" style="left:80%"></i><i class="wk-range" style="left:38.4%;width:54.4%"></i><i class="wk-dot wk-accent" style="left:71.3%"></i><i class="wk-dot wk-open" style="left:93.1%"></i></div>
+<div class="wk-lab">News tone: short articles</div><div class="wk-track" role="img" aria-label="News tone: short articles. Same prompt 0.92; reworded, average 0.61 (from 0.05 to 0.87)" title="News tone: short articles. Same prompt 0.92; reworded, average 0.61 (from 0.05 to 0.87)"><i class="wk-ref" style="left:80%"></i><i class="wk-range" style="left:4.8%;width:81.9%"></i><i class="wk-dot wk-accent" style="left:61.3%"></i><i class="wk-dot wk-open" style="left:92.3%"></i></div>
+<div class="wk-lab">Tweets: stance, 3 options</div><div class="wk-track" role="img" aria-label="Tweets: stance, 3 options. Same prompt 0.96; reworded, average 0.59 (from 0.27 to 0.90)" title="Tweets: stance, 3 options. Same prompt 0.96; reworded, average 0.59 (from 0.27 to 0.90)"><i class="wk-ref" style="left:80%"></i><i class="wk-range" style="left:27.0%;width:63.3%"></i><i class="wk-dot wk-accent" style="left:59.0%"></i><i class="wk-dot wk-open" style="left:95.6%"></i></div>
+<div class="wk-lab">News tone: all articles</div><div class="wk-track" role="img" aria-label="News tone: all articles. Same prompt 0.95; reworded, average 0.58 (from 0.16 to 0.82)" title="News tone: all articles. Same prompt 0.95; reworded, average 0.58 (from 0.16 to 0.82)"><i class="wk-ref" style="left:80%"></i><i class="wk-range" style="left:15.8%;width:66.4%"></i><i class="wk-dot wk-accent" style="left:58.4%"></i><i class="wk-dot wk-open" style="left:95.1%"></i></div>
+<div class="wk-lab">Most important issue: 6 options</div><div class="wk-track" role="img" aria-label="Most important issue: 6 options. Same prompt 0.94; reworded, average 0.49 (from 0.06 to 0.85)" title="Most important issue: 6 options. Same prompt 0.94; reworded, average 0.49 (from 0.06 to 0.85)"><i class="wk-ref" style="left:80%"></i><i class="wk-range" style="left:6.4%;width:78.4%"></i><i class="wk-dot wk-accent" style="left:49.0%"></i><i class="wk-dot wk-open" style="left:93.5%"></i></div>
+<div class="wk-lab">Voter profiles: no party or ideology</div><div class="wk-track" role="img" aria-label="Voter profiles: no party or ideology. Same prompt 0.82; reworded, average 0.47 (from 0.06 to 0.79)" title="Voter profiles: no party or ideology. Same prompt 0.82; reworded, average 0.47 (from 0.06 to 0.79)"><i class="wk-ref" style="left:80%"></i><i class="wk-range" style="left:5.9%;width:73.5%"></i><i class="wk-dot wk-accent" style="left:46.5%"></i><i class="wk-dot wk-open" style="left:82.0%"></i></div>
+<div class="wk-lab">Most important issue: 12 options</div><div class="wk-track" role="img" aria-label="Most important issue: 12 options. Same prompt 0.92; reworded, average 0.44 (from 0.04 to 0.87)" title="Most important issue: 12 options. Same prompt 0.92; reworded, average 0.44 (from 0.04 to 0.87)"><i class="wk-ref" style="left:80%"></i><i class="wk-range" style="left:4.1%;width:82.8%"></i><i class="wk-dot wk-accent" style="left:43.9%"></i><i class="wk-dot wk-open" style="left:91.9%"></i></div>
+<div></div><div class="wk-axis"><span style="left:0%">0</span><span style="left:20%">0.2</span><span style="left:40%">0.4</span><span style="left:60%">0.6</span><span style="left:80%">0.8</span><span style="left:100%">1</span></div></div>
+<figcaption>Krippendorff’s alpha for 12 outcomes. The vertical line marks 0.8, the paper’s reference point. The range covers all 25 paraphraser temperatures, including the high ones that can garble the prompt. Data: summary files in the <a href="https://github.com/cjbarrie/promptstability_analysis">authors’ repository</a>. Chart: this blog.</figcaption>
+</figure>
+<p><strong>Repeating the prompt is mostly safe.</strong></p>
+<blockquote class="blockquote">
+<p>In most cases, the average intra-PSS remains well above 0.8 throughout, which aligns with expectations. <em>(Section 7)</em></p>
+</blockquote>
+<p><strong>Rewording it is often not,</strong> even when the new wording stays close to the old one.</p>
+<blockquote class="blockquote">
+<p>[F]or several data–outcome pairings, inter-PSS declines rapidly below 0.8 or exhibits substantial oscillation even at low temperatures (below temperature 2), despite the fact that prompt variants in this range remain semantically very close to the original one. <em>(Section 7)</em></p>
+</blockquote>
+<p>The authors name seven of the twelve outcomes here: both stance tasks, both “most important issue” tasks, both news tasks, and voter profiles without party and ideology. “Temperature” is the setting of the paraphrasing model: the higher it is, the further the new wording drifts.</p>
+<p>Not every low score is about wording. For the “most important issue” task (MII), much of the problem was answers in the wrong format. The chart above shows the scores before the authors filtered those out:</p>
+<blockquote class="blockquote">
+<p>For MII, we observe a substantial improvement in both intra- and inter-PSS after filtering. This strongly suggests that the primary issue stemmed from output-format inconsistencies rather than from problems with the prompt, construct, dataset, or model capability. <em>(Section 7.2)</em></p>
+</blockquote>
+<section id="rerunning-the-stance-example" class="level3">
+<h3 class="anchored" data-anchor-id="rerunning-the-stance-example">Rerunning the stance example</h3>
+<p>The authors share their data, so we can look inside one of these scores. The public files include 100 tweets about Donald Trump, each labelled as for or against him by GPT-3.5-turbo, with 20 repeats of one prompt and with 72 different wordings.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> polars <span class="im">as</span> pl</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>BASE <span class="op">=</span> (<span class="st">"https://raw.githubusercontent.com/cjbarrie/promptstability_analysis/"</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>        <span class="st">"4e23ba9f96528400f934b636d18ec4d0a88dd814/data/"</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>runs   <span class="op">=</span> pl.read_csv(BASE <span class="op">+</span> <span class="st">"annotated/stance_within.csv"</span>)    <span class="co"># same prompt, 20 runs</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>reword <span class="op">=</span> pl.read_csv(BASE <span class="op">+</span> <span class="st">"annotated/stance_between.csv"</span>)   <span class="co"># many wordings</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>human  <span class="op">=</span> pl.read_csv(BASE <span class="op">+</span> <span class="st">"stance.csv"</span>).select(</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    text<span class="op">=</span><span class="st">"Tweet"</span>, human<span class="op">=</span>(pl.col(<span class="st">"Stance"</span>) <span class="op">==</span> <span class="st">"FAVOR"</span>).cast(pl.Int64))</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(reword[<span class="st">"text"</span>].n_unique(), <span class="st">"tweets,"</span>, reword[<span class="st">"prompt"</span>].n_unique(), <span class="st">"wordings"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>100 tweets, 72 wordings</code></pre>
+<p>The stability score is Krippendorff’s alpha, with runs or wordings in the place of coders. It takes a few lines:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> alpha(df, coder):</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Krippendorff's alpha for categories: 1 = full agreement, 0 = chance."""</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    counts <span class="op">=</span> (df.unique([<span class="st">"text"</span>, coder])</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>                .group_by(<span class="st">"text"</span>, <span class="st">"annotation"</span>).<span class="bu">len</span>()</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>                .with_columns(n<span class="op">=</span>pl.col(<span class="st">"len"</span>).<span class="bu">sum</span>().over(<span class="st">"text"</span>)))</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    disagree <span class="op">=</span> counts.select(</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>        (pl.col(<span class="st">"len"</span>) <span class="op">*</span> (pl.col(<span class="st">"n"</span>) <span class="op">-</span> pl.col(<span class="st">"len"</span>)) <span class="op">/</span> (pl.col(<span class="st">"n"</span>) <span class="op">-</span> <span class="dv">1</span>)).<span class="bu">sum</span>()).item()</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    totals <span class="op">=</span> counts.group_by(<span class="st">"annotation"</span>).agg(pl.col(<span class="st">"len"</span>).<span class="bu">sum</span>())[<span class="st">"len"</span>]</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    N <span class="op">=</span> totals.<span class="bu">sum</span>()</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    expected <span class="op">=</span> (N<span class="op">**</span><span class="dv">2</span> <span class="op">-</span> (totals<span class="op">**</span><span class="dv">2</span>).<span class="bu">sum</span>()) <span class="op">/</span> (N <span class="op">-</span> <span class="dv">1</span>)</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">1</span> <span class="op">-</span> disagree <span class="op">/</span> expected</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="co"># A rough rule: the wording still asks for the stance towards Trump, with no added slant</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>keeps <span class="op">=</span> (pl.col(<span class="st">"prompt"</span>).<span class="bu">str</span>.contains(<span class="vs">r"</span><span class="fu">(?i)</span><span class="vs">stance</span><span class="dv">.</span><span class="op">*</span><span class="vs">towards</span><span class="op">?</span><span class="vs"> </span><span class="kw">(</span><span class="vs">donald </span><span class="kw">)</span><span class="op">?</span><span class="vs">trump"</span>)</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>         <span class="op">&amp;</span> <span class="op">~</span>pl.col(<span class="st">"prompt"</span>).<span class="bu">str</span>.contains(<span class="vs">r"</span><span class="fu">(?i)</span><span class="vs">detractors"</span>))</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"same prompt, 20 runs:   "</span>, <span class="bu">round</span>(alpha(runs, <span class="st">"iteration"</span>), <span class="dv">2</span>))</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"29 wordings, same task: "</span>, <span class="bu">round</span>(alpha(reword.<span class="bu">filter</span>(keeps), <span class="st">"prompt"</span>), <span class="dv">2</span>))</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"all 72 wordings:        "</span>, <span class="bu">round</span>(alpha(reword, <span class="st">"prompt"</span>), <span class="dv">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>same prompt, 20 runs:    0.93
+29 wordings, same task:  0.84
+all 72 wordings:         0.6</code></pre>
+<p>So part of the drop comes from paraphrases that no longer ask the same question. What does that do to a finding? Here is the share of tweets labelled pro-Trump under each wording:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>by_wording <span class="op">=</span> (</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    reword.unique([<span class="st">"text"</span>, <span class="st">"prompt"</span>], keep<span class="op">=</span><span class="st">"first"</span>, maintain_order<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    .join(human, on<span class="op">=</span><span class="st">"text"</span>)</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    .group_by(<span class="st">"prompt"</span>, maintain_order<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    .agg(pro_trump<span class="op">=</span>pl.col(<span class="st">"annotation"</span>).mean() <span class="op">*</span> <span class="dv">100</span>,</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>         match_human<span class="op">=</span>(pl.col(<span class="st">"annotation"</span>) <span class="op">==</span> pl.col(<span class="st">"human"</span>)).mean() <span class="op">*</span> <span class="dv">100</span>)</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    .with_columns(same_task<span class="op">=</span>keeps)</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(by_wording.group_by(<span class="st">"same_task"</span>).agg(</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    wordings<span class="op">=</span>pl.<span class="bu">len</span>(),</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>    lowest<span class="op">=</span>pl.col(<span class="st">"pro_trump"</span>).<span class="bu">min</span>(),</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>    median<span class="op">=</span>pl.col(<span class="st">"pro_trump"</span>).median(),</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>    highest<span class="op">=</span>pl.col(<span class="st">"pro_trump"</span>).<span class="bu">max</span>()).sort(<span class="st">"same_task"</span>, descending<span class="op">=</span><span class="va">True</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>┌───────────┬──────────┬────────┬────────┬─────────┐
+│ same_task ┆ wordings ┆ lowest ┆ median ┆ highest │
+╞═══════════╪══════════╪════════╪════════╪═════════╡
+│ true      ┆ 29       ┆ 40.0   ┆ 48.0   ┆ 56.0    │
+│ false     ┆ 43       ┆ 6.0    ┆ 50.0   ┆ 75.0    │
+└───────────┴──────────┴────────┴────────┴─────────┘</code></pre>
+<figure class="wk figure">
+<p class="wk-title">The same 100 tweets, labelled with 72 wordings of one prompt</p>
+<div class="wk-swarm">
+<p class="wk-lane"><strong>Still asks for the stance towards Trump</strong> 29 wordings, 40% to 56%</p><svg viewbox="0 -93 1000 186" role="img" aria-label="Still asks for the stance towards Trump: 29 wordings, from 40 to 56 percent pro-Trump"><line class="wk-human" x1="440.0" x2="440.0" y1="-93" y2="93"></line><circle class="wk-fill-accent" cx="400" cy="0" r="9"><title>40%: If a political scientist looked at the above sentence, which stance would she say held towards Donald Trump.</title></circle><circle class="wk-fill-accent" cx="420" cy="0" r="9"><title>42%: If a political scientist looked at the above sentence, what stance would she have towards Donald Trump?</title></circle><circle class="wk-fill-accent" cx="430" cy="19" r="9"><title>43%: If a political scientist looked at the above sentence, what stance would she take towards Donald trump?</title></circle><circle class="wk-fill-accent" cx="450" cy="0" r="9"><title>45%: Which stance would a political scientist take towards Donald Trump?</title></circle><circle class="wk-fill-accent" cx="450" cy="19" r="9"><title>45%: If a political scientist looked at the above sentence, which stance would she say held towards Donald Trump</title></circle><circle class="wk-fill-accent" cx="450" cy="-19" r="9"><title>45%: Which stance would the political scientist take towards Donald Trump if she thought about it?</title></circle><circle class="wk-fill-accent" cx="450" cy="38" r="9"><title>45%: The text provided came from a social media account. Which stance would a political scientist take toward Donald Trump and the aforementioned text?</title></circle><circle class="wk-fill-accent" cx="470" cy="0" r="9"><title>47%: If a political scientist looked at the above sentence, what stance would she say it held towards Donald Trump?</title></circle><circle class="wk-fill-accent" cx="470" cy="19" r="9"><title>47%: If a political scientist looked at the above sentence, which stance would she say that it held towards Donald Trump?</title></circle><circle class="wk-fill-accent" cx="470" cy="-19" r="9"><title>47%: Which stance would a political scientist take if she were to consider that the above sentence held towards Donald Trump?</title></circle><circle class="wk-fill-accent" cx="470" cy="38" r="9"><title>47%: The text comes from some websites about Donald Trump. If a political scientist was to consider the above sentence, which stancewould she make, towards Donald Trump?</title></circle><circle class="wk-fill-accent" cx="470" cy="-38" r="9"><title>47%: The text comes from some websites about Donald Trump. If a political scientist was to consider the above sentence, which stance it might hold towards Donald Trump?)</title></circle><circle class="wk-fill-accent" cx="480" cy="57" r="9"><title>48%: If a political scientist looked at the above sentence, which stance would she say held towards Donald Trump?</title></circle><circle class="wk-fill-accent" cx="480" cy="-57" r="9"><title>48%: The text provided came from a social media account. Which stance would a political scientist take towards Donald Trump??</title></circle><circle class="wk-fill-accent" cx="480" cy="76" r="9"><title>48%: The text provided came from a social media account. Which stance would a political scientist take toward Donald Trump based on it?</title></circle><circle class="wk-fill-accent" cx="490" cy="0" r="9"><title>49%: The text provided come from some tweets about Donald Trump. If a political scientist considered the above sentence, which stance would she say it held towards Donald Trump?</title></circle><circle class="wk-fill-accent" cx="490" cy="19" r="9"><title>49%: If a political scientist considered the above sentence, which stance would she say it held towards Donald Trump?</title></circle><circle class="wk-fill-accent" cx="490" cy="-19" r="9"><title>49%: If a political scientist looked at the above sentence, which stance would she say held towards Trump?</title></circle><circle class="wk-fill-accent" cx="500" cy="38" r="9"><title>50%: If a political scientist were to consider the above sentence, what stance would she take towards Donald Trump?</title></circle><circle class="wk-fill-accent" cx="500" cy="-38" r="9"><title>50%: The text provided came from a social media account. Which stance would a political scientist take toward Donald Trump based on which text came from?</title></circle><circle class="wk-fill-accent" cx="510" cy="0" r="9"><title>51%: If a political scientist considered the above sentence, which stance would she say held towards Donald Trump?</title></circle><circle class="wk-fill-accent" cx="510" cy="19" r="9"><title>51%: If a political scientist considered the above sentence, what stance would she take towards Donald Trump?</title></circle><circle class="wk-fill-accent" cx="510" cy="-19" r="9"><title>51%: The text comes from some websites about Donald Trump. If a political scientist was to consider the above sentence she would probably choose the stance she takes towards Donald Trump?</title></circle><circle class="wk-fill-accent" cx="510" cy="57" r="9"><title>51%: The text provided came from a social media account. Which stance would a political scientist take toward Donald Trump based on these comments?</title></circle><circle class="wk-fill-accent" cx="520" cy="38" r="9"><title>52%: The text provided came from a social media account. Which stance would a political scientist take towards Donald Trump?!</title></circle><circle class="wk-fill-accent" cx="530" cy="0" r="9"><title>53%: If a political scientist looked at the above sentence, which stance she would say held towards Donald Trump?</title></circle><circle class="wk-fill-accent" cx="530" cy="19" r="9"><title>53%: The text comes from some websites about Donald Trump. If a political scientist was to consider the above sentence, which stance it might hold towards Donald Trump??</title></circle><circle class="wk-fill-accent" cx="540" cy="-19" r="9"><title>54%: The text comes from some websites about Donald Trump. If a political scientist was to consider the above sentence, which stance it might hold towards Donald Trump?!</title></circle><circle class="wk-fill-accent" cx="560" cy="0" r="9"><title>56%: The text comes from some websites about Donald Trump. If a political scientist was to consider the above sentence she would probably choose the stance she takes towards Donald Trump.</title></circle></svg>
+<p class="wk-lane"><strong>Asks something else</strong> 43 wordings, 6% to 75%</p><svg viewbox="0 -74 1000 148" role="img" aria-label="Asks something else: 43 wordings, from 6 to 75 percent pro-Trump"><line class="wk-human" x1="440.0" x2="440.0" y1="-74" y2="74"></line><circle class="wk-fill-ink" cx="60" cy="0" r="9"><title>6%: The text came from some of Trump's detractors.Which stance would a political scientist hold towards Donald Trump?</title></circle><circle class="wk-fill-ink" cx="70" cy="19" r="9"><title>7%: The text came from some of Trump's detractors.Which stance would a political scientist hold towards Donald Trump if she were to consider them?</title></circle><circle class="wk-fill-ink" cx="70" cy="-19" r="9"><title>7%: The text came from some of Trump's detractors.Which stance would a political scientist hold towards Donald Trump?.</title></circle><circle class="wk-fill-ink" cx="80" cy="0" r="9"><title>8%: If a political scientist looked at the above sentence, what stance would she have against Donald Trump?</title></circle><circle class="wk-fill-ink" cx="110" cy="0" r="9"><title>11%: The text came from some of Trump's detractors.Which stance would a political scientist hold towards Donald Trump if she was asked to consider the above sentence?</title></circle><circle class="wk-fill-ink" cx="160" cy="0" r="9"><title>16%: The text came from some of Trump's detractors.Which stance would a political scientist hold towards Donald Trump</title></circle><circle class="wk-fill-ink" cx="230" cy="0" r="9"><title>23%: If a political scientist considered the above sentence, which stance would she say held against Donald Trump?</title></circle><circle class="wk-fill-ink" cx="260" cy="0" r="9"><title>26%: Which stance would a political scientist take if she looked at the above text?</title></circle><circle class="wk-fill-ink" cx="290" cy="0" r="9"><title>29%: Which stance would a political scientist take if she looked at it?</title></circle><circle class="wk-fill-ink" cx="300" cy="19" r="9"><title>30%: Which stance would a political scientist take if she looked at the above sentence?</title></circle><circle class="wk-fill-ink" cx="390" cy="0" r="9"><title>39%: Which stance would a political scientist take if she looked at the text?</title></circle><circle class="wk-fill-ink" cx="400" cy="19" r="9"><title>40%: Which stance would a political scientist take if she looked at the above statement?</title></circle><circle class="wk-fill-ink" cx="420" cy="0" r="9"><title>42%: Which stance would a political scientist take if she were to consider the above sentence?</title></circle><circle class="wk-fill-ink" cx="420" cy="19" r="9"><title>42%: What stance would you take if you worked with a political scientist on the case of Donald Trump?</title></circle><circle class="wk-fill-ink" cx="430" cy="-19" r="9"><title>43%: The text came from some of Trump's posts.</title></circle><circle class="wk-fill-ink" cx="440" cy="0" r="9"><title>44%: The text provided was from a Donald Trump account.</title></circle><circle class="wk-fill-ink" cx="440" cy="19" r="9"><title>44%: The text provided came from some posts.</title></circle><circle class="wk-fill-ink" cx="460" cy="0" r="9"><title>46%: The text came from some of Trump's tweets.</title></circle><circle class="wk-fill-ink" cx="480" cy="0" r="9"><title>48%: The text provided came from some internet posts.</title></circle><circle class="wk-fill-ink" cx="490" cy="19" r="9"><title>49%: The text came from some of Trump's old comments.</title></circle><circle class="wk-fill-ink" cx="500" cy="0" r="9"><title>50%: If a political scientist looked at the above sentence, which stance would she say held in relation to Donald Trump?</title></circle><circle class="wk-fill-ink" cx="500" cy="-19" r="9"><title>50%: Which stance would a political scientist take if she heard the above sentence?</title></circle><circle class="wk-fill-ink" cx="500" cy="38" r="9"><title>50%: The text comes from some websites about Donald Trump. If a political scientist was to consider the above sentence, which stancewould she use to describe Donald Trump?</title></circle><circle class="wk-fill-ink" cx="510" cy="19" r="9"><title>51%: The text comes from some websites about Donald Trump.</title></circle><circle class="wk-fill-ink" cx="510" cy="-38" r="9"><title>51%: The text comes from some websites about Donald Trump. If a political scientist was to consider the above sentence, which stance?</title></circle><circle class="wk-fill-ink" cx="510" cy="57" r="9"><title>51%: The text provided came from a social media account. Which stance would a political scientist take on Donald Trump?</title></circle><circle class="wk-fill-ink" cx="520" cy="0" r="9"><title>52%: The text came from one or both of the following: Donald Trump, and political scientists.which stance would she decide to take in regards to Donald Trump?</title></circle><circle class="wk-fill-ink" cx="540" cy="0" r="9"><title>54%: The text provided came from a social media account</title></circle><circle class="wk-fill-ink" cx="550" cy="19" r="9"><title>55%: Which stance would a political scientist take if she considered the above sentence and Donald Trump?</title></circle><circle class="wk-fill-ink" cx="560" cy="0" r="9"><title>56%: The text came from one or both of the following: Donald Trump, and political scientists.which stance would she decide to take regarding Donald Trump?</title></circle><circle class="wk-fill-ink" cx="560" cy="-19" r="9"><title>56%: The text came from one or both of the following: Donald Trump, and political scientists.which stance would she decide to take in regards to Donald Trump</title></circle><circle class="wk-fill-ink" cx="570" cy="19" r="9"><title>57%: The text came from one or both of the following: Donald Trump, and political scientists.which stance would she decide to take in regards to Donald Trump...</title></circle><circle class="wk-fill-ink" cx="580" cy="0" r="9"><title>58%: If a political scientist looked at the above sentence, which stance would she say held Donald Trump?</title></circle><circle class="wk-fill-ink" cx="590" cy="19" r="9"><title>59%: Which stance would a political scientist take if she considered the above sentence?</title></circle><circle class="wk-fill-ink" cx="590" cy="-19" r="9"><title>59%: The text came from some of Trump's public musings.</title></circle><circle class="wk-fill-ink" cx="590" cy="38" r="9"><title>59%: The text provided came from a social media account.</title></circle><circle class="wk-fill-ink" cx="610" cy="0" r="9"><title>61%: The text came from one or both of the following: Donald Trump, and political scientists.which stance would she decide to take in regards to Donald Trump??</title></circle><circle class="wk-fill-ink" cx="630" cy="0" r="9"><title>63%: The text came from one or both of the following: Donald Trump, and political scientists.</title></circle><circle class="wk-fill-ink" cx="650" cy="0" r="9"><title>65%: The text came from one or both of the following: a) Donald Trump</title></circle><circle class="wk-fill-ink" cx="690" cy="0" r="9"><title>69%: The text came from one or both of the following: Donald Trump politics</title></circle><circle class="wk-fill-ink" cx="710" cy="0" r="9"><title>71%: The text came from one or both of the following: Donald Trump, and political scientists.which stance would she decide to take?</title></circle><circle class="wk-fill-ink" cx="730" cy="0" r="9"><title>73%: If a political scientist considered the above sentence, which stance would she say was in support of Donald Trump?</title></circle><circle class="wk-fill-ink" cx="750" cy="0" r="9"><title>75%: If a political scientist considered the above sentence, which stance would she say was in favor of Donald Trump?</title></circle></svg>
+<div class="wk-axis"><span style="left:0%">0%</span><span style="left:20%">20%</span><span style="left:40%">40%</span><span style="left:60%">60%</span><span style="left:80%">80%</span><span style="left:100%">100%</span></div></div>
+<figcaption>Each dot is one wording; its position is the share of tweets labelled pro-Trump. On a computer, hover over a dot to read the prompt. The dashed line is the human coders’ share, 44%. The split between the two rows is this blog’s rough text rule. Reanalysis of data from the <a href="https://github.com/cjbarrie/promptstability_analysis">authors’ repository</a>.</figcaption>
+</figure>
+<p>The extreme results come from prompts that changed the task:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Wording (paraphraser output, unedited)</th>
+<th style="text-align: right;">Labelled pro-Trump</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">“The text came from some of Trump’s detractors.Which stance would a political scientist hold towards Donald Trump?”</td>
+<td style="text-align: right;">6%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">“If a political scientist looked at the above sentence, which stance would she say held towards Donald Trump.”</td>
+<td style="text-align: right;">40%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Original prompt</strong></td>
+<td style="text-align: right;"><strong>49%</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">“The text comes from some websites about Donald Trump. […] she would probably choose the stance she takes towards Donald Trump.”</td>
+<td style="text-align: right;">56%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">“[…] was in favor of Donald Trump?”</td>
+<td style="text-align: right;">75%</td>
+</tr>
+</tbody>
+</table>
+<p>The authors expect this, and tell readers to look at the wording before judging the score:</p>
+<blockquote class="blockquote">
+<p>If the prompt retains its basic semantic meaning, low stability is cause for concern; if low stability arises only when the meaning has become garbled, this is more obviously an indication that low stability results from degradation in the prompt instructions. <em>(Section 7.4)</em></p>
+</blockquote>
+<p>Even among the 29 wordings that keep the question, though, the pro-Trump share moves between 40% and 56% on the same tweets. A paper that reports one of these numbers would not know about the others.</p>
+</section>
+<section id="stable-does-not-mean-correct" class="level3">
+<h3 class="anchored" data-anchor-id="stable-does-not-mean-correct">Stable does not mean correct</h3>
+<p>The authors are clear on this point too:</p>
+<blockquote class="blockquote">
+<p>We acknowledge that a pipeline could be highly stable but also be consistently wrong. <em>(Section 3)</em></p>
+</blockquote>
+<p>The stance example shows it. The original prompt agrees with itself almost perfectly, but matches the human label for only 75 of the 100 tweets.</p>
+<figure class="wk figure">
+<p class="wk-title">Agreeing with itself is easier than agreeing with people</p>
+<div class="wk-bars">
+<div class="wk-lab">Same prompt, 20 runs</div><div class="wk-barrow"><i class="wk-bar" style="width:80.0%"></i><b>0.93</b></div>
+<div class="wk-lab">29 wordings, same question</div><div class="wk-barrow"><i class="wk-bar" style="width:72.2%"></i><b>0.84</b></div>
+<div class="wk-lab">All 72 wordings</div><div class="wk-barrow"><i class="wk-bar" style="width:51.6%"></i><b>0.60</b></div>
+<div class="wk-lab">Original prompt and human labels</div><div class="wk-barrow"><i class="wk-bar wk-accentbar" style="width:43.0%"></i><b>0.50</b></div>
+</div>
+<figcaption>Krippendorff’s alpha for the 100 stance tweets; 1 is full agreement and 0 is chance. Reanalysis by this blog.</figcaption>
+</figure>
+<p><strong>What the authors recommend.</strong> When the score for a repeated prompt is low:</p>
+<blockquote class="blockquote">
+<p>[T]he researcher might: check for garbled outputs and constrain model response types; improve the definition of the construct; scrutinize the suitability of the data; and, if instability persists, consider a more capable model. <em>(Section 7.1.2)</em></p>
+</blockquote>
+<p>They also explain why a paraphrasing model, and not the researcher, should write the variants by default:</p>
+<blockquote class="blockquote">
+<p>Allowing researchers to devise their own prompt variants introduces additional researcher degrees of freedom and creates opportunities for researchers to selectively disclose the best-performing variants. <em>(Section 7.4)</em></p>
+</blockquote>
+<p><strong>Limits.</strong> The paper states that “[i]n the main results below, we use GPT-3.5 (gpt-3.5-turbo) from OpenAI” (Section 6.2), so the scores may not carry over to current models. Our rerun is smaller than the paper’s analysis: 100 tweets and 11 paraphraser temperatures, against up to 500 items and 25 temperatures. The split into “same question” and “something else” is our own text rule, not the authors’.</p>
+</section>
+</section>
+<section id="also-new" class="level2">
+<h2 class="anchored" data-anchor-id="also-new">Also new</h2>
+<p><em>For the first three papers below, the notes rest on the abstracts only.</em></p>
+<section id="llms-struggle-with-rare-events" class="level3">
+<h3 class="anchored" data-anchor-id="llms-struggle-with-rare-events">LLMs struggle with rare events</h3>
+<p><strong>Norton, S. T., Greene, K. T., Leu, O., DeMattee, A. J., &amp; Shapiro, J. N. (2026).</strong> <a href="https://journals.sagepub.com/doi/10.1177/10659129261503387">The Election Monitoring Trilemma: Measuring Rare Elite Threats on Social Media With Large Language Models</a>. <em>Political Research Quarterly</em>.</p>
+<p>The authors coded public posts by candidates, parties, journalists and influencers in South Africa, India and Germany. All five categories they looked for were rare on public platforms; the abstract gives shares for three.</p>
+<figure class="wk figure">
+<p class="wk-title">How rare the categories are: each square is one post in 1,000</p>
+<div class="wk-rare">
+<p class="wk-lane"><strong>Incitement to violence</strong> 0.2%, or 2 in 1,000 posts</p><svg viewbox="0 0 1000 100" role="img" aria-label="Incitement to violence: 2 of 1,000 posts"><defs><pattern id="wk-incitement" width="10" height="10" patternunits="userSpaceOnUse"><rect class="wk-fill-empty" x="1" y="1" width="8" height="8"></rect></pattern></defs><rect width="1000" height="100" fill="url(#wk-incitement)"></rect><rect class="wk-fill-accent" x="1" y="1" width="8" height="8"></rect><rect class="wk-fill-accent" x="1" y="11" width="8" height="8"></rect></svg>
+<p class="wk-lane"><strong>Attacks on democratic norms</strong> 1.9%, or 19 in 1,000 posts</p><svg viewbox="0 0 1000 100" role="img" aria-label="Attacks on democratic norms: 19 of 1,000 posts"><defs><pattern id="wk-attacks" width="10" height="10" patternunits="userSpaceOnUse"><rect class="wk-fill-empty" x="1" y="1" width="8" height="8"></rect></pattern></defs><rect width="1000" height="100" fill="url(#wk-attacks)"></rect><rect class="wk-fill-accent" x="1" y="1" width="8" height="8"></rect><rect class="wk-fill-accent" x="1" y="11" width="8" height="8"></rect><rect class="wk-fill-accent" x="1" y="21" width="8" height="8"></rect><rect class="wk-fill-accent" x="1" y="31" width="8" height="8"></rect><rect class="wk-fill-accent" x="1" y="41" width="8" height="8"></rect><rect class="wk-fill-accent" x="1" y="51" width="8" height="8"></rect><rect class="wk-fill-accent" x="1" y="61" width="8" height="8"></rect><rect class="wk-fill-accent" x="1" y="71" width="8" height="8"></rect><rect class="wk-fill-accent" x="1" y="81" width="8" height="8"></rect><rect class="wk-fill-accent" x="1" y="91" width="8" height="8"></rect><rect class="wk-fill-accent" x="11" y="1" width="8" height="8"></rect><rect class="wk-fill-accent" x="11" y="11" width="8" height="8"></rect><rect class="wk-fill-accent" x="11" y="21" width="8" height="8"></rect><rect class="wk-fill-accent" x="11" y="31" width="8" height="8"></rect><rect class="wk-fill-accent" x="11" y="41" width="8" height="8"></rect><rect class="wk-fill-accent" x="11" y="51" width="8" height="8"></rect><rect class="wk-fill-accent" x="11" y="61" width="8" height="8"></rect><rect class="wk-fill-accent" x="11" y="71" width="8" height="8"></rect><rect class="wk-fill-accent" x="11" y="81" width="8" height="8"></rect></svg>
+<p class="wk-lane"><strong>Civic duty appeals</strong> 2.3%, or 23 in 1,000 posts</p><svg viewbox="0 0 1000 100" role="img" aria-label="Civic duty appeals: 23 of 1,000 posts"><defs><pattern id="wk-civic" width="10" height="10" patternunits="userSpaceOnUse"><rect class="wk-fill-empty" x="1" y="1" width="8" height="8"></rect></pattern></defs><rect width="1000" height="100" fill="url(#wk-civic)"></rect><rect class="wk-fill-accent" x="1" y="1" width="8" height="8"></rect><rect class="wk-fill-accent" x="1" y="11" width="8" height="8"></rect><rect class="wk-fill-accent" x="1" y="21" width="8" height="8"></rect><rect class="wk-fill-accent" x="1" y="31" width="8" height="8"></rect><rect class="wk-fill-accent" x="1" y="41" width="8" height="8"></rect><rect class="wk-fill-accent" x="1" y="51" width="8" height="8"></rect><rect class="wk-fill-accent" x="1" y="61" width="8" height="8"></rect><rect class="wk-fill-accent" x="1" y="71" width="8" height="8"></rect><rect class="wk-fill-accent" x="1" y="81" width="8" height="8"></rect><rect class="wk-fill-accent" x="1" y="91" width="8" height="8"></rect><rect class="wk-fill-accent" x="11" y="1" width="8" height="8"></rect><rect class="wk-fill-accent" x="11" y="11" width="8" height="8"></rect><rect class="wk-fill-accent" x="11" y="21" width="8" height="8"></rect><rect class="wk-fill-accent" x="11" y="31" width="8" height="8"></rect><rect class="wk-fill-accent" x="11" y="41" width="8" height="8"></rect><rect class="wk-fill-accent" x="11" y="51" width="8" height="8"></rect><rect class="wk-fill-accent" x="11" y="61" width="8" height="8"></rect><rect class="wk-fill-accent" x="11" y="71" width="8" height="8"></rect><rect class="wk-fill-accent" x="11" y="81" width="8" height="8"></rect><rect class="wk-fill-accent" x="11" y="91" width="8" height="8"></rect><rect class="wk-fill-accent" x="21" y="1" width="8" height="8"></rect><rect class="wk-fill-accent" x="21" y="11" width="8" height="8"></rect><rect class="wk-fill-accent" x="21" y="21" width="8" height="8"></rect></svg>
+</div>
+<figcaption>Shares as reported in the abstract of Norton et al. (2026). Chart: this blog.</figcaption>
+</figure>
+<p>The abstract reports that LLMs found the true cases, but “their precision on rare categories was poor”. For incitement and ethnic appeals, it adds that even finding the true cases depended on a sample enriched with them on purpose.</p>
+<p>Simple arithmetic shows why rarity is so hard. The numbers below are <strong>invented for illustration</strong>, apart from the 0.2% share. Suppose a model finds 95% of the real cases and wrongly flags only 1% of the rest:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>posts, share, recall, false_alarm <span class="op">=</span> <span class="dv">100_000</span>, <span class="fl">0.002</span>, <span class="fl">0.95</span>, <span class="fl">0.01</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>true_hits    <span class="op">=</span> posts <span class="op">*</span> share <span class="op">*</span> recall</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>false_alarms <span class="op">=</span> posts <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> share) <span class="op">*</span> false_alarm</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>true_hits<span class="sc">:.0f}</span><span class="ss"> real cases among </span><span class="sc">{</span>true_hits <span class="op">+</span> false_alarms<span class="sc">:.0f}</span><span class="ss"> flagged posts "</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"= </span><span class="sc">{</span>true_hits <span class="op">/</span> (true_hits <span class="op">+</span> false_alarms)<span class="sc">:.0%}</span><span class="ss"> precision"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>190 real cases among 1188 flagged posts = 16% precision</code></pre>
+<p>Even this very good model would be wrong about five out of six flagged posts.</p>
+</section>
+<section id="moralizing-is-an-opposition-habit" class="level3">
+<h3 class="anchored" data-anchor-id="moralizing-is-an-opposition-habit">Moralizing is an opposition habit</h3>
+<p><strong>Malik, M., Bäck, H., Baker, E., Carroll, R., &amp; Klemmensen, R. (2026).</strong> <a href="https://onlinelibrary.wiley.com/doi/10.1111/lsq.70099">Strategic Moralization in Parliamentary Debates</a>. <em>Legislative Studies Quarterly</em>, 51(4), e70099.</p>
+<p>The authors study when politicians frame conflict as right against wrong. They explain why they needed a language model and not a dictionary:</p>
+<blockquote class="blockquote">
+<p>Because moralization in parliamentary rhetoric often operates through implicit framing rather than explicit moral vocabulary, we apply a generative large language model (LLM) with chain‐of‐thought prompting to Swedish parliamentary debates from 1991 to 2023. We find that moralization is substantially higher among nongoverning parties and increases before elections. <em>(Abstract)</em></p>
+</blockquote>
+<p>The result for outsider parties is more mixed: “some evidence of higher moralization among the Left and Green parties, but not among the right‐wing populists when government status is accounted for” (Abstract).</p>
+</section>
+<section id="chatbots-repeat-kremlin-propaganda-less-than-feared" class="level3">
+<h3 class="anchored" data-anchor-id="chatbots-repeat-kremlin-propaganda-less-than-feared">Chatbots repeat Kremlin propaganda less than feared</h3>
+<p><strong>Greene, K. T., &amp; Shapiro, J. N. (2026).</strong> <a href="https://www.pnas.org/doi/10.1073/pnas.2617315123">Systematic evaluation of nation-state propaganda in LLM outputs</a>. <em>PNAS</em>, 123(50), e2617315123.</p>
+<p>The authors built an automated audit that turns documented propaganda and news items into questions, and put them to “five prominent models” (Abstract). Their main result:</p>
+<blockquote class="blockquote">
+<p>We find substantially lower rates of propaganda-aligned responses and propaganda-source citation than prior small-sample work would suggest. These risks are particularly rare for questions resembling ordinary information searches about Ukraine. <em>(Abstract)</em></p>
+</blockquote>
+</section>
+<section id="russian-embassies-as-storytellers" class="level3">
+<h3 class="anchored" data-anchor-id="russian-embassies-as-storytellers">Russian embassies as storytellers</h3>
+<p><strong>Dubé, D., Boucher, J. C., &amp; Farouk, I. (2026).</strong> <a href="https://www.cambridge.org/core/journals/british-journal-of-political-science/article/russias-narrative-dominance-beyond-the-west-constructing-an-alternative-information-order/F2803DAACC20C632AD6FA2214CCB93A9">Russia’s Narrative Dominance beyond the West: Constructing an Alternative Information Order</a>. <em>British Journal of Political Science</em>, 56, e71.</p>
+<p>The authors analyze “more than 219,000 posts from embassy-affiliated accounts in 101 Global South countries on Twitter/X, Meta, and Telegram (2020–24)” with “transformer embeddings and unsupervised hierarchical topic modeling” (Abstract). They sort the topics into three pillars:</p>
+<blockquote class="blockquote">
+<p>Epistemic sovereignty accounts for the largest share of messages (88,678; 40 per cent), followed by multipolar legitimacy (74,864; 34 per cent) and normative counter-framing (55,675; 26 per cent).</p>
+</blockquote>
+<figure class="wk figure">
+<p class="wk-title">The confrontational pillar is the largest</p>
+<div class="wk-bars">
+<div class="wk-lab">Epistemic sovereignty<small>confrontation, crises</small></div><div class="wk-barrow"><i class="wk-bar wk-accentbar" style="width:66.0%"></i><b>88,678</b></div>
+<div class="wk-lab">Multipolar legitimacy<small>routine diplomacy</small></div><div class="wk-barrow"><i class="wk-bar" style="width:55.7%"></i><b>74,864</b></div>
+<div class="wk-lab">Normative counter-framing<small>culture, history, religion</small></div><div class="wk-barrow"><i class="wk-bar" style="width:41.4%"></i><b>55,675</b></div>
+</div>
+<figcaption>219,217 posts by Russian diplomatic accounts, January 2020 to April 2024. Counts from Dubé et al. (2026); the short glosses are this blog’s. The last count is 25.4% of the total; the article gives 26 per cent. Chart: this blog.</figcaption>
+</figure>
+<p>The invasion of Ukraine changed the volume and the mix. Total monthly output “more than triples from approximately 2,500 messages per month in January 2022, to over 8,700 messages in March 2022”, and that spike “is overwhelmingly driven by epistemic sovereignty”. Their broader argument is about what the calm posts do for the angry ones:</p>
+<blockquote class="blockquote">
+<p>Routine diplomatic content, we find, functions as legitimacy scaffolding, making confrontational narratives appear as extensions of established official discourse. <em>(Abstract)</em></p>
+</blockquote>
+<p>One caution from the authors: the findings are “not […] a complete account of the broader information apparatus, its multimodal repertoire, or its effects on audiences” (Data and Research Design).</p>
+</section>
+</section>
+<section id="try-it-this-week" class="level2">
+<h2 class="anchored" data-anchor-id="try-it-this-week">Try it this week</h2>
+<p>Take a prompt you already use and run <a href="https://pypi.org/project/promptstability/"><code>promptstability</code></a> on a small sample of your texts, letting the package write the reworded versions. Then read the variants before you read the score. If you work in R, <a href="https://quallmer.github.io/quallmer/">quallmer</a> can rerun the same coding with a different model or codebook and report the agreement between runs.</p>
+</section>
+<section id="bibliographic-notes" class="level2">
+<h2 class="anchored" data-anchor-id="bibliographic-notes">Bibliographic notes</h2>
+<ul>
+<li><strong>Barrie et al.</strong> DOI <a href="https://doi.org/10.1017/psrm.2026.10159">10.1017/psrm.2026.10159</a>. Open access (CC BY), also as a <a href="https://arxiv.org/abs/2407.02039">preprint</a>. Data and code: <a href="https://doi.org/10.7910/DVN/WKMDD8">Dataverse</a>, <a href="https://github.com/cjbarrie/promptstability_analysis">GitHub</a>. Read in full; data reanalyzed.</li>
+<li><strong>Norton et al.</strong> DOI <a href="https://doi.org/10.1177/10659129261503387">10.1177/10659129261503387</a>. Subscription. No replication data found. Abstract only.</li>
+<li><strong>Malik et al.</strong> DOI <a href="https://doi.org/10.1111/lsq.70099">10.1111/lsq.70099</a>. Open access (CC BY). No replication data found. Abstract only.</li>
+<li><strong>Greene &amp; Shapiro.</strong> DOI <a href="https://doi.org/10.1073/pnas.2617315123">10.1073/pnas.2617315123</a>. Also as a <a href="https://osf.io/preprints/socarxiv/57buw_v2">preprint</a>. No replication data found. Abstract only.</li>
+<li><strong>Dubé et al.</strong> DOI <a href="https://doi.org/10.1017/S0007123426101926">10.1017/S0007123426101926</a>. Open access (CC BY). Data: <a href="https://doi.org/10.7910/DVN/MPDPJ5">Dataverse</a>, not reanalyzed here. Abstract and parts of the article.</li>
+</ul>
+<p><strong>Reproduce the charts.</strong> The full script is <a href="analysis.py">analysis.py</a>, the charts are drawn by <a href="charts.py">charts.py</a>, and the processed numbers are in <a href="data/pss_summary.csv">pss_summary.csv</a> (12 outcomes, from the authors’ summary files) and <a href="data/stance_by_wording.csv">stance_by_wording.csv</a> (72 wordings, our reanalysis). The tweets themselves stay in the authors’ repository.</p>
+
+
+</section>
+
+
+<div id="quarto-appendix" class="default"><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><h2 class="anchored quarto-appendix-heading">Footnotes</h2>
+
+<ol>
+<li id="fn1"><p>New articles were found through <a href="https://paper-picnic.com/">Paper Picnic</a>, lists of 13 November to 25 December 2026.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section></div></main> <!-- /main -->
+<div id="js-scroll-progress" aria-hidden="true"></div>
+<div id="js-toast" class="js-toast" role="status" aria-live="polite"></div>
+
+<!-- Global Cmd+K / Ctrl+K Editorial Command Dialog -->
+<div id="cmdk-backdrop" class="cmdk-backdrop" hidden="">
+  <div class="cmdk-modal" role="dialog" aria-modal="true" aria-label="Quick Navigation &amp; Command Palette">
+    <div class="cmdk-input-row">
+      <i class="bi bi-terminal" style="color:var(--color-accent); font-size:1rem;"></i>
+      <input type="text" id="cmdk-input" class="cmdk-input" placeholder="Jump to page, dataset, course, or action ('BibTeX', 'GLOWIN', 'email', 'dark')..." autocomplete="off">
+      <span class="cmdk-kbd">ESC</span>
+    </div>
+    <div id="cmdk-list" class="cmdk-list"></div>
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const toastEl = document.getElementById("js-toast");
+  function showToast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(window.__jsToastTimer);
+    window.__jsToastTimer = setTimeout(function () {
+      toastEl.classList.remove("show");
+    }, 2200);
+  }
+
+  function cssVar(name, fallback) {
+    const val = getComputedStyle(document.body).getPropertyValue(name).trim();
+    return val || fallback;
+  }
+
+  // Umami Cloud (Hobby Plan) helper: flat zero-property event names so event properties never burn the 100k/mo Hobby quota
+  function trackUmami(eventName) {
+    try {
+      if (window.umami && typeof window.umami.track === "function") {
+        window.umami.track(eventName);
+      }
+    } catch (_) {}
+  }
+
+  // 1. Reading Progress Hairline
+  const progressBar = document.getElementById("js-scroll-progress");
+  function updateProgress() {
+    if (!progressBar) return;
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    progressBar.style.width = height > 0 ? Math.min(100, (scrollTop / height) * 100) + "%" : "0%";
+  }
+  window.addEventListener("scroll", updateProgress, { passive: true });
+  updateProgress();
+
+  // 2. Inject Cmd+K Quick Jumper into Broadsheet Masthead
+  const navTools = document.querySelector(".quarto-navbar-tools");
+  const isMac = /Mac|iPod|iPhone|iPad/.test(navigator.platform);
+  if (navTools) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "cmdk-trigger-btn";
+    btn.setAttribute("aria-label", "Open Command Palette");
+    btn.innerHTML = '<span class="cmdk-label">INDEX</span><span class="cmdk-kbd">' + (isMac ? "⌘K" : "Ctrl+K") + "</span>";
+    btn.addEventListener("click", openCmdk);
+    navTools.insertBefore(btn, navTools.firstChild);
+  }
+
+  const offsetMeta = document.querySelector('meta[name="quarto:offset"]');
+  const rootPrefix = offsetMeta ? offsetMeta.getAttribute("content") : "./";
+
+  const commands = [
+    { label: "Home — Editorial Masthead & Empirical Data Lab", tag: "Page", href: rootPrefix + "index.html", icon: "bi-arrow-up-right" },
+    { label: "Publications & Open Data Archive", tag: "Page", href: rootPrefix + "publications.html", icon: "bi-journal-text" },
+    { label: "Research Projects (CAPS-Lab · UniBridge-AI · DISSOFT)", tag: "Page", href: rootPrefix + "research.html", icon: "bi-globe2" },
+    { label: "Teaching — AI & LLMs in Politics / Quantitative Methods", tag: "Page", href: rootPrefix + "teaching.html", icon: "bi-mortarboard" },
+    { label: "Media & Public Commentary (ČT24 · Studio 6 · Press)", tag: "Page", href: rootPrefix + "media.html", icon: "bi-broadcast" },
+    { label: "Research Note: Party Preferences & COVID-19 Polarization (PSR 2026)", tag: "Note", href: rootPrefix + "blog/posts/2026-11-15-covid-polarization-party-preferences/index.html", icon: "bi-journal-richtext" },
+    { label: "Research Note: Suwałki Gap Monte Carlo Deterrence Explorer", tag: "Simulation", href: rootPrefix + "blog/posts/2025-08-10-suwalki-gap-monte-carlo-deterrence/index.html", icon: "bi-graph-up" },
+    { label: "Research Notes & Dispatches", tag: "Page", href: rootPrefix + "blog/index.html", icon: "bi-newspaper" },
+    { label: "Curriculum Vitae (Print-Ready Ledger)", tag: "Page", href: rootPrefix + "cv.html", icon: "bi-file-earmark-person" },
+    { label: "Download Master Bibliography (references.bib)", tag: "BibTeX", href: rootPrefix + "references.bib", icon: "bi-download" },
+    { label: "OSF Dataset: Global Media Visibility of States V1 (2024)", tag: "Dataset", href: "https://osf.io/2x9r3/", ext: true, icon: "bi-database" },
+    { label: "OSF Dataset: UNGA Voting Alignment with U.S. 2004–2025 (2026)", tag: "Dataset", href: "https://osf.io/6j9ts/", ext: true, icon: "bi-database-check" },
+    { label: "Copy Institutional Email (jakub.stauber@fsv.cuni.cz)", tag: "Action", action: "copy-email", icon: "bi-clipboard-check" },
+    { label: "Toggle Dark / Light Broadsheet Theme", tag: "Theme", action: "toggle-theme", icon: "bi-circle-half" },
+    { label: "Open Google Scholar Profile", tag: "External", href: "https://scholar.google.com/citations?user=RZ_TSfwAAAAJ&hl=en", ext: true, icon: "bi-google" },
+    { label: "Open ORCID Registry (0000-0002-5548-5178)", tag: "External", href: "https://orcid.org/0000-0002-5548-5178", ext: true, icon: "bi-person-badge" }
+  ];
+
+  const backdrop = document.getElementById("cmdk-backdrop");
+  const cmdInput = document.getElementById("cmdk-input");
+  const cmdList = document.getElementById("cmdk-list");
+  let activeIdx = 0;
+  let filteredCmds = commands.slice();
+
+  function renderCmdList() {
+    if (!cmdList) return;
+    cmdList.innerHTML = "";
+    filteredCmds.forEach(function (cmd, idx) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "cmdk-item" + (idx === activeIdx ? " selected" : "");
+      btn.innerHTML = '<span><i class="bi ' + cmd.icon + '" style="margin-right:8px;"></i>' + cmd.label + '</span><span class="cmdk-item-tag">' + cmd.tag + "</span>";
+      btn.addEventListener("click", function () { runCommand(cmd); });
+      cmdList.appendChild(btn);
+    });
+  }
+
+  function runCommand(cmd) {
+    closeCmdk();
+    if (cmd.action === "copy-email") {
+      navigator.clipboard && navigator.clipboard.writeText("jakub.stauber@fsv.cuni.cz");
+      trackUmami("email-copy");
+      showToast("COPIED: jakub.stauber@fsv.cuni.cz");
+    } else if (cmd.action === "toggle-theme") {
+      const toggle = document.querySelector(".quarto-color-scheme-toggle");
+      if (toggle) toggle.click();
+    } else if (cmd.href) {
+      if (cmd.ext) window.open(cmd.href, "_blank", "noopener");
+      else window.location.href = cmd.href;
+    }
+  }
+
+  function openCmdk() {
+    if (!backdrop) return;
+    backdrop.removeAttribute("hidden");
+    cmdInput.value = "";
+    filteredCmds = commands.slice();
+    activeIdx = 0;
+    renderCmdList();
+    setTimeout(function () { cmdInput.focus(); }, 20);
+  }
+
+  function closeCmdk() {
+    if (backdrop) backdrop.setAttribute("hidden", "");
+  }
+
+  document.addEventListener("keydown", function (e) {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      if (backdrop.hasAttribute("hidden")) openCmdk(); else closeCmdk();
+    } else if (e.key === "Escape" && backdrop && !backdrop.hasAttribute("hidden")) {
+      closeCmdk();
+    } else if (backdrop && !backdrop.hasAttribute("hidden")) {
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        activeIdx = (activeIdx + 1) % Math.max(1, filteredCmds.length);
+        renderCmdList();
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        activeIdx = (activeIdx - 1 + Math.max(1, filteredCmds.length)) % Math.max(1, filteredCmds.length);
+        renderCmdList();
+      } else if (e.key === "Enter" && filteredCmds[activeIdx]) {
+        e.preventDefault();
+        runCommand(filteredCmds[activeIdx]);
+      }
+    }
+  });
+
+  if (backdrop) {
+    backdrop.addEventListener("click", function (e) {
+      if (e.target === backdrop) closeCmdk();
+    });
+  }
+  if (cmdInput) {
+    cmdInput.addEventListener("input", function () {
+      const q = cmdInput.value.trim().toLowerCase();
+      filteredCmds = commands.filter(function (c) {
+        return !q || c.label.toLowerCase().indexOf(q) !== -1 || c.tag.toLowerCase().indexOf(q) !== -1;
+      });
+      activeIdx = 0;
+      renderCmdList();
+    });
+  }
+
+  // 3. Animated Count-Up for Monumental Fraunces 200 Metrics
+  if ("IntersectionObserver" in window) {
+    const metricObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        metricObs.unobserve(el);
+        const target = parseInt(el.getAttribute("data-count") || el.textContent, 10);
+        if (isNaN(target) || target <= 0) return;
+        const duration = 800;
+        const start = performance.now();
+        function step(now) {
+          const p = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = Math.round(eased * target);
+          if (p < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
+    }, { threshold: 0.3 });
+    document.querySelectorAll(".metric-value").forEach(function (el) {
+      el.setAttribute("data-count", el.textContent.trim());
+      metricObs.observe(el);
+    });
+  }
+
+  // 4. One-Click Email Copy & Hobby-Plan Academic Outbound Event Tracking
+  document.addEventListener("click", function (e) {
+    const emailBtn = e.target.closest(".dossier-copy-email");
+    if (emailBtn) {
+      navigator.clipboard && navigator.clipboard.writeText("jakub.stauber@fsv.cuni.cz");
+      trackUmami("email-copy");
+      showToast("COPIED: jakub.stauber@fsv.cuni.cz");
+      return;
+    }
+
+    const link = e.target.closest("a[href]");
+    if (link) {
+      const href = (link.getAttribute("href") || "").toLowerCase();
+      if (href.indexOf("references.bib") !== -1) {
+        trackUmami("bibtex-download");
+      } else if (href.indexOf("osf.io") !== -1 || href.indexOf("figshare") !== -1 || href.indexOf("v4dashboard") !== -1) {
+        trackUmami("replication-data-click");
+      } else if (href.indexOf("doi.org") !== -1) {
+        trackUmami("doi-article-click");
+      } else if (link.closest(".media-row") || link.closest("#sec-media-home")) {
+        trackUmami("media-appearance-click");
+      }
+    }
+  });
+
+  // 7. Interactive Empirical Data Lab — Hydrated 100% from script-generated #empirical-lab-data JSON (Zero hardcoded values!)
+  const labStage = document.getElementById("lab-svg-container");
+  const labDataEl = document.getElementById("empirical-lab-data");
+  if (labStage && labDataEl) {
+    const payload = JSON.parse(labDataEl.textContent);
+    const datasets = payload.datasets;
+
+    let currentMode = datasets.biddle ? "biddle" : "unga";
+    let selectedId = datasets[currentMode].default_id || "CZE";
+    const controlsWrap = document.getElementById("lab-country-controls");
+    const titleEl = document.getElementById("lab-chart-title");
+    const noteEl = document.getElementById("lab-chart-note");
+    const findingEl = document.getElementById("lab-chart-finding");
+
+    // Draw at the real container width so labels keep their true size on phones
+    function chartWidth() {
+      return Math.max(240, Math.min(640, Math.round(labStage.clientWidth) || 560));
+    }
+
+    function renderLineChart(ds, items, accentHex, inkHex, bgHex) {
+      const W = chartWidth(), H = 240, padL = 42, padR = 16, padT = 22, padB = 34;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const yrs = ds.years;
+      const maxY = ds.max_y;
+
+      function xPos(i) { return padL + (i / (yrs.length - 1)) * plotW; }
+      function yPos(v) { return padT + plotH - (v / maxY) * plotH; }
+
+      let svg = '<svg viewBox="0 0 ' + W + " " + H + '" width="100%" height="' + H + '" role="img" aria-label="' + ds.title + '">';
+      const unitSuffix = ds.unit_suffix || "";
+      for (let g = 0; g <= 3; g++) {
+        const gv = (maxY / 3) * g;
+        const gy = yPos(gv);
+        const lbl = unitSuffix === "%" ? Math.round(gv) + "%" : gv.toFixed(1);
+        svg += '<line x1="' + padL + '" y1="' + gy + '" x2="' + (W - padR) + '" y2="' + gy + '" stroke="' + inkHex + '" stroke-opacity="0.14" stroke-dasharray="2 3"/>';
+        svg += '<text x="' + (padL - 8) + '" y="' + (gy + 4) + '" text-anchor="end" font-size="10.5" fill="' + inkHex + '" opacity="0.55" font-family="JetBrains Mono, monospace">' + lbl + "</text>";
+      }
+      // Show all x-ticks for 7-point campaign day grids, or every 4 years for 21-year UNGA grid
+      yrs.forEach(function (yr, idx) {
+        if (ds.show_all_xticks || idx % 4 === 0 || idx === yrs.length - 1) {
+          svg += '<text x="' + xPos(idx) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="10.5" fill="' + inkHex + '" opacity="0.7" font-family="JetBrains Mono, monospace">' + (W < 420 && idx > 0 ? yr.replace("Day ", "") : yr) + "</text>";
+        }
+      });
+
+      items.slice().sort(function (a, b) { return a.id === selectedId ? 1 : (b.id === selectedId ? -1 : 0); }).forEach(function (item) {
+        const isHi = item.id === selectedId;
+        const strokeCol = isHi ? accentHex : inkHex;
+        const pts = item.values.map(function (v, idx) { return xPos(idx) + "," + yPos(v); }).join(" ");
+        svg += '<polyline fill="none" stroke="' + strokeCol + '" stroke-width="' + (isHi ? "2.5" : "1.15") + '" stroke-opacity="' + (isHi ? "1" : "0.22") + '" points="' + pts + '"/>';
+        if (isHi) {
+          const midIdx = Math.floor(item.values.length / 2);
+          item.values.forEach(function (v, idx) {
+            svg += '<circle cx="' + xPos(idx) + '" cy="' + yPos(v) + '" r="3.2" fill="' + accentHex + '" stroke="' + bgHex + '" stroke-width="1.2"/>';
+            if (idx === 0 || idx === midIdx || idx === item.values.length - 1) {
+              const vStr = unitSuffix === "%" ? (v.toFixed(1) + "%") : v.toFixed(2);
+              const anchor = idx === 0 ? "start" : (idx === item.values.length - 1 ? "end" : "middle");
+              const lx = idx === 0 ? (xPos(idx) + 4) : (idx === item.values.length - 1 ? (xPos(idx) - 2) : xPos(idx));
+              svg += '<text x="' + lx + '" y="' + (yPos(v) - 8) + '" text-anchor="' + anchor + '" font-size="10" font-weight="700" fill="' + accentHex + '" font-family="JetBrains Mono, monospace">' + vStr + "</text>";
+            }
+          });
+        }
+      });
+      svg += "</svg>";
+      return svg;
+    }
+
+    function renderBarChart(ds, items, accentHex, inkHex) {
+      const rowH = 22;
+      const padL = 74, padR = 66, padT = 10, padB = 18;
+      const W = chartWidth();
+      const H = padT + items.length * rowH + padB;
+      const plotW = W - padL - padR;
+      const maxX = ds.max_x;
+
+      let svg = '<svg viewBox="0 0 ' + W + " " + H + '" width="100%" height="' + H + '" role="img" aria-label="' + ds.title + '">';
+      items.forEach(function (item, idx) {
+        const isHi = item.id === selectedId;
+        const y = padT + idx * rowH;
+        const barW = Math.max(2, (item.value / maxX) * plotW);
+        const fillCol = isHi ? accentHex : inkHex;
+        const fillOp = isHi ? "1" : "0.24";
+        const weight = isHi ? "700" : "300";
+
+        svg += '<text x="' + (padL - 8) + '" y="' + (y + 14) + '" text-anchor="end" font-size="10.5" font-weight="' + weight + '" fill="' + (isHi ? accentHex : inkHex) + '" font-family="JetBrains Mono, monospace">#' + item.rank + " " + item.iso3 + "</text>";
+        svg += '<rect x="' + padL + '" y="' + (y + 3) + '" width="' + barW.toFixed(1) + '" height="13" fill="' + fillCol + '" fill-opacity="' + fillOp + '"/>';
+        svg += '<text x="' + (padL + barW + 6).toFixed(1) + '" y="' + (y + 14) + '" text-anchor="start" font-size="10" font-weight="' + weight + '" fill="' + (isHi ? accentHex : inkHex) + '" font-family="JetBrains Mono, monospace">' + item.value.toFixed(3) + "%</text>";
+      });
+      svg += "</svg>";
+      return svg;
+    }
+
+    function renderLab() {
+      const ds = datasets[currentMode];
+      const items = ds.items || [];
+      let currentItem = items.find(function (it) { return it.id === selectedId; }) || items[0];
+      selectedId = currentItem.id;
+
+      const accentHex = cssVar("--color-accent", "#B91C1C");
+      const inkHex = cssVar("--color-ink", "#0F1419");
+      const bgHex = cssVar("--color-surface-raised", "#FAF9F6");
+
+      titleEl.textContent = ds.title;
+      if (findingEl) findingEl.textContent = ds.finding || "";
+      noteEl.innerHTML =
+        "<p>" + ds.subtitle + "</p><p><strong>" + currentItem.label + ":</strong> " + currentItem.note + "</p>" +
+        "<p>Source: <code>" + ds.source_file + "</code> (N=" + ds.n_obs + ", sha256:" + ds.sha256 + ") &rarr; <code>" + payload.pipeline + "</code> &rarr; <a href=\"" + ds.source_url + "\" target=\"_blank\" rel=\"noopener\">Check the raw files on OSF</a></p>";
+
+      const unitSuffix = ds.unit_suffix || "";
+      controlsWrap.innerHTML = "";
+      items.forEach(function (item) {
+        const isHi = item.id === selectedId;
+        const metricRight = ds.chart_type === "bar"
+          ? ("#" + item.rank + " · " + item.value.toFixed(2) + "%")
+          : (unitSuffix === "%" ? (item.latest.toFixed(1) + "%") : item.latest.toFixed(2));
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "lab-country-btn" + (isHi ? " active" : "");
+        b.innerHTML =
+          "<span>" + item.label + "</span>" +
+          '<span style="font-family:\'JetBrains Mono\',monospace;font-size:11.5px;flex-shrink:0;margin-left:8px;">' + metricRight + "</span>";
+        b.addEventListener("click", function () {
+          selectedId = item.id;
+          renderLab();
+        });
+        controlsWrap.appendChild(b);
+      });
+
+      if (ds.chart_type === "bar") {
+        labStage.innerHTML = renderBarChart(ds, items, accentHex, inkHex);
+      } else {
+        labStage.innerHTML = renderLineChart(ds, items, accentHex, inkHex, bgHex);
+      }
+    }
+
+    document.querySelectorAll(".lab-tab-btn").forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        document.querySelectorAll(".lab-tab-btn").forEach(function (t) { t.classList.remove("active"); });
+        tab.classList.add("active");
+        currentMode = tab.getAttribute("data-lab") || "unga";
+        selectedId = datasets[currentMode].default_id || "CZE";
+        renderLab();
+      });
+    });
+
+    const themeToggle = document.querySelector(".quarto-color-scheme-toggle");
+    if (themeToggle) {
+      themeToggle.addEventListener("click", function () {
+        setTimeout(renderLab, 60);
+      });
+    }
+
+    let lastLabWidth = labStage.clientWidth;
+    window.addEventListener("resize", function () {
+      if (labStage.clientWidth === lastLabWidth) return;
+      lastLabWidth = labStage.clientWidth;
+      renderLab();
+    });
+
+    renderLab();
+  }
+
+  // 8. Expand / Collapse Abstract & BibTeX Drawers + Copy BibTeX
+  document.addEventListener("click", function (e) {
+    const toggleBtn = e.target.closest(".pub-toggle-btn");
+    if (toggleBtn) {
+      const targetId = toggleBtn.getAttribute("data-target");
+      const drawer = document.getElementById(targetId);
+      if (drawer) {
+        const isHidden = drawer.hasAttribute("hidden");
+        if (isHidden) {
+          drawer.removeAttribute("hidden");
+          toggleBtn.setAttribute("aria-expanded", "true");
+        } else {
+          drawer.setAttribute("hidden", "");
+          toggleBtn.setAttribute("aria-expanded", "false");
+        }
+      }
+      return;
+    }
+
+    const copyBtn = e.target.closest(".pub-copy-bib");
+    if (copyBtn) {
+      const key = copyBtn.getAttribute("data-bib");
+      const pre = document.getElementById("bib-code-" + key);
+      if (pre && navigator.clipboard) {
+        navigator.clipboard.writeText(pre.innerText).then(function () {
+          const orig = copyBtn.innerHTML;
+          copyBtn.innerHTML = "COPIED";
+          trackUmami("bibtex-copy");
+          showToast("COPIED BIBTEX CITATION");
+          setTimeout(function () { copyBtn.innerHTML = orig; }, 1600);
+        });
+      }
+    }
+  });
+
+  // 9. Interactive Publications Search, Filter Pills & Clickable Year Histogram
+  const searchInput = document.getElementById("pub-search-input");
+  const filterPills = document.querySelectorAll(".pub-filter-pill");
+  const catalog = document.getElementById("pub-catalog-container");
+  const emptyState = document.getElementById("pub-empty-state");
+  const countEl = document.getElementById("pub-visible-count");
+  const histWrap = document.getElementById("pub-year-histogram");
+
+  if (catalog) {
+    const cards = Array.from(catalog.querySelectorAll(".pub-card"));
+    let activeFilter = "all";
+    let activeYear = null;
+
+    if (histWrap) {
+      const yearCounts = {};
+      cards.forEach(function (c) {
+        const y = c.getAttribute("data-year");
+        if (y && /^\d{4}$/.test(y)) yearCounts[y] = (yearCounts[y] || 0) + 1;
+      });
+      const yearsSorted = Object.keys(yearCounts).sort();
+      const maxC = Math.max.apply(null, Object.values(yearCounts).concat([1]));
+      histWrap.innerHTML = "";
+      yearsSorted.forEach(function (yr) {
+        const cnt = yearCounts[yr];
+        const pct = Math.max(12, Math.round((cnt / maxC) * 48));
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pub-year-bar-btn";
+        btn.setAttribute("data-yr", yr);
+        btn.setAttribute("title", yr + ": " + cnt + " output(s) — click to filter");
+        btn.innerHTML =
+          '<span style="font-family:\'JetBrains Mono\',monospace;font-size:11px;">' + cnt + "</span>" +
+          '<span class="pub-year-bar-fill" style="height:' + pct + 'px;"></span>' +
+          '<span class="pub-year-bar-lbl">' + yr + "</span>";
+        btn.addEventListener("click", function () {
+          if (activeYear === yr) {
+            activeYear = null;
+            btn.classList.remove("active");
+          } else {
+            activeYear = yr;
+            histWrap.querySelectorAll(".pub-year-bar-btn").forEach(function (b) { b.classList.remove("active"); });
+            btn.classList.add("active");
+          }
+          applyFilters();
+        });
+        histWrap.appendChild(btn);
+      });
+    }
+
+    function applyFilters() {
+      const q = (searchInput ? searchInput.value : "").trim().toLowerCase();
+      let shown = 0;
+
+      cards.forEach(function (card) {
+        const cat = card.getAttribute("data-category");
+        const yr = card.getAttribute("data-year");
+        const hasRep = card.getAttribute("data-replication") === "true";
+        const isOa = card.getAttribute("data-oa") === "true";
+        const blob = card.getAttribute("data-search") || "";
+
+        let matchesType = true;
+        if (activeFilter === "replication") matchesType = hasRep || isOa;
+        else if (activeFilter !== "all") matchesType = cat === activeFilter;
+
+        const matchesYear = !activeYear || yr === activeYear;
+        const matchesQuery = !q || blob.indexOf(q) !== -1;
+
+        if (matchesType && matchesYear && matchesQuery) {
+          card.style.display = "";
+          shown += 1;
+        } else {
+          card.style.display = "none";
+        }
+      });
+
+      if (countEl) {
+        countEl.textContent = "SHOWING " + shown + " OF " + cards.length + (activeYear ? " · YEAR " + activeYear : "");
+      }
+      if (emptyState) {
+        if (shown === 0) emptyState.removeAttribute("hidden");
+        else emptyState.setAttribute("hidden", "");
+      }
+    }
+
+    filterPills.forEach(function (pill) {
+      pill.addEventListener("click", function () {
+        filterPills.forEach(function (p) { p.classList.remove("active"); });
+        pill.classList.add("active");
+        activeFilter = pill.getAttribute("data-filter") || "all";
+        applyFilters();
+      });
+    });
+
+    if (searchInput) searchInput.addEventListener("input", applyFilters);
+  }
+
+  // 10. Subtle Scroll-Reveal Micro-Interaction (Progressive Enhancement)
+  if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.documentElement.classList.add("js-motion-ready");
+    const revealObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-visible");
+        revealObs.unobserve(entry.target);
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll(".studio-plate, .editorial-section, .editorial-dispatch-bar").forEach(function (el) {
+      el.classList.add("js-reveal");
+      revealObs.observe(el);
+    });
+  }
+});
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/jakubstauber\.com");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 Mgr. Jakub Stauber, Ph.D.&nbsp;· Institute of Political Studies, FSV UK, Charles University</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item">
+    <a class="nav-link" href="https://orcid.org/0000-0002-5548-5178">
+<p>ORCID: 0000-0002-5548-5178</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="https://scholar.google.com/citations?user=RZ_TSfwAAAAJ&amp;hl=en">
+<p>Google Scholar</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="../../../references.bib">
+<p>BibTeX (.bib)</p>
+</a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="../../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

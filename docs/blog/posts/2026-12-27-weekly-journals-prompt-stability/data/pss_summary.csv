@@ -1,0 +1,13 @@
+outcome,same_prompt,reworded_mean,reworded_min,reworded_max
+"Manifestos: 10-point scale",0.975,0.904,0.837,0.962
+"Voter profiles: with party and ideology",0.946,0.830,0.418,0.946
+"Manifestos: left or right",0.923,0.787,0.583,0.922
+"Senators’ tweets: party",0.952,0.775,0.560,0.912
+"Senators’ tweets: populist language",0.947,0.714,0.440,0.867
+"Tweets: stance, 2 options",0.931,0.713,0.384,0.928
+"News tone: short articles",0.923,0.613,0.048,0.867
+"Tweets: stance, 3 options",0.956,0.590,0.270,0.903
+"News tone: all articles",0.951,0.584,0.158,0.822
+"Most important issue: 6 options",0.935,0.490,0.064,0.848
+"Voter profiles: no party or ideology",0.820,0.465,0.059,0.794
+"Most important issue: 12 options",0.919,0.439,0.041,0.869
