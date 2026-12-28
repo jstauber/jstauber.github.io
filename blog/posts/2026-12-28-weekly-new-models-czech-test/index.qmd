@@ -3,7 +3,6 @@ title: "Your Model Has an Expiry Date: New LLMs for Political Research"
 description: "GPT-3.5 is gone and GPT-4o closes in January. Which new models could replace them, what they cost, and how three open ones do on Czech parliamentary speech."
 author: "Jakub Stauber"
 date: "2026-12-28"
-draft: true
 image: cover.png
 image-alt: "Dot chart: how often three open models match human sentiment labels on 100 Czech parliamentary sentences"
 categories: [Weekly, Models, LLMs, Text Annotation]
