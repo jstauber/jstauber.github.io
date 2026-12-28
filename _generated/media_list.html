@@ -1,297 +1,159 @@
 ```{=html}
-<div class="pub-controls-panel">
-  <div class="pub-search-row">
-    <div class="pub-search-input-wrap">
-      <i class="bi bi-search"></i>
-      <input type="search" id="media-search-input" placeholder="Search media appearances by topic, party, election, podcast, or outlet..." aria-label="Search media appearances" style="width:100%;height:40px;padding:0 16px 0 40px;border:1px solid var(--color-border-strong);border-radius:var(--radius-sm);background-color:var(--color-surface-raised);color:var(--color-ink);font-family:var(--font-sans);font-size:0.94rem;">
-    </div>
-  </div>
-  <div class="pub-filter-pills" role="tablist" aria-label="Filter media appearances by format">
-    <button type="button" class="pub-filter-pill media-filter-pill active" data-mfilter="all">All Appearances (18)</button>
-    <button type="button" class="pub-filter-pill media-filter-pill" data-mfilter="tv">TV &amp; Studio Broadcasts (9)</button>
-    <button type="button" class="pub-filter-pill media-filter-pill" data-mfilter="podcast">Podcasts (2)</button>
-    <button type="button" class="pub-filter-pill media-filter-pill" data-mfilter="online">Online &amp; Print Analysis (7)</button>
-  </div>
-  <div class="pub-sync-status">
-    <span><i class="bi bi-broadcast"></i> Curated archive + weekly automated Google News RSS tracker · Last verified: 2026-12-27 01:50 UTC</span>
-    <span id="media-visible-count">SHOWING 18 OF 18</span>
-  </div>
+<div class="filter-bar">
+  <input type="search" id="filter-input" placeholder="Search topic, party or outlet" aria-label="Search media appearances">
+  <span id="filter-count" class="soft" role="status">18 appearances</span>
 </div>
-
-<div id="media-catalog-container" class="pub-list">
-<article class="pub-card media-row" data-format="tv" data-search="závěry jednání vlády a koaliční rady (studio 6) česká televize — studio 6 live morning television broadcast analyzing government decisions and coalition council negotiations 2026-12-22">
-  <div class="pub-year-col">
-    <span class="pub-year-pill">2026-12-22</span>
-  </div>
-  <div class="pub-body-col">
-    <div class="ledger-meta" style="margin-bottom:4px;"><span style="color:var(--color-accent);">Česká televize — Studio 6</span> · TV / VIDEO BROADCAST</div>
-    <h3 class="pub-title"><a href="https://www.ceskatelevize.cz/porady/1096902795-studio-6/226411010101222/cast/1227275/" target="_blank" rel="noopener">Závěry jednání vlády a koaliční rady (Studio 6)</a></h3>
-    <div class="pub-authors" style="margin-bottom:8px;">Live morning television broadcast analyzing government decisions and coalition council negotiations</div>
-    <div class="pub-actions">
-      <a class="pub-btn" href="https://www.ceskatelevize.cz/porady/1096902795-studio-6/226411010101222/cast/1227275/" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i> Open Broadcast</a>
-    </div>
-  </div>
-</article>
-<article class="pub-card media-row" data-format="tv" data-search="koalice podpořila zrušení poplatků za čt a čro; debata o financování veřejnoprávních médií (studio 6) česká televize — studio 6 live studio 6 analysis of coalition proposals to abolish public-service broadcasting fees and public-media governance 2026-10-27">
-  <div class="pub-year-col">
-    <span class="pub-year-pill">2026-10-27</span>
-  </div>
-  <div class="pub-body-col">
-    <div class="ledger-meta" style="margin-bottom:4px;"><span style="color:var(--color-accent);">Česká televize — Studio 6</span> · TV / VIDEO BROADCAST</div>
-    <h3 class="pub-title"><a href="https://www.ceskatelevize.cz/porady/1096902795-studio-6/226411010101027/cast/1216333/" target="_blank" rel="noopener">Koalice podpořila zrušení poplatků za ČT a ČRo; Debata o financování veřejnoprávních médií (Studio 6)</a></h3>
-    <div class="pub-authors" style="margin-bottom:8px;">Live Studio 6 analysis of coalition proposals to abolish public-service broadcasting fees and public-media governance</div>
-    <div class="pub-actions">
-      <a class="pub-btn" href="https://www.ceskatelevize.cz/porady/1096902795-studio-6/226411010101027/cast/1216333/" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i> Open Broadcast</a>
-    </div>
+<div class="tabs" role="group" aria-label="Filter by format">
+  <button type="button" class="active" data-type-filter="all" aria-pressed="true">All</button>
+  <button type="button" data-type-filter="tv" aria-pressed="false">Television</button>
+  <button type="button" data-type-filter="podcast" aria-pressed="false">Podcasts</button>
+  <button type="button" data-type-filter="online" aria-pressed="false">Online and print</button>
+</div>
+<div class="media-list" data-filter-list="appearances">
+<article class="row-item" data-type="tv" data-search="závěry jednání vlády a koaliční rady (studio 6) česká televize — studio 6 live morning television broadcast analyzing government decisions and coalition council negotiations 2026-12-22">
+  <div class="when">22 December 2026</div>
+  <div>
+    <h3><a href="https://www.ceskatelevize.cz/porady/1096902795-studio-6/226411010101222/cast/1227275/">Závěry jednání vlády a koaliční rady</a></h3>
+    <p class="soft">Česká televize, Studio 6. Live morning television broadcast analyzing government decisions and coalition council negotiations</p>
+    
   </div>
 </article>
-<article class="pub-card media-row" data-format="online" data-search="výroky o zaujatých soudech podrývají důvěru v justici, varuje pavel čt24 (česká televize) expert commentary on constitutional relations and institutional statements regarding the judiciary 2026-07-21">
-  <div class="pub-year-col">
-    <span class="pub-year-pill">2026-07-21</span>
-  </div>
-  <div class="pub-body-col">
-    <div class="ledger-meta" style="margin-bottom:4px;"><span style="color:var(--color-accent);">ČT24 (Česká televize)</span> · ONLINE & PRINT PRESS</div>
-    <h3 class="pub-title"><a href="https://ct24.ceskatelevize.cz/clanek/domaci/vyroky-o-zaujatych-soudech-podryvaji-duveru-v-justici-varuje-pavel-375804" target="_blank" rel="noopener">Výroky o zaujatých soudech podrývají důvěru v justici, varuje Pavel</a></h3>
-    <div class="pub-authors" style="margin-bottom:8px;">Expert commentary on constitutional relations and institutional statements regarding the judiciary</div>
-    <div class="pub-actions">
-      <a class="pub-btn" href="https://ct24.ceskatelevize.cz/clanek/domaci/vyroky-o-zaujatych-soudech-podryvaji-duveru-v-justici-varuje-pavel-375804" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i> Open Article</a>
-    </div>
+<article class="row-item" data-type="tv" data-search="koalice podpořila zrušení poplatků za čt a čro; debata o financování veřejnoprávních médií (studio 6) česká televize — studio 6 live studio 6 analysis of coalition proposals to abolish public-service broadcasting fees and public-media governance 2026-10-27">
+  <div class="when">27 October 2026</div>
+  <div>
+    <h3><a href="https://www.ceskatelevize.cz/porady/1096902795-studio-6/226411010101027/cast/1216333/">Koalice podpořila zrušení poplatků za ČT a ČRo; Debata o financování veřejnoprávních médií</a></h3>
+    <p class="soft">Česká televize, Studio 6. Live Studio 6 analysis of coalition proposals to abolish public-service broadcasting fees and public-media governance</p>
+    
   </div>
 </article>
-<article class="pub-card media-row" data-format="tv" data-search="mimořádná sněmovna (studio 6) česká televize — studio 6 live morning television broadcast commentary on an extraordinary session of the chamber of deputies 2026-06-12">
-  <div class="pub-year-col">
-    <span class="pub-year-pill">2026-06-12</span>
-  </div>
-  <div class="pub-body-col">
-    <div class="ledger-meta" style="margin-bottom:4px;"><span style="color:var(--color-accent);">Česká televize — Studio 6</span> · TV / VIDEO BROADCAST</div>
-    <h3 class="pub-title"><a href="https://www.ceskatelevize.cz/porady/1096902795-studio-6/226411010100612/cast/1193228/" target="_blank" rel="noopener">Mimořádná sněmovna (Studio 6)</a></h3>
-    <div class="pub-authors" style="margin-bottom:8px;">Live morning television broadcast commentary on an extraordinary session of the Chamber of Deputies</div>
-    <div class="pub-actions">
-      <a class="pub-btn" href="https://www.ceskatelevize.cz/porady/1096902795-studio-6/226411010100612/cast/1193228/" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i> Open Broadcast</a>
-    </div>
+<article class="row-item" data-type="online" data-search="výroky o zaujatých soudech podrývají důvěru v justici, varuje pavel čt24 (česká televize) expert commentary on constitutional relations and institutional statements regarding the judiciary 2026-07-21">
+  <div class="when">21 July 2026</div>
+  <div>
+    <h3><a href="https://ct24.ceskatelevize.cz/clanek/domaci/vyroky-o-zaujatych-soudech-podryvaji-duveru-v-justici-varuje-pavel-375804">Výroky o zaujatých soudech podrývají důvěru v justici, varuje Pavel</a></h3>
+    <p class="soft">ČT24 (Česká televize). Expert commentary on constitutional relations and institutional statements regarding the judiciary</p>
+    
   </div>
 </article>
-<article class="pub-card media-row" data-format="tv" data-search="zasedání koaliční rady (studio 6) česká televize — studio 6 live morning television broadcast analyzing coalition council negotiations and government agenda 2026-01-26">
-  <div class="pub-year-col">
-    <span class="pub-year-pill">2026-01-26</span>
-  </div>
-  <div class="pub-body-col">
-    <div class="ledger-meta" style="margin-bottom:4px;"><span style="color:var(--color-accent);">Česká televize — Studio 6</span> · TV / VIDEO BROADCAST</div>
-    <h3 class="pub-title"><a href="https://www.ceskatelevize.cz/porady/1096902795-studio-6/226411010100126/cast/1165195/" target="_blank" rel="noopener">Zasedání koaliční rady (Studio 6)</a></h3>
-    <div class="pub-authors" style="margin-bottom:8px;">Live morning television broadcast analyzing coalition council negotiations and government agenda</div>
-    <div class="pub-actions">
-      <a class="pub-btn" href="https://www.ceskatelevize.cz/porady/1096902795-studio-6/226411010100126/cast/1165195/" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i> Open Broadcast</a>
-    </div>
+<article class="row-item" data-type="tv" data-search="mimořádná sněmovna (studio 6) česká televize — studio 6 live morning television broadcast commentary on an extraordinary session of the chamber of deputies 2026-06-12">
+  <div class="when">12 June 2026</div>
+  <div>
+    <h3><a href="https://www.ceskatelevize.cz/porady/1096902795-studio-6/226411010100612/cast/1193228/">Mimořádná sněmovna</a></h3>
+    <p class="soft">Česká televize, Studio 6. Live morning television broadcast commentary on an extraordinary session of the Chamber of Deputies</p>
+    
   </div>
 </article>
-<article class="pub-card media-row" data-format="tv" data-search="politolog jakub stauber o novém vedení ods / místopředsedy ods se stali haas, drobil, červíček a vondra čt24 (video interview &amp;amp; report) broadcast interview and party-organization analysis of the ods party congress and leadership election 2026-01-18">
-  <div class="pub-year-col">
-    <span class="pub-year-pill">2026-01-18</span>
-  </div>
-  <div class="pub-body-col">
-    <div class="ledger-meta" style="margin-bottom:4px;"><span style="color:var(--color-accent);">ČT24 (Video Interview &amp; Report)</span> · TV / VIDEO BROADCAST</div>
-    <h3 class="pub-title"><a href="https://ct24.ceskatelevize.cz/clanek/domaci/kongres-ods-rozhodne-kdo-doplni-kupku-a-portlika-v-novem-vedeni-369367" target="_blank" rel="noopener">Politolog Jakub Stauber o novém vedení ODS / Místopředsedy ODS se stali Haas, Drobil, Červíček a Vondra</a></h3>
-    <div class="pub-authors" style="margin-bottom:8px;">Broadcast interview and party-organization analysis of the ODS party congress and leadership election</div>
-    <div class="pub-actions">
-      <a class="pub-btn" href="https://ct24.ceskatelevize.cz/clanek/domaci/kongres-ods-rozhodne-kdo-doplni-kupku-a-portlika-v-novem-vedeni-369367" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i> Open Broadcast</a>
-    </div>
+<article class="row-item" data-type="tv" data-search="zasedání koaliční rady (studio 6) česká televize — studio 6 live morning television broadcast analyzing coalition council negotiations and government agenda 2026-01-26">
+  <div class="when">26 January 2026</div>
+  <div>
+    <h3><a href="https://www.ceskatelevize.cz/porady/1096902795-studio-6/226411010100126/cast/1165195/">Zasedání koaliční rady</a></h3>
+    <p class="soft">Česká televize, Studio 6. Live morning television broadcast analyzing coalition council negotiations and government agenda</p>
+    
   </div>
 </article>
-<article class="pub-card media-row" data-format="online" data-search="post šéfa pirátů obhájil hřib. „míříme do příští vlády,“ řekl po zvolení čt24 (česká televize) commentary on intra-party leadership competition and organizational trajectory of the czech pirate party 2026-01-17">
-  <div class="pub-year-col">
-    <span class="pub-year-pill">2026-01-17</span>
-  </div>
-  <div class="pub-body-col">
-    <div class="ledger-meta" style="margin-bottom:4px;"><span style="color:var(--color-accent);">ČT24 (Česká televize)</span> · ONLINE & PRINT PRESS</div>
-    <h3 class="pub-title"><a href="https://ct24.ceskatelevize.cz/clanek/domaci/hrib-bude-obhajovat-kreslo-predsedy-piratu-vyzve-ho-witosz-369309" target="_blank" rel="noopener">Post šéfa Pirátů obhájil Hřib. „Míříme do příští vlády,“ řekl po zvolení</a></h3>
-    <div class="pub-authors" style="margin-bottom:8px;">Commentary on intra-party leadership competition and organizational trajectory of the Czech Pirate Party</div>
-    <div class="pub-actions">
-      <a class="pub-btn" href="https://ct24.ceskatelevize.cz/clanek/domaci/hrib-bude-obhajovat-kreslo-predsedy-piratu-vyzve-ho-witosz-369309" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i> Open Article</a>
-    </div>
+<article class="row-item" data-type="tv" data-search="politolog jakub stauber o novém vedení ods / místopředsedy ods se stali haas, drobil, červíček a vondra čt24 (video interview &amp; report) broadcast interview and party-organization analysis of the ods party congress and leadership election 2026-01-18">
+  <div class="when">18 January 2026</div>
+  <div>
+    <h3><a href="https://ct24.ceskatelevize.cz/clanek/domaci/kongres-ods-rozhodne-kdo-doplni-kupku-a-portlika-v-novem-vedeni-369367">Politolog Jakub Stauber o novém vedení ODS / Místopředsedy ODS se stali Haas, Drobil, Červíček a Vondra</a></h3>
+    <p class="soft">ČT24 (Video Interview &amp; Report). Broadcast interview and party-organization analysis of the ODS party congress and leadership election</p>
+    
   </div>
 </article>
-<article class="pub-card media-row" data-format="tv" data-search="vláda andreje babiše má důvěru sněmovny (studio 6) česká televize — studio 6 live morning television broadcast analysis following the parliamentary confidence vote for the government of andrej babiš 2026-01-16">
-  <div class="pub-year-col">
-    <span class="pub-year-pill">2026-01-16</span>
-  </div>
-  <div class="pub-body-col">
-    <div class="ledger-meta" style="margin-bottom:4px;"><span style="color:var(--color-accent);">Česká televize — Studio 6</span> · TV / VIDEO BROADCAST</div>
-    <h3 class="pub-title"><a href="https://www.ceskatelevize.cz/porady/1096902795-studio-6/226411010100116/cast/1163278/" target="_blank" rel="noopener">Vláda Andreje Babiše má důvěru sněmovny (Studio 6)</a></h3>
-    <div class="pub-authors" style="margin-bottom:8px;">Live morning television broadcast analysis following the parliamentary confidence vote for the government of Andrej Babiš</div>
-    <div class="pub-actions">
-      <a class="pub-btn" href="https://www.ceskatelevize.cz/porady/1096902795-studio-6/226411010100116/cast/1163278/" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i> Open Broadcast</a>
-    </div>
+<article class="row-item" data-type="online" data-search="post šéfa pirátů obhájil hřib. „míříme do příští vlády,“ řekl po zvolení čt24 (česká televize) commentary on intra-party leadership competition and organizational trajectory of the czech pirate party 2026-01-17">
+  <div class="when">17 January 2026</div>
+  <div>
+    <h3><a href="https://ct24.ceskatelevize.cz/clanek/domaci/hrib-bude-obhajovat-kreslo-predsedy-piratu-vyzve-ho-witosz-369309">Post šéfa Pirátů obhájil Hřib. „Míříme do příští vlády,“ řekl po zvolení</a></h3>
+    <p class="soft">ČT24 (Česká televize). Commentary on intra-party leadership competition and organizational trajectory of the Czech Pirate Party</p>
+    
   </div>
 </article>
-<article class="pub-card media-row" data-format="tv" data-search="předsedou top 09 se stal matěj ondřej havel; kritika návrhu státního rozpočtu ze strany ano česká televize — studio 6 live studio 6 television analysis of top 09 leadership transition and parliamentary budget debates 2025-11-10">
-  <div class="pub-year-col">
-    <span class="pub-year-pill">2025-11-10</span>
-  </div>
-  <div class="pub-body-col">
-    <div class="ledger-meta" style="margin-bottom:4px;"><span style="color:var(--color-accent);">Česká televize — Studio 6</span> · TV / VIDEO BROADCAST</div>
-    <h3 class="pub-title"><a href="https://www.ceskatelevize.cz/porady/1096902795-studio-6/225411010101110/cast/1150299/" target="_blank" rel="noopener">Předsedou TOP 09 se stal Matěj Ondřej Havel; Kritika návrhu státního rozpočtu ze strany ANO</a></h3>
-    <div class="pub-authors" style="margin-bottom:8px;">Live Studio 6 television analysis of TOP 09 leadership transition and parliamentary budget debates</div>
-    <div class="pub-actions">
-      <a class="pub-btn" href="https://www.ceskatelevize.cz/porady/1096902795-studio-6/225411010101110/cast/1150299/" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i> Open Broadcast</a>
-    </div>
+<article class="row-item" data-type="tv" data-search="vláda andreje babiše má důvěru sněmovny (studio 6) česká televize — studio 6 live morning television broadcast analysis following the parliamentary confidence vote for the government of andrej babiš 2026-01-16">
+  <div class="when">16 January 2026</div>
+  <div>
+    <h3><a href="https://www.ceskatelevize.cz/porady/1096902795-studio-6/226411010100116/cast/1163278/">Vláda Andreje Babiše má důvěru sněmovny</a></h3>
+    <p class="soft">Česká televize, Studio 6. Live morning television broadcast analysis following the parliamentary confidence vote for the government of Andrej Babiš</p>
+    
   </div>
 </article>
-<article class="pub-card media-row" data-format="online" data-search="babiš chce řešit údajné starší turkovy výroky, věc považuje za závažnou čt24 (česká televize) political analysis of post-election cabinet negotiations and ministerial nominations 2025-10-11">
-  <div class="pub-year-col">
-    <span class="pub-year-pill">2025-10-11</span>
-  </div>
-  <div class="pub-body-col">
-    <div class="ledger-meta" style="margin-bottom:4px;"><span style="color:var(--color-accent);">ČT24 (Česká televize)</span> · ONLINE & PRINT PRESS</div>
-    <h3 class="pub-title"><a href="https://ct24.ceskatelevize.cz/clanek/domaci/babis-chce-resit-turkovy-starsi-vyroky-vec-povazuje-za-zavaznou-365968" target="_blank" rel="noopener">Babiš chce řešit údajné starší Turkovy výroky, věc považuje za závažnou</a></h3>
-    <div class="pub-authors" style="margin-bottom:8px;">Political analysis of post-election cabinet negotiations and ministerial nominations</div>
-    <div class="pub-actions">
-      <a class="pub-btn" href="https://ct24.ceskatelevize.cz/clanek/domaci/babis-chce-resit-turkovy-starsi-vyroky-vec-povazuje-za-zavaznou-365968" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i> Open Article</a>
-    </div>
+<article class="row-item" data-type="tv" data-search="předsedou top 09 se stal matěj ondřej havel; kritika návrhu státního rozpočtu ze strany ano česká televize — studio 6 live studio 6 television analysis of top 09 leadership transition and parliamentary budget debates 2025-11-10">
+  <div class="when">10 November 2025</div>
+  <div>
+    <h3><a href="https://www.ceskatelevize.cz/porady/1096902795-studio-6/225411010101110/cast/1150299/">Předsedou TOP 09 se stal Matěj Ondřej Havel; Kritika návrhu státního rozpočtu ze strany ANO</a></h3>
+    <p class="soft">Česká televize, Studio 6. Live Studio 6 television analysis of TOP 09 leadership transition and parliamentary budget debates</p>
+    
   </div>
 </article>
-<article class="pub-card media-row" data-format="tv" data-search="pokračuje povolební vyjednávání (studio 6) česká televize — studio 6 live studio 6 analysis of ongoing post-election coalition negotiations 2025-10-07">
-  <div class="pub-year-col">
-    <span class="pub-year-pill">2025-10-07</span>
-  </div>
-  <div class="pub-body-col">
-    <div class="ledger-meta" style="margin-bottom:4px;"><span style="color:var(--color-accent);">Česká televize — Studio 6</span> · TV / VIDEO BROADCAST</div>
-    <h3 class="pub-title"><a href="https://www.ceskatelevize.cz/porady/1096902795-studio-6/225411010101007/cast/1143412/" target="_blank" rel="noopener">Pokračuje povolební vyjednávání (Studio 6)</a></h3>
-    <div class="pub-authors" style="margin-bottom:8px;">Live Studio 6 analysis of ongoing post-election coalition negotiations</div>
-    <div class="pub-actions">
-      <a class="pub-btn" href="https://www.ceskatelevize.cz/porady/1096902795-studio-6/225411010101007/cast/1143412/" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i> Open Broadcast</a>
-    </div>
+<article class="row-item" data-type="online" data-search="babiš chce řešit údajné starší turkovy výroky, věc považuje za závažnou čt24 (česká televize) political analysis of post-election cabinet negotiations and ministerial nominations 2025-10-11">
+  <div class="when">11 October 2025</div>
+  <div>
+    <h3><a href="https://ct24.ceskatelevize.cz/clanek/domaci/babis-chce-resit-turkovy-starsi-vyroky-vec-povazuje-za-zavaznou-365968">Babiš chce řešit údajné starší Turkovy výroky, věc považuje za závažnou</a></h3>
+    <p class="soft">ČT24 (Česká televize). Political analysis of post-election cabinet negotiations and ministerial nominations</p>
+    
   </div>
 </article>
-<article class="pub-card media-row" data-format="podcast" data-search="čteme volební programy: kdo to myslí s obranou vážně? podcast 10:35 (youtube music &amp;amp; youtube) expert panel discussion (with vojtěch bahenský, jan ludvík, and jan kofroň) evaluating czech parliamentary election manifestos on defense budgets, procurement, and military personnel 2025-09-23">
-  <div class="pub-year-col">
-    <span class="pub-year-pill">2025-09-23</span>
-  </div>
-  <div class="pub-body-col">
-    <div class="ledger-meta" style="margin-bottom:4px;"><span style="color:var(--color-accent);">Podcast 10:35 (YouTube Music &amp; YouTube)</span> · PODCAST / VIDEO DISCUSSION</div>
-    <h3 class="pub-title"><a href="https://music.youtube.com/podcast/aSTl6wea9H0" target="_blank" rel="noopener">Čteme volební programy: Kdo to myslí s obranou vážně?</a></h3>
-    <div class="pub-authors" style="margin-bottom:8px;">Expert panel discussion (with Vojtěch Bahenský, Jan Ludvík, and Jan Kofroň) evaluating Czech parliamentary election manifestos on defense budgets, procurement, and military personnel</div>
-    <div class="pub-actions">
-      <a class="pub-btn" href="https://music.youtube.com/podcast/aSTl6wea9H0" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i> Listen / Watch Episode</a> <a class="pub-btn" href="https://www.youtube.com/watch?v=aSTl6wea9H0" target="_blank" rel="noopener"><i class="bi bi-play-circle"></i> Watch on YouTube</a>
-    </div>
+<article class="row-item" data-type="tv" data-search="pokračuje povolební vyjednávání (studio 6) česká televize — studio 6 live studio 6 analysis of ongoing post-election coalition negotiations 2025-10-07">
+  <div class="when">7 October 2025</div>
+  <div>
+    <h3><a href="https://www.ceskatelevize.cz/porady/1096902795-studio-6/225411010101007/cast/1143412/">Pokračuje povolební vyjednávání</a></h3>
+    <p class="soft">Česká televize, Studio 6. Live Studio 6 analysis of ongoing post-election coalition negotiations</p>
+    
   </div>
 </article>
-<article class="pub-card media-row" data-format="podcast" data-search="evropa v osamění: ubráníme suvalský koridor bez usa? podcast 10:35 (youtube) 104-minute podcast discussion of our european security monte carlo simulation modeling russian breakthrough scenarios in the suwałki gap without immediate u.s. ground reinforcements 2025-09-02">
-  <div class="pub-year-col">
-    <span class="pub-year-pill">2025-09-02</span>
-  </div>
-  <div class="pub-body-col">
-    <div class="ledger-meta" style="margin-bottom:4px;"><span style="color:var(--color-accent);">Podcast 10:35 (YouTube)</span> · PODCAST / VIDEO DISCUSSION</div>
-    <h3 class="pub-title"><a href="https://www.youtube.com/watch?v=14vv4h56sWA" target="_blank" rel="noopener">Evropa v osamění: Ubráníme Suvalský koridor bez USA?</a></h3>
-    <div class="pub-authors" style="margin-bottom:8px;">104-minute podcast discussion of our European Security Monte Carlo simulation modeling Russian breakthrough scenarios in the Suwałki Gap without immediate U.S. ground reinforcements</div>
-    <div class="pub-actions">
-      <a class="pub-btn" href="https://www.youtube.com/watch?v=14vv4h56sWA" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i> Listen / Watch Episode</a>
-    </div>
+<article class="row-item" data-type="podcast" data-search="čteme volební programy: kdo to myslí s obranou vážně? podcast 10:35 (youtube music &amp; youtube) expert panel discussion (with vojtěch bahenský, jan ludvík, and jan kofroň) evaluating czech parliamentary election manifestos on defense budgets, procurement, and military personnel 2025-09-23">
+  <div class="when">23 September 2025</div>
+  <div>
+    <h3><a href="https://music.youtube.com/podcast/aSTl6wea9H0">Čteme volební programy: Kdo to myslí s obranou vážně?</a></h3>
+    <p class="soft">Podcast 10:35 (YouTube Music &amp; YouTube). Expert panel discussion (with Vojtěch Bahenský, Jan Ludvík, and Jan Kofroň) evaluating Czech parliamentary election manifestos on defense budgets, procurement, and military personnel</p>
+    <div class="act"><a href="https://www.youtube.com/watch?v=aSTl6wea9H0">Watch on YouTube</a></div>
   </div>
 </article>
-<article class="pub-card media-row" data-format="tv" data-search="studio čt24 — odpolední politická analýza (3. června 2025) česká televize — studio čt24 live afternoon television broadcast commentary on domestic party politics 2025-06-03">
-  <div class="pub-year-col">
-    <span class="pub-year-pill">2025-06-03</span>
-  </div>
-  <div class="pub-body-col">
-    <div class="ledger-meta" style="margin-bottom:4px;"><span style="color:var(--color-accent);">Česká televize — Studio ČT24</span> · TV / VIDEO BROADCAST</div>
-    <h3 class="pub-title"><a href="https://www.ceskatelevize.cz/porady/10101491767-studio-ct24/225411058280603/" target="_blank" rel="noopener">Studio ČT24 — Odpolední politická analýza (3. června 2025)</a></h3>
-    <div class="pub-authors" style="margin-bottom:8px;">Live afternoon television broadcast commentary on domestic party politics</div>
-    <div class="pub-actions">
-      <a class="pub-btn" href="https://www.ceskatelevize.cz/porady/10101491767-studio-ct24/225411058280603/" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i> Open Broadcast</a>
-    </div>
+<article class="row-item" data-type="podcast" data-search="evropa v osamění: ubráníme suvalský koridor bez usa? podcast 10:35 (youtube) 104-minute podcast discussion of our european security monte carlo simulation modeling russian breakthrough scenarios in the suwałki gap without immediate u.s. ground reinforcements 2025-09-02">
+  <div class="when">2 September 2025</div>
+  <div>
+    <h3><a href="https://www.youtube.com/watch?v=14vv4h56sWA">Evropa v osamění: Ubráníme Suvalský koridor bez USA?</a></h3>
+    <p class="soft">Podcast 10:35 (YouTube). 104-minute podcast discussion of our European Security Monte Carlo simulation modeling Russian breakthrough scenarios in the Suwałki Gap without immediate U.S. ground reinforcements</p>
+    
   </div>
 </article>
-<article class="pub-card media-row" data-format="online" data-search="sečteno. volby do polského sejmu vyhrál vládnoucí pis, ale nemá většinu seznam zprávy commentary on the 2023 polish parliamentary elections and coalition formation in central europe 2023-10-17">
-  <div class="pub-year-col">
-    <span class="pub-year-pill">2023-10-17</span>
-  </div>
-  <div class="pub-body-col">
-    <div class="ledger-meta" style="margin-bottom:4px;"><span style="color:var(--color-accent);">Seznam Zprávy</span> · ONLINE & PRINT PRESS</div>
-    <h3 class="pub-title"><a href="https://www.seznamzpravy.cz/clanek/volby-volby-polsko-2023-online-vysledky-237839" target="_blank" rel="noopener">Sečteno. Volby do polského Sejmu vyhrál vládnoucí PiS, ale nemá většinu</a></h3>
-    <div class="pub-authors" style="margin-bottom:8px;">Commentary on the 2023 Polish parliamentary elections and coalition formation in Central Europe</div>
-    <div class="pub-actions">
-      <a class="pub-btn" href="https://www.seznamzpravy.cz/clanek/volby-volby-polsko-2023-online-vysledky-237839" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i> Open Article</a>
-    </div>
+<article class="row-item" data-type="tv" data-search="studio čt24 — odpolední politická analýza (3. června 2025) česká televize — studio čt24 live afternoon television broadcast commentary on domestic party politics 2025-06-03">
+  <div class="when">3 June 2025</div>
+  <div>
+    <h3><a href="https://www.ceskatelevize.cz/porady/10101491767-studio-ct24/225411058280603/">Studio ČT24 — Odpolední politická analýza (3. června 2025)</a></h3>
+    <p class="soft">Česká televize, Studio ČT24. Live afternoon television broadcast commentary on domestic party politics</p>
+    
   </div>
 </article>
-<article class="pub-card media-row" data-format="online" data-search="pavel může dopadnout jako drahoš. odborníci popsali přesuny voličů tn.cz (tv nova) analysis of voter transitions between the first and second rounds of the 2023 czech presidential election 2023-01-15">
-  <div class="pub-year-col">
-    <span class="pub-year-pill">2023-01-15</span>
-  </div>
-  <div class="pub-body-col">
-    <div class="ledger-meta" style="margin-bottom:4px;"><span style="color:var(--color-accent);">TN.cz (TV Nova)</span> · ONLINE & PRINT PRESS</div>
-    <h3 class="pub-title"><a href="https://tn.nova.cz/zpravodajstvi/clanek/484549-pavel-muze-dopadnout-jako-drahos-odbornici-popsali-presuny-volicu" target="_blank" rel="noopener">Pavel může dopadnout jako Drahoš. Odborníci popsali přesuny voličů</a></h3>
-    <div class="pub-authors" style="margin-bottom:8px;">Analysis of voter transitions between the first and second rounds of the 2023 Czech presidential election</div>
-    <div class="pub-actions">
-      <a class="pub-btn" href="https://tn.nova.cz/zpravodajstvi/clanek/484549-pavel-muze-dopadnout-jako-drahos-odbornici-popsali-presuny-volicu" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i> Open Article</a>
-    </div>
+<article class="row-item" data-type="online" data-search="sečteno. volby do polského sejmu vyhrál vládnoucí pis, ale nemá většinu seznam zprávy commentary on the 2023 polish parliamentary elections and coalition formation in central europe 2023-10-17">
+  <div class="when">17 October 2023</div>
+  <div>
+    <h3><a href="https://www.seznamzpravy.cz/clanek/volby-volby-polsko-2023-online-vysledky-237839">Sečteno. Volby do polského Sejmu vyhrál vládnoucí PiS, ale nemá většinu</a></h3>
+    <p class="soft">Seznam Zprávy. Commentary on the 2023 Polish parliamentary elections and coalition formation in Central Europe</p>
+    
   </div>
 </article>
-<article class="pub-card media-row" data-format="online" data-search="bitva o donbaský oblouk: jaké mají rusové šance prolomit ukrajinskou obranu a co je klíčové pro kyjev? info.cz co-authored military-capability analysis (with jan kofroň) ahead of the 2022 donbas offensive 2022-04-26">
-  <div class="pub-year-col">
-    <span class="pub-year-pill">2022-04-26</span>
-  </div>
-  <div class="pub-body-col">
-    <div class="ledger-meta" style="margin-bottom:4px;"><span style="color:var(--color-accent);">INFO.CZ</span> · ONLINE & PRINT PRESS</div>
-    <h3 class="pub-title"><a href="https://www.info.cz/podcasty/insider-podcast/kofron-svoboda-ukrajina" target="_blank" rel="noopener">Bitva o Donbaský oblouk: Jaké mají Rusové šance prolomit ukrajinskou obranu a co je klíčové pro Kyjev?</a></h3>
-    <div class="pub-authors" style="margin-bottom:8px;">Co-authored military-capability analysis (with Jan Kofroň) ahead of the 2022 Donbas offensive</div>
-    <div class="pub-actions">
-      <a class="pub-btn" href="https://www.info.cz/podcasty/insider-podcast/kofron-svoboda-ukrajina" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i> Open Article</a>
-    </div>
+<article class="row-item" data-type="online" data-search="pavel může dopadnout jako drahoš. odborníci popsali přesuny voličů tn.cz (tv nova) analysis of voter transitions between the first and second rounds of the 2023 czech presidential election 2023-01-15">
+  <div class="when">15 January 2023</div>
+  <div>
+    <h3><a href="https://tn.nova.cz/zpravodajstvi/clanek/484549-pavel-muze-dopadnout-jako-drahos-odbornici-popsali-presuny-volicu">Pavel může dopadnout jako Drahoš. Odborníci popsali přesuny voličů</a></h3>
+    <p class="soft">TN.cz (TV Nova). Analysis of voter transitions between the first and second rounds of the 2023 Czech presidential election</p>
+    
   </div>
 </article>
-<article class="pub-card media-row" data-format="online" data-search="why russia’s invasion of ukraine has struggled to achieve breakthrough the loop (ecpr political science blog) english-language analysis (with jan kofroň) applying stephen biddle’s formal model of force employment to explain the failure of rapid russian operational breakthroughs in ukraine 2022-03-29">
-  <div class="pub-year-col">
-    <span class="pub-year-pill">2022-03-29</span>
+<article class="row-item" data-type="online" data-search="bitva o donbaský oblouk: jaké mají rusové šance prolomit ukrajinskou obranu a co je klíčové pro kyjev? info.cz co-authored military-capability analysis (with jan kofroň) ahead of the 2022 donbas offensive 2022-04-26">
+  <div class="when">26 April 2022</div>
+  <div>
+    <h3><a href="https://www.info.cz/podcasty/insider-podcast/kofron-svoboda-ukrajina">Bitva o Donbaský oblouk: Jaké mají Rusové šance prolomit ukrajinskou obranu a co je klíčové pro Kyjev?</a></h3>
+    <p class="soft">INFO.CZ. Co-authored military-capability analysis (with Jan Kofroň) ahead of the 2022 Donbas offensive</p>
+    
   </div>
-  <div class="pub-body-col">
-    <div class="ledger-meta" style="margin-bottom:4px;"><span style="color:var(--color-accent);">The Loop (ECPR Political Science Blog)</span> · ONLINE & PRINT PRESS</div>
-    <h3 class="pub-title"><a href="https://theloop.ecpr.eu/why-russian-invasion-of-ukraine-has-struggled-to-achieve-breakthrough/" target="_blank" rel="noopener">Why Russia’s invasion of Ukraine has struggled to achieve breakthrough</a></h3>
-    <div class="pub-authors" style="margin-bottom:8px;">English-language analysis (with Jan Kofroň) applying Stephen Biddle’s formal model of force employment to explain the failure of rapid Russian operational breakthroughs in Ukraine</div>
-    <div class="pub-actions">
-      <a class="pub-btn" href="https://theloop.ecpr.eu/why-russian-invasion-of-ukraine-has-struggled-to-achieve-breakthrough/" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i> Open Article</a>
-    </div>
+</article>
+<article class="row-item" data-type="online" data-search="why russia’s invasion of ukraine has struggled to achieve breakthrough the loop (ecpr political science blog) english-language analysis (with jan kofroň) applying stephen biddle’s formal model of force employment to explain the failure of rapid russian operational breakthroughs in ukraine 2022-03-29">
+  <div class="when">29 March 2022</div>
+  <div>
+    <h3><a href="https://theloop.ecpr.eu/why-russian-invasion-of-ukraine-has-struggled-to-achieve-breakthrough/">Why Russia’s invasion of Ukraine has struggled to achieve breakthrough</a></h3>
+    <p class="soft">The Loop (ECPR Political Science Blog). English-language analysis (with Jan Kofroň) applying Stephen Biddle’s formal model of force employment to explain the failure of rapid Russian operational breakthroughs in Ukraine</p>
+    
   </div>
 </article>
 </div>
-
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-  const input = document.getElementById("media-search-input");
-  const pills = document.querySelectorAll(".media-filter-pill");
-  const wrap = document.getElementById("media-catalog-container");
-  const countEl = document.getElementById("media-visible-count");
-  if (!wrap) return;
-  const rows = Array.from(wrap.querySelectorAll(".media-row"));
-  let activeFmt = "all";
-
-  function applyMediaFilter() {
-    const q = (input ? input.value : "").trim().toLowerCase();
-    let shown = 0;
-    rows.forEach(function (r) {
-      const fmt = r.getAttribute("data-format");
-      const blob = r.getAttribute("data-search") || "";
-      const okFmt = activeFmt === "all" || fmt === activeFmt;
-      const okQ = !q || blob.indexOf(q) !== -1;
-      if (okFmt && okQ) {
-        r.style.display = "";
-        shown++;
-      } else {
-        r.style.display = "none";
-      }
-    });
-    if (countEl) countEl.textContent = "SHOWING " + shown + " OF " + rows.length;
-  }
-
-  pills.forEach(function (p) {
-    p.addEventListener("click", function () {
-      pills.forEach(function (x) { x.classList.remove("active"); });
-      p.classList.add("active");
-      activeFmt = p.getAttribute("data-mfilter") || "all";
-      applyMediaFilter();
-    });
-  });
-  if (input) input.addEventListener("input", applyMediaFilter);
-});
-</script>
+<p id="filter-empty" hidden>No appearances match. Clear the search or choose All.</p>
 ```

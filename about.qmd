@@ -1,89 +1,36 @@
 ---
-title: "About & Contact"
-pagetitle: "About & Contact"
-description: "Academic biography, institutional contact information, and media commentary availability for Mgr. Jakub Stauber, Ph.D., Assistant Professor of Political Science at Charles University."
+title: "Contact"
+pagetitle: "Contact"
+description: "How to reach Jakub Stauber, assistant professor of political science at Charles University in Prague: email, office, profiles and media enquiries."
 toc: false
 page-layout: full
 ---
 
 ```{=html}
-<div class="editorial-wrap">
-  <section class="about-dossier" aria-label="Faculty Dossier">
-    <div class="about-dossier-media">
-      <figure class="hero-portrait-frame">
-        <div class="hero-portrait-img-wrap">
-          <picture>
-            <source srcset="assets/profile.webp" type="image/webp">
-            <img src="assets/profile.jpg" alt="Official faculty portrait of Mgr. Jakub Stauber, Ph.D. at Charles University" class="hero-avatar" width="264" height="352">
-          </picture>
-        </div>
-        <figcaption class="hero-portrait-caption">
-          <span>IPS FSV UK · JINONICE</span>
-          <a href="assets/jakub-stauber-portrait.jpg" download="Jakub-Stauber-Charles-University.jpg">PRESS JPG &darr;</a>
-        </figcaption>
-      </figure>
-    </div>
-    <div class="about-dossier-body">
-      <span class="editorial-kicker">Faculty Dossier · Charles University</span>
-      <p class="hero-lead" style="margin-top:8px; margin-bottom:24px;">
-        <strong>Mgr. Jakub Stauber, Ph.D.</strong> is an Assistant Professor at the Department of Political Science, Institute of Political Studies, Faculty of Social Sciences, Charles University (<strong>IPS FSV UK</strong>) in Prague, specializing in <strong>quantitative methods</strong>, <strong>natural language processing (NLP)</strong>, <strong>political parties</strong>, and <strong>European security</strong>.
-      </p>
-      <div class="hero-actions">
-        <a class="btn-academic btn-academic-primary" href="mailto:jakub.stauber@fsv.cuni.cz">jakub.stauber@fsv.cuni.cz</a>
-        <a class="btn-academic" href="cv.html">Curriculum Vitae</a>
-        <a class="btn-academic" href="assets/jakub-stauber-portrait.jpg" download="Jakub-Stauber-Charles-University.jpg">Download Press Portrait</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="editorial-section" aria-labelledby="about-bio">
-    <div class="editorial-section-aside">
-      <span class="editorial-kicker">I · Biography</span>
-      <h2 id="about-bio" class="editorial-section-title">Academic <em>Profile</em></h2>
-    </div>
-    <div>
-      <p>He studied political science at the University of West Bohemia in Pilsen (Bc., 2009–2012) and at the Faculty of Social Sciences, Charles University in Prague (Mgr., 2012–2014; Ph.D., 2020). He joined the Institute of Political Studies at FSV UK in 2018 and has served as Assistant Professor (<em>odborný asistent</em>) since September 2020.</p>
-      <p>His research focuses on political parties and party institutionalization, leader personalization and alternative membership strategies, societal polarization during crises, quantitative methods and natural language processing (NLP), and European military expenditures. He is a member of <a href="https://caps-lab-prague.github.io/" target="_blank" rel="noopener"><strong>CAPS-Lab Prague</strong></a> and of the <strong>DISSOFT</strong> (Czech Science Foundation) and <strong>UniBridge-AI</strong> (Erasmus+) project teams. He previously took part in the <strong>GLOWIN</strong> (<em>Global Flows of Political Information</em>), <strong>SYRI</strong> (<em>National Institute for Research on Socioeconomic Impacts of Diseases and Systemic Risks</em>), and <strong>AuthLIB</strong> (<em>Neo-Authoritarianisms in Europe and the Liberal Democratic Response</em>) research projects. He is a co-recipient (with Tomáš Cirhan) of the <strong>2025 Annual Best Paper Prize</strong> from the <a href="https://ecpr.eu/Group/central-east-european-politics" target="_blank" rel="noopener">ECPR Standing Group on Central and East European Politics</a>.</p>
-    </div>
-  </section>
-
-  <section class="editorial-section" aria-labelledby="about-media">
-    <div class="editorial-section-aside">
-      <span class="editorial-kicker">II · Media</span>
-      <h2 id="about-media" class="editorial-section-title">Press &amp; <em>Commentary</em></h2>
-    </div>
-    <div>
-      <p>He regularly provides expert commentary for Czech and international media and podcasts (including Czech Television / ČT24, Studio 6, and Podcast 10:35) in <strong>Czech</strong> and <strong>English</strong> on Czech and Central European party politics, elections, political polarization, and European defense spending.</p>
-    </div>
-  </section>
-
-  <section class="editorial-section" aria-labelledby="about-contact">
-    <div class="editorial-section-aside">
-      <span class="editorial-kicker">III · Address</span>
-      <h2 id="about-contact" class="editorial-section-title">Office &amp; <em>Links</em></h2>
-    </div>
-    <div class="cv-timeline">
-      <div class="cv-entry">
-        <div class="cv-period">Email</div>
-        <div class="cv-org"><a href="mailto:jakub.stauber@fsv.cuni.cz"><strong>jakub.stauber@fsv.cuni.cz</strong></a></div>
-      </div>
-      <div class="cv-entry">
-        <div class="cv-period">Office</div>
-        <div class="cv-org">Jinonice Campus, Building C, Room C513 — U Kříže 8, 158 00 Prague 5, Czechia</div>
-      </div>
-      <div class="cv-entry">
-        <div class="cv-period">Profiles</div>
-        <div class="cv-org">
-          <a href="https://orcid.org/0000-0002-5548-5178" target="_blank" rel="noopener">ORCID (0000-0002-5548-5178)</a> ·
-          <a href="https://scholar.google.com/citations?user=RZ_TSfwAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a> ·
-          <a href="https://www.researchgate.net/profile/Jakub-Stauber" target="_blank" rel="noopener">ResearchGate</a> ·
-          <a href="https://github.com/jstauber" target="_blank" rel="noopener">GitHub</a> ·
-          <a href="https://www.linkedin.com/in/jakub-stauber-51124750/" target="_blank" rel="noopener">LinkedIn</a> ·
-          <a href="https://cs.wikipedia.org/wiki/Jakub_Stauber" target="_blank" rel="noopener">Wikipedia (CS)</a> ·
-          <a href="https://x.com/jstauber01" target="_blank" rel="noopener">X (@jstauber01)</a>
-        </div>
-      </div>
-    </div>
-  </section>
+<div class="wrap contact">
+  <picture class="portrait">
+    <source srcset="assets/profile.webp" type="image/webp">
+    <img class="portrait" src="assets/profile.jpg" alt="Portrait of Jakub Stauber" width="720" height="960">
+  </picture>
+  <div>
+    <p class="big"><a href="mailto:jakub.stauber@fsv.cuni.cz">jakub.stauber@fsv.cuni.cz</a></p>
+    <p>I’m an assistant professor at the Department of Political Science, Institute of Political Studies, Charles University. I studied political science at the University of West Bohemia in Pilsen and at Charles University, joined the institute in 2018 and finished my Ph.D. in 2020.</p>
+    <p>I’m a member of <a href="https://caps-lab-prague.github.io/">CAPS-Lab Prague</a> and of the DISSOFT and UniBridge-AI project teams. Earlier I worked on GLOWIN, SYRI and AuthLIB. You can read more about all of them under <a href="research.html">Research</a>.</p>
+    <p>Journalists can reach me by email in Czech or English. I comment on Czech and Central European party politics, elections, polarization and European defence spending. You can use <a href="assets/jakub-stauber-portrait.jpg" download="Jakub-Stauber-Charles-University.jpg">this portrait</a> with an article or broadcast.</p>
+    <dl>
+      <dt>Office</dt>
+      <dd>Room C513, Building C, Jinonice Campus<br>U Kříže 8, 158 00 Prague 5, Czechia</dd>
+      <dt>Profiles</dt>
+      <dd class="inline-links">
+        <a href="https://orcid.org/0000-0002-5548-5178">ORCID</a>
+        <a href="https://scholar.google.com/citations?user=RZ_TSfwAAAAJ&hl=en">Google Scholar</a>
+        <a href="https://www.researchgate.net/profile/Jakub-Stauber">ResearchGate</a>
+        <a href="https://github.com/jstauber">GitHub</a>
+        <a href="https://www.linkedin.com/in/jakub-stauber-51124750/">LinkedIn</a>
+        <a href="https://cs.wikipedia.org/wiki/Jakub_Stauber">Wikipedia</a>
+        <a href="https://x.com/jstauber01">X</a>
+      </dd>
+    </dl>
+  </div>
 </div>
 ```

@@ -1,39 +1,19 @@
 ---
-title: "Media & Public Commentary"
-pagetitle: "Public Appearances & Media Commentary"
-description: "Selected television broadcasts (ČT24, Studio 6, Studio ČT24), podcasts (Podcast 10:35), and print/online political commentary (Seznam Zprávy, TN.cz, INFO.CZ) by Jakub Stauber, Assistant Professor at Charles University."
+title: "Media"
+pagetitle: "Media appearances"
+description: "Television, podcast and press appearances by Jakub Stauber on Czech and Central European politics and European security."
 toc: false
 page-layout: full
 ---
 
 ```{=html}
-<div class="editorial-wrap">
-  <p class="hero-lead" style="margin-top:16px; margin-bottom:32px;">
-    Selected television studio broadcasts (<strong>ČT24</strong>, <strong>Studio 6</strong>, <strong>Studio ČT24</strong>), security and defense podcasts (<strong>Podcast 10:35</strong>), and public political-science commentary on Czech and Central European party politics, elections, coalition negotiations, and European security.
-  </p>
+<div class="wrap">
+  <p class="lead">I comment on Czech and Central European politics, elections and European security, mostly for Czech Television. To arrange an interview, write to <a href="mailto:jakub.stauber@fsv.cuni.cz">jakub.stauber@fsv.cuni.cz</a>.</p>
 ```
 
 {{< include _generated/media_list.html >}}
 
 ```{=html}
-  <div class="editorial-dispatch-bar press-kit-bar" style="margin-top:48px;">
-    <div class="press-kit-identity">
-      <a class="press-kit-thumb" href="assets/jakub-stauber-portrait.jpg" download="Jakub-Stauber-Charles-University.jpg" title="Download high-resolution official press portrait (864×1152 JPG)">
-        <picture>
-          <source srcset="assets/profile.webp" type="image/webp">
-          <img src="assets/profile.jpg" alt="Official press portrait of Jakub Stauber, Ph.D." width="88" height="117" loading="lazy">
-        </picture>
-      </a>
-      <div>
-        <span class="editorial-kicker">Press &amp; Broadcast Kit</span>
-        <h3>Media Availability (Czech &amp; English)</h3>
-        <p style="margin-bottom:0;">For broadcast interviews, background briefings, or quantitative political commentary, contact me at <strong>jakub.stauber@fsv.cuni.cz</strong> (Institute of Political Studies, FSV UK, Jinonice Campus). Official high-resolution press portrait cleared for editorial and broadcast use.</p>
-      </div>
-    </div>
-    <div class="press-kit-actions">
-      <a class="btn-academic btn-academic-primary" href="mailto:jakub.stauber@fsv.cuni.cz">jakub.stauber@fsv.cuni.cz</a>
-      <a class="btn-academic" href="assets/jakub-stauber-portrait.jpg" download="Jakub-Stauber-Charles-University.jpg">Press Portrait (Hi-Res)</a>
-    </div>
-  </div>
+  <p class="source">For articles and broadcasts, you can use <a href="assets/jakub-stauber-portrait.jpg" download="Jakub-Stauber-Charles-University.jpg">this portrait</a>.</p>
 </div>
 ```

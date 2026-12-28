@@ -8,18 +8,15 @@ categories: [European Security, NATO, Monte Carlo Simulation, Open Data]
 ---
 
 ```{=html}
-<figure class="note-cover-plate">
+<figure class="cover">
   <img src="cover.jpg" alt="NATO Enhanced Forward Presence troops servicing an armored tank barrel in a Baltic forest" width="1280" height="709">
-  <figcaption>
-    <span>NATO ENHANCED FORWARD PRESENCE · BALTIC REGION EXERCISE</span>
-    <span>PHOTO: LCPL CRAIG WILLIAMS / UK MOD (OGL V1.0)</span>
-  </figcaption>
+  <figcaption>NATO Enhanced Forward Presence exercise in the Baltic region. Photo: LCpl Craig Williams, UK MOD, OGL v1.0</figcaption>
 </figure>
 ```
 
 What happens to European conventional deterrence if the United States is temporarily unable or unwilling to commit substantial ground reinforcements to Europe? In **[“Don’t count on the U.S.: can Russia achieve a rapid breakthrough in central Europe?”](https://doi.org/10.1080/09662839.2025.2523031)** (*European Security*, 35(1): 23–48, co-authored with **Jan Kofroň**; replication archive **[OSF: `10.17605/OSF.IO/BJ5M8`](https://osf.io/bj5m8/)**), we model the probability of a Russian breakthrough in **northeastern Poland (the Suwałki Gap)** by pairing **Stephen Biddle’s (2004) formal model of force employment** with a **250,000-draw Monte Carlo simulation** per scenario.
 
-## 1. Interactive Simulation Explorer (Figures 2 & 5 + Equipment Ledger)
+## Try the simulation (Figures 2 and 5)
 
 Use the controls below—computed directly from `pol_invasion_war_simulation_biddle.r` (`nsim = 250,000` per scenario, `seed = 2024`) and *The Military Balance 2024* equipment table—to inspect how **NATO defender troop strength ($B$)**, **defender force exposure ($f_e$)**, **forward defense depth ($d$)**, and **Russian conscript mobilization ($R$)** interact at **14** and **28 days**:
 
@@ -27,7 +24,7 @@ Use the controls below—computed directly from `pol_invasion_war_simulation_bid
 
 ---
 
-## 2. Formal Model & Monte Carlo Parameterization
+## Formal Model & Monte Carlo Parameterization
 
 Following Biddle (*Military Power*, 2004: 209–215) and our replication script `pol_invasion_war_simulation_biddle.r`, a campaign over theater frontage $w_{th} = 330\text{ km}$ and assault frontage $w_a \sim \text{Uniform}(3, 10)\text{ km}$ results in an operational **breakthrough** when the attacker’s territorial gain $G = \min(t, t^\star) \cdot V_a$ exceeds the depth of the defender’s prepared forward positions $d \in \{10, 15, 20, 25, 30\}\text{ km}$:
 
@@ -52,7 +49,7 @@ where weapon-age indices $T_R = (\tau_R - 1900)/10$ and $T_B = (\tau_B - 1900)/1
    - **Under-resourced NATO ($B < 100,000$, Figure 4 top):** Breakthrough probability reaches `32.9%` at Day 7, `72.2%` at Day 14, `85.5%` at Day 21, and `89.6%` at Day 28.
    - **Reinforced European NATO ($B \ge 100,000$, Figure 4 bottom):** Breakthrough probability falls to `14.7%` at Day 7, `36.3%` at Day 14, `47.3%` at Day 21, and `51.6%` at Day 28—and drops further to `16.5%` at Day 14 and `27.8%` at Day 28 across all depths when European allies commit $\ge 120,000$ troops (~20 combat brigades alongside Poland) with ideal force exposure ($f_e \le 0.235$; `22.0%` pooled and `10.8%` at $d = 30\text{ km}$ in the `145k` bin).
 
-## 3. Policy & Force-Structure Implications
+## Policy & Force-Structure Implications
 
 Together with our NATO panel study on within-budget trade-offs ([*European Security*, 33(4): 665–689](https://doi.org/10.1080/09662839.2023.2293075)), the simulation findings underscore two concrete requirements for European NATO states:
 

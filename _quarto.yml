@@ -9,7 +9,6 @@ project:
     - CNAME
     - references.bib
     - robots.txt
-    - assets/logo-v3.svg
     - assets/og-card.png
     - assets/favicon.svg
     - assets/profile.webp
@@ -24,7 +23,7 @@ website:
   title: "Jakub Stauber"
   site-url: "https://jakubstauber.com"
   repo-url: "https://github.com/jstauber/jstauber.github.io"
-  description: "Mgr. Jakub Stauber, Ph.D. — Assistant Professor of Political Science at Charles University (IPS FSV UK). Research on political parties, quantitative methods, NLP/LLMs, and European security."
+  description: "Jakub Stauber is an assistant professor of political science at Charles University in Prague. Research on political parties, quantitative methods, NLP/LLMs, and European security."
   favicon: assets/favicon.svg
   open-graph:
     locale: en_US
@@ -35,12 +34,9 @@ website:
     card-style: summary_large_image
     image: assets/og-card.png
   navbar:
-    logo: assets/logo-v3.svg
-    logo-alt: "Jakub Stauber Monogram Logo"
+    title: "Jakub Stauber"
     pinned: true
-    left:
-      - href: index.qmd
-        text: Home
+    right:
       - href: research.qmd
         text: Research
       - href: publications.qmd
@@ -56,25 +52,23 @@ website:
       - href: about.qmd
         text: Contact
   page-footer:
-    left: "© 2026 Mgr. Jakub Stauber, Ph.D. · Institute of Political Studies, FSV UK, Charles University"
+    left: "Jakub Stauber, Charles University"
     right:
-      - text: "ORCID: 0000-0002-5548-5178"
+      - text: "ORCID"
         href: https://orcid.org/0000-0002-5548-5178
       - text: "Google Scholar"
         href: https://scholar.google.com/citations?user=RZ_TSfwAAAAJ&hl=en
-      - text: "BibTeX (.bib)"
-        href: references.bib
 
 format:
   html:
     theme:
       light: cosmo
       dark: darkly
-    css: assets/editorial-v3.css
+    css: assets/site.css
     toc: true
     smooth-scroll: true
     link-external-newwindow: false
     include-in-header:
       - assets/seo-head.html
       - _generated/umami_head.html
-    include-after-body: assets/publications-ui.html
+    include-after-body: assets/site-ui.html

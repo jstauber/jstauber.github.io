@@ -1,18 +1,17 @@
 ---
-title: "Publications & Open Data"
-pagetitle: "Publications & Datasets"
-description: "Peer-reviewed journal articles, book chapters, replication datasets, and working papers by Jakub Stauber (Charles University). Automatically synced via ORCID, CrossRef, and OpenAlex."
+title: "Publications and data"
+pagetitle: "Publications and data"
+description: "Journal articles, book chapters, open datasets and preprints by Jakub Stauber, Charles University. Updated weekly from ORCID, OpenAlex and Crossref."
 toc: false
 page-layout: full
 include-in-header: _generated/scholar_meta.html
 ---
 
 ```{=html}
-<div class="editorial-wrap">
-  <p class="hero-lead" style="margin-top:16px; margin-bottom:24px;">
-    Peer-reviewed articles, book chapters, open-access datasets, and preprints — synced weekly from ORCID, OpenAlex, and CrossRef.
-  </p>
+<div class="wrap">
 ```
+
+{{< include _generated/publications_summary.html >}}
 
 {{< include _generated/publications_list.html >}}
 
