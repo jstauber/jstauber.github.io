@@ -1,0 +1,8 @@
+model,date,kind,source
+GPT-3.5 Turbo,2026-10-23,gone,OpenAI
+GPT-4,2026-10-23,gone,OpenAI
+Claude Sonnet 4.5,2026-11-30,gone,Anthropic
+GPT-4o and 4o mini,2027-01-14,announced,OpenAI
+Claude Opus 4.5,2027-01-22,announced,Anthropic
+Claude Haiku 5.5,2027-10-07,earliest,Anthropic
+Claude Sonnet 5.6,2027-12-21,earliest,Anthropic

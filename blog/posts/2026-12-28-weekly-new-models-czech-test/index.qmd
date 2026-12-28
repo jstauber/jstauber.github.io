@@ -1,0 +1,199 @@
+---
+title: "Your Model Has an Expiry Date: New LLMs for Political Research"
+description: "GPT-3.5 is gone and GPT-4o closes in January. Which new models could replace them, what they cost, and how three open ones do on Czech parliamentary speech."
+author: "Jakub Stauber"
+date: "2026-12-28"
+draft: true
+image: cover.png
+image-alt: "Dot chart: how often three open models match human sentiment labels on 100 Czech parliamentary sentences"
+categories: [Weekly, Models, LLMs, Text Annotation]
+---
+
+{{< include _styles.html >}}
+
+*This is the new models issue of a weekly series on LLMs and tools for political data analysis. The other weeks cover preprints, tools, and journals.*
+
+## The model in your paper may no longer exist
+
+[The lead paper of the previous issue](../2026-12-27-weekly-journals-prompt-stability/index.qmd) measured prompt stability with GPT-3.5 Turbo. Nobody can repeat that measurement through OpenAI's API today: the model was [shut down on 23 October 2026](https://developers.openai.com/api/docs/deprecations), together with GPT-4. OpenAI defines the state plainly:
+
+> The model no longer accepts requests through the standard API. *(OpenAI, Deprecations)*
+
+GPT-4o and GPT-4o mini follow on 14 January 2027. If a paper of yours under review depends on them, run any checks a reviewer might ask for before then.
+
+{{< include _fig-retire.html >}}
+
+Anthropic promises that "[f]or publicly released models, Anthropic gives at least 60 days' notice before retirement", and names the cost to people like us:
+
+> Researchers lose access to models for ongoing and comparative studies. *(Anthropic, Model deprecations)*
+
+Two quieter changes matter as much for replication:
+
+- **The name can stay while the model changes.** DeepSeek still accepts its old model names, "but the corresponding models have been retired, their requests are served by the DeepSeek-V4.1-Flash-1214 model" ([DeepSeek, Models & Pricing](https://api-docs.deepseek.com/quick_start/pricing)). A script from the summer still runs, but it now measures something else.
+- **"Temperature 0" is going away.** In Anthropic's newest API version, "a request that sends `temperature`, `top_p`, or `top_k` returns a 400 error, even at the parameter's default value" ([Anthropic, API migration](https://platform.claude.com/docs/en/api/migration-2026-10-21#sampling-parameters)).
+
+An open model avoids all three problems, because the file on your disk does not change. So the practical question is whether the new open models are good enough.
+
+## Test: can a free model read the Czech parliament?
+
+Model announcements report scores for coding, maths and long tasks for agents. They rarely say anything about political text in a smaller language, so we ran a small test of our own.
+
+**The texts.** [ParlaSent](https://huggingface.co/datasets/classla/ParlaSent) (Mochtak, Rupnik & Ljubešić 2023) holds sentences from several parliaments, labelled for sentiment by people. We took the first 100 Czech sentences. "Each seed-based dataset was annotated by two annotators, both being native speakers" (Section 3.5), who then discussed the cases where they differed.
+
+**The models.** Three open models, compressed to 4 bits, on an ordinary cloud machine with four processor cores, 15 GB of memory and no graphics card. Reasoning was switched off, and the models could only answer *negative*, *neutral* or *positive*.
+
+```python
+PROMPT = ("The text below is one sentence from a debate in the Czech parliament. "
+          "Classify the sentiment it expresses as negative, neutral or positive. "
+          "Mixed sentences take the side they lean towards. "
+          "Statements without any sentiment are neutral. "
+          "Respond with one word: negative, neutral or positive.")
+
+body = {
+    "messages": [{"role": "system", "content": PROMPT},
+                 {"role": "user", "content": sentence}],
+    "temperature": 0, "seed": 1, "max_tokens": 8,
+    "grammar": 'root ::= "negative" | "neutral" | "positive"',
+    "chat_template_kwargs": {"enable_thinking": False},
+}
+```
+
+{{< include _fig-czech.html >}}
+
+**The small Gemma model matched the human label on 77 sentences out of 100.** Before the two human coders talked over their differences, they agreed with each other on 75. The two numbers measure different things, but they show the size of the problem: many of these sentences are hard to label for anyone. Where the two coders agreed from the start, the small Gemma matched the human label on 65 of 75 sentences. Where they did not, it matched 12 of 25. The coders' own paper says that agreement "has not reached high values" because "sentiment perception is a highly subjective matter" (Section 3.5).
+
+The full comparison uses the same agreement score as the previous issue:
+
+```python
+import polars as pl
+
+labels = pl.read_csv("data/czech_labels.csv")
+match  = lambda a, b: (labels[a] == labels[b]).sum()
+
+def alpha(a, b):
+    """Krippendorff's alpha for two raters: 1 = full agreement, 0 = chance."""
+    n = len(labels) * 2
+    disagree = (labels[a] != labels[b]).sum() * 2 / n
+    totals = pl.concat([labels[a], labels[b].alias(a)]).value_counts()["count"]
+    expected = 1 - (totals * (totals - 1)).sum() / (n * (n - 1))
+    return 1 - disagree / expected
+
+models = ["gemma4_e4b", "gemma4_e4b_czech_prompt", "gemma4_12b",
+          "ministral3_8b", "ministral3_8b_czech_prompt"]
+recall = lambda m, v: (labels.filter(pl.col("human") == v)[m] == v).mean()
+
+print("coder 1 vs coder 2:", match("coder1", "coder2"),
+      "of 100, alpha", round(alpha("coder1", "coder2"), 2))
+print(pl.DataFrame([{
+    "model": m, "match": match(m, "human"), "alpha": round(alpha(m, "human"), 2),
+    **{v: round(recall(m, v), 2) for v in ("negative", "neutral", "positive")},
+} for m in models]))
+```
+
+```
+coder 1 vs coder 2: 75 of 100, alpha 0.56
+
+(table borders removed)
+model                       match  alpha  negative  neutral  positive
+gemma4_e4b                     77   0.61      0.83     0.69      0.73
+gemma4_e4b_czech_prompt        75   0.59      0.78     0.71      0.73
+gemma4_12b                     77   0.60      0.76     0.89      0.45
+ministral3_8b                  70   0.46      0.81     0.66      0.27
+ministral3_8b_czech_prompt     71   0.49      0.80     0.71      0.27
+```
+
+The last three columns show how many of the sentences with each human label the model also gave that label. Only 11 sentences were positive, so read the last column with care.
+
+Four things stand out:
+
+- **Bigger was not better here.** Gemma 4 12B also matched 77 sentences, though not the same ones. It was better at spotting neutral sentences and worse at positive ones.
+- **The language of the prompt made little difference.** With the instructions in Czech, the small Gemma gave the same label for 95 of the 100 sentences, and Ministral for 91.
+- **Repeating the run changed nothing.** The small Gemma and Ministral each gave 100 identical answers the second time.
+- **It was slow but free.** The small Gemma took between 0.6 and 1.3 seconds per sentence, depending on the run. A million sentences would keep this machine busy for one to two weeks.
+
+### Where the models go wrong
+
+Irony is one trap. Gemma 4 E4B and Ministral read this sentence as positive:
+
+> Jsem fascinována tím, co tady teď zaznělo od paní ministryně Marksové.
+>
+> *("I am fascinated by what we have just heard from Minister Marksová.")*
+
+The human label is negative, and only the larger Gemma saw it. One of the two coders missed it at first too. The next sentence fooled all three models:
+
+> V té souvislosti by bylo skvělé, kdyby Parlament a Poslanecká sněmovna mohly přijmout usnesení, že se jednalo o zločin proti lidskosti a genocidu.
+>
+> *("In that connection it would be great if Parliament and the Chamber of Deputies could adopt a resolution that this was a crime against humanity and genocide.")*
+
+Both coders called it negative. Our guess is that the models followed "it would be great" and the coders followed the genocide.
+
+### The same models on last issue's tweets
+
+We also gave the models the 100 tweets about Donald Trump from the prompt stability paper, with the paper's original prompt. GPT-3.5 Turbo matched the human label on 75 of them. Gemma 4 E4B matched 78, Gemma 4 12B 80 and Ministral 80. The gaps are too small to rank the models, but on this task the free ones did no worse than the model that was shut down.
+
+**Limits.** This is a small test: 100 sentences and one simple question. The intervals in the chart overlap, so it does not show which model is best. ParlaSent picked its sentences partly by words with a positive or negative meaning, so the shares say nothing about the real tone of the Czech parliament. The dataset has been public since 2023, and we cannot rule out that the models saw it in training. We could not test Qwen4: our version of llama.cpp could not read it yet, and its compressed files take up 35 GB, more than twice the memory of our machine.
+
+## What a benchmark says
+
+Sentiment in one sentence is a narrow task. For broader ones, look at [BenCzechMark](https://aclanthology.org/2025.tacl-1.50/) (Fajcik et al. 2025), a set of tasks in Czech, most of them originally written in Czech. Its overall score "is the average across all category scores", where each task counts how many head-to-head comparisons a model wins ([leaderboard notes](https://huggingface.co/spaces/CZLC/BenCzechMark)).
+
+{{< include _fig-benczech.html >}}
+
+The Gemma 4 E4B that did well on our sentences scores 44 here, against 72 for its 31B sibling. The two tests measure different things, but the gap is a warning: a small model can be fine for a simple label and still be a poor choice for anything that needs deeper Czech. The leaderboard does not yet list Qwen4, Ministral 3, or any current GPT, Claude or Gemini model.
+
+## What it costs to rent instead
+
+Prices at the cheap end fell sharply this autumn. OpenAI announced its September models as "reducing API prices for Sol and Luna by 50%" ([OpenAI](https://openai.com/index/introducing-gpt-6-sol-and-luna/)). Claude Haiku 5.5, out on 7 October, costs $0.10 per million input tokens, a tenth of [the $1 that Haiku 4.5 cost](https://thenewstack.io/anthropic-claude-haiku-5-5/).
+
+```python
+sentences  = 1_000_000
+tokens_in  = 101      # average in our test, prompt included
+tokens_out = 2
+price_in, price_out = 0.05, 0.25   # dollars per million tokens, Haiku 5.5 or GPT-6 Luna, batch
+
+print(f"${sentences * (tokens_in * price_in + tokens_out * price_out) / 1e6:.2f}")
+```
+
+```
+$5.55
+```
+
+{{< include _fig-cost.html >}}
+
+For short texts, then, price is rarely the reason to run your own model any more. Control over the version is, and so is privacy.
+
+## Which model for which job
+
+**Rented models**
+
+- **Claude Haiku 5.5 and GPT-6 Luna: large, simple labelling jobs.** Both cost the same. OpenAI's [page for Luna](https://developers.openai.com/api/docs/models/gpt-6-luna) lists a single model name and no dated snapshot, so write down the date of every run.
+- **Claude Opus 5.6 and Sonnet 5.6, GPT-6.2 Sol and GPT-6.3 Astra, Gemini 4: long documents and difficult codebooks.** The Claude pair is one week old ([21 December](https://claude.com/changelog/claude-opus-5-6-and-sonnet-5-6)). Check the terms before sending interviews or other personal data: "Claude Opus 5.6 requires 30-day data retention unless your organization is eligible to use it with zero data retention" ([Anthropic, migration guide](https://platform.claude.com/docs/en/models/opus-5-6/migration-guide)).
+
+**Open models you can download**
+
+- **[Gemma 4](https://huggingface.co/google/gemma-4-E4B-it) (Google): the easiest start.** Five sizes, from phone to workstation, under the Apache 2.0 licence. The card promises "[o]ut-of-the-box support for 35+ languages, pre-trained on 140+ languages".
+- **[Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) (Alibaba, December): more capable, still Apache 2.0.** It activates only 3 of its 35 billion parameters at a time, which keeps it fast. The card does not list languages or describe the training data.
+- **[Mistral 5 Nano Preview](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview) (Mistral, 17 December): the one to watch for Central Europe.** Its card lists Czech, Slovak, Polish and Hungarian among roughly 50 languages, and says it "gives researchers a frontier-class model they can run and fine-tune locally". "Locally" here means a data-centre graphics card, an H100 or H200. Its licence asks companies with revenue above one billion dollars, and those that resell access to the model, for a separate contract. The card also warns that it "can be sensitive to prompt formatting".
+- **[DeepSeek-V4.1-Flash-1214](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214) (DeepSeek, 14 December): open, but not for your own machine.** It has about 763 billion parameters under the MIT licence. The dated name is good practice: you can cite exactly what you used.
+
+**Open data too**
+
+Most "open" models share the finished file and say little about what they were trained on. Two European projects go further, which matters if you need to know whether your texts were in the training data:
+
+- **[Apertus 1.5](https://arxiv.org/abs/2610.15542) (Swiss AI Initiative)** aims at "open weights, open data, open code, open recipes, and open values" (Section 1). Downloading it means sharing your e-mail address and username with the authors.
+- **[EuroLLM-22B](https://arxiv.org/abs/2602.05879)** covers "the 24 official EU languages", Czech among them, and its authors also released their web training data and code.
+
+## Try it this week
+
+Take 100 texts that you have already coded by hand. Install [Ollama](https://ollama.com/) or [llama.cpp](https://github.com/ggml-org/llama.cpp), download Gemma 4, and run [label.py](label.py) with your own prompt and texts. If the match is close to what your human coders reach with each other, you have a model that nobody can switch off. Keep the model file, or at least its exact name and checksum, with your replication data.
+
+## Bibliographic notes
+
+- **ParlaSent.** Mochtak, M., Rupnik, P., & Ljubešić, N. (2023). *The ParlaSent multilingual training dataset for sentiment identification in parliamentary proceedings.* [arXiv:2309.09783](https://arxiv.org/abs/2309.09783). Data: [Hugging Face](https://huggingface.co/datasets/classla/ParlaSent), CC BY-SA 4.0. Paper read in part; Czech data relabelled here.
+- **BenCzechMark.** Fajcik, M., Docekal, M., Dolezal, J., et al. (2025). *BenCzechMark: A Czech-Centric Multitask and Multimetric Benchmark for Large Language Models with Duel Scoring Mechanism.* TACL, 13, 1068–1095. DOI [10.1162/tacl.a.32](https://doi.org/10.1162/tacl.a.32). Abstract and leaderboard notes only.
+- **Apertus 1.5.** Project Apertus, Xu, Y., Turki, Y., et al. (2026). *Apertus 1.5: From Open Text Models to Open Multimodal Reasoners.* [arXiv:2610.15542](https://arxiv.org/abs/2610.15542). Read in part.
+- **EuroLLM-22B.** Ramos, M. M., Alves, D. M., Gisserot-Boukhlef, H., et al. (2026). *EuroLLM-22B: Technical Report.* [arXiv:2602.05879](https://arxiv.org/abs/2602.05879). Read in part.
+- **Prompt stability data.** Barrie, C., Palaiologou, E., & Törnberg, P. (2026). DOI [10.1017/psrm.2026.10159](https://doi.org/10.1017/psrm.2026.10159). Data and code: [GitHub](https://github.com/cjbarrie/promptstability_analysis).
+- **Model cards, prices and shutdown dates** come from the pages linked in the text, read on 28 December 2026. They change often.
+
+**Reproduce the test.** [label.py](label.py) labels the sentences with a local model, [analysis.py](analysis.py) computes the scores, and [charts.py](charts.py) draws the charts. The labels are in [czech_labels.csv](data/czech_labels.csv), by row number in the original file; the sentences themselves stay in ParlaSent.

@@ -1,0 +1,11 @@
+model,maker,input,output,batch_input,batch_output,note
+Claude Haiku 5.5,Anthropic,0.10,0.50,0.05,0.25,prompts up to 100K tokens
+GPT-6 Luna,OpenAI,0.10,0.50,0.05,0.25,
+Gemini 3.1 Flash-Lite,Google,0.25,1.50,0.125,0.75,
+GPT-6.2 Sol,OpenAI,2.00,10.00,1.00,5.00,
+Claude Sonnet 5.6,Anthropic,2.00,10.00,1.00,5.00,
+Gemini 4 Neon,Google,3.00,15.00,1.50,7.50,
+Claude Opus 5.6,Anthropic,4.00,20.00,2.00,10.00,
+Gemini 4 Carbon,Google,4.00,20.00,2.00,10.00,
+GPT-6.3 Astra,OpenAI,8.00,40.00,4.00,20.00,
+Claude Fable 5.2,Anthropic,8.00,40.00,4.00,20.00,

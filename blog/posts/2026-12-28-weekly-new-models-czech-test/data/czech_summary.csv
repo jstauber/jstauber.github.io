@@ -1,0 +1,7 @@
+model,detail,kind,match,low,high
+Gemma 4 E4B,5 GB file,model,77,67.8,84.2
+Gemma 4 E4B,prompt in Czech,model,75,65.7,82.5
+Gemma 4 12B,7 GB file,model,77,67.8,84.2
+Ministral 3 8B,5 GB file,model,70,60.4,78.1
+Ministral 3 8B,prompt in Czech,model,71,61.5,79.0
+Always “negative”,no model at all,baseline,54,44.3,63.4
