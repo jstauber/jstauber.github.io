@@ -1,5 +1,5 @@
 ---
-title: "Your Model Has an Expiry Date: New LLMs for Political Research"
+title: "Your model has an expiry date: new LLMs for political research"
 description: "GPT-3.5 is gone and GPT-4o closes in January. Which new models could replace them, what they cost, and how three open ones do on Czech parliamentary speech."
 author: "Jakub Stauber"
 date: "2026-12-28"
