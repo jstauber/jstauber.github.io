@@ -10,6 +10,10 @@ Personal academic website of **Mgr. Jakub Stauber, Ph.D.** (Assistant Professor,
 - **Interactive Publications UI:** Client-side instant search, category filters (Journal Articles, Book Chapters, Datasets, Preprints, Replication & Open Data), expandable abstracts, one-click BibTeX copy, and full `.bib` download.
 - **SEO & Academic Discoverability:** `Schema.org` (`Person`, `CollectionPage`, `ScholarlyArticle`, `Dataset`) JSON-LD structured data, XML sitemap, `robots.txt`, RSS feed (`blog/index.xml`), Open Graph & Twitter/X preview cards, and Light/Dark theme switcher.
 
+## Design
+
+The look and the writing rules are in [`DESIGN.md`](DESIGN.md). Styles are in `assets/site.css`, page behaviour in `assets/site-ui.html`.
+
 ## Local Development
 
 ```bash

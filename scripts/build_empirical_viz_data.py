@@ -119,7 +119,7 @@ def build_glowin_cross_sectional() -> dict[str, Any]:
     bars = []
     for iso in selected_isos:
         rec = by_iso[iso]
-        label = f"{ISO3_NAMES.get(iso, iso)} ({iso})"
+        label = ISO3_NAMES.get(iso, iso)
         note = (
             f"Rank #{rec['rank']} of {n_states} states · "
             f"Visibility_GlobalShare = {rec['global_share']:.3f}% · "
@@ -138,15 +138,14 @@ def build_glowin_cross_sectional() -> dict[str, Any]:
             }
         )
 
-    usa, rus, cze = by_iso["USA"], by_iso["RUS"], by_iso["CZE"]
+    usa, cze = by_iso["USA"], by_iso["CZE"]
     return {
         "chart_type": "bar",
-        "title": "Which states appear most in other countries' news, 2018–2021",
-        "finding": (
-            f"The United States receives {usa['global_share']:.1f}% of the global news visibility of states, "
-            f"compared with {rus['global_share']:.1f}% for Russia. Czechia ranks {cze['rank']}th of {n_states}."
+        "headline": (
+            f"The United States gets {usa['global_share']:.1f}% of the world’s news attention to states. "
+            f"Czechia ranks {cze['rank']}th of {n_states}."
         ),
-        "subtitle": "Variable: Visibility_GlobalShare (%) · Aggregate 2018–2021 across >3.4M articles, >2,200 outlets, 63 languages · OSF DOI: 10.17605/OSF.IO/2X9R3",
+        "caption": "Share of global news visibility, 2018–2021, from 3.4 million articles in 63 languages. With Michal Parízek.",
         "source_file": "Global Media Visibility of States Dataset V1 - GLOWIN.csv",
         "source_url": "https://osf.io/2x9r3/",
         "sha256": sha256[:16],
@@ -204,7 +203,7 @@ def build_unga_panel() -> dict[str, Any]:
         series_list.append(
             {
                 "id": iso,
-                "label": f"{ISO3_NAMES.get(iso, iso)} ({iso})",
+                "label": ISO3_NAMES.get(iso, iso),
                 "values": vals,
                 "latest": v_2024,
                 "note": note,
@@ -215,7 +214,7 @@ def build_unga_panel() -> dict[str, Any]:
     series_list.append(
         {
             "id": "NATO_MED",
-            "label": "NATO Median (excl. USA)",
+            "label": "NATO median, without the US",
             "values": nato_med_vals,
             "latest": nato_med_vals[-1],
             "note": (
@@ -229,21 +228,22 @@ def build_unga_panel() -> dict[str, Any]:
     computed_max_y = round((int(max_series_val * 2) + 1) / 2.0, 1)
 
     cze_vals = series_list[0]["values"]
-    cze_min, cze_max = min(cze_vals), max(cze_vals)
+    closest = full_years[cze_vals.index(min(cze_vals))]
+    headline = (
+        f"In {closest}, Czechia voted closer to the United States in the UN General Assembly "
+        f"than in any other year since {full_years[0]}."
+    )
     return {
         "chart_type": "line",
-        "title": "How far states vote from the United States in the UN General Assembly, 2004–2024",
-        "finding": (
-            f"Czechia's estimated voting distance from the United States peaked at {cze_max:.1f} in "
-            f"{full_years[cze_vals.index(cze_max)]} and was at its lowest, {cze_min:.1f}, in "
-            f"{full_years[cze_vals.index(cze_min)]}. Lower values mean closer voting."
-        ),
-        "subtitle": "Variable: USA_geodist = |USA − D1| (pscl::ideal 1D Bayesian IRT; 2025 partial session n_rc=32 omitted per ideal_UNGA_251022.R) · OSF DOI: 10.17605/OSF.IO/6J9TS",
+        "headline": headline,
+        "caption": f"Estimated distance from the US voting position, {full_years[0]}–{full_years[-1]}. Lower means closer.",
         "source_file": "ideal_UNGA_2004_2025.csv",
         "source_url": "https://osf.io/6j9ts/",
         "sha256": sha256[:16],
         "n_obs": n_obs,
-        "years": [str(y) for y in full_years],
+        "x": full_years,
+        "x_ticks": [y for y in full_years if y % 4 == 0],
+        "y_ticks": list(range(0, int(computed_max_y) + 1, 2)),
         "max_y": computed_max_y,
         "default_id": "CZE",
         "items": series_list,
@@ -429,12 +429,10 @@ def build_biddle_simulation() -> tuple[dict[str, Any], dict[str, Any]]:
     sc2 = simulate_biddle_scenario(200000.0, 50000.0, 150000.0, 1980.0, 1995.0, nsim=250000, seed=2024)
     equip_rows = parse_military_balance_xlsx(xlsx_path)
 
-    day_labels = [f"Day {d}" for d in sc1["days"]]
-
     homepage_items = [
         {
             "id": "SC1_IDEAL_80K",
-            "label": "120k Russian troops, 80k+ NATO, well concealed",
+            "label": "120,000 Russian troops, 80,000+ NATO, well concealed",
             "values": sc1["ideal_strong_pct"],
             "latest": sc1["ideal_strong_pct"][-1],
             "note": (
@@ -444,7 +442,7 @@ def build_biddle_simulation() -> tuple[dict[str, Any], dict[str, Any]]:
         },
         {
             "id": "SC1_ALL",
-            "label": "120k Russian troops, all runs",
+            "label": "120,000 Russian troops, all runs",
             "values": sc1["all_pct"],
             "latest": sc1["all_pct"][-1],
             "note": (
@@ -454,7 +452,7 @@ def build_biddle_simulation() -> tuple[dict[str, Any], dict[str, Any]]:
         },
         {
             "id": "SC2_LT100",
-            "label": "200k Russian troops, under 100k NATO",
+            "label": "200,000 Russian troops, under 100,000 NATO",
             "values": sc2["lt100_pct"],
             "latest": sc2["lt100_pct"][-1],
             "note": (
@@ -464,7 +462,7 @@ def build_biddle_simulation() -> tuple[dict[str, Any], dict[str, Any]]:
         },
         {
             "id": "SC2_GT100",
-            "label": "200k Russian troops, 100k+ NATO",
+            "label": "200,000 Russian troops, 100,000+ NATO",
             "values": sc2["gt100_pct"],
             "latest": sc2["gt100_pct"][-1],
             "note": (
@@ -474,7 +472,7 @@ def build_biddle_simulation() -> tuple[dict[str, Any], dict[str, Any]]:
         },
         {
             "id": "SC2_IDEAL_120K",
-            "label": "200k Russian troops, 120k+ NATO, well concealed",
+            "label": "200,000 Russian troops, 120,000+ NATO, well concealed",
             "values": sc2["ideal_strong_pct"],
             "latest": sc2["ideal_strong_pct"][-1],
             "note": (
@@ -486,19 +484,27 @@ def build_biddle_simulation() -> tuple[dict[str, Any], dict[str, Any]]:
 
     homepage_ds = {
         "chart_type": "line",
-        "show_all_xticks": True,
         "unit_suffix": "%",
-        "title": "Simulated chance of a Russian breakthrough at the Suwałki Gap, by day of the campaign",
-        "finding": (
-            f"A simulated Russian force of 120,000 breaks through within 28 days in {sc1['all_pct'][-1]:.0f}% of all runs, "
-            f"but in only {sc1['ideal_strong_pct'][-1]:.0f}% when at least 80,000 well-concealed European NATO troops defend."
+        "headline": (
+            f"In our simulations, 120,000 Russian troops break through the Suwałki Gap within 28 days in "
+            f"{sc1['all_pct'][-1]:.0f}% of runs. Against at least 80,000 well-concealed European NATO troops, "
+            f"they do in {sc1['ideal_strong_pct'][-1]:.0f}%."
         ),
-        "subtitle": "Kofroň & Stauber (2026, European Security 35(1): 23–48) · Biddle (2004) model, 250k draws/scenario · OSF DOI: 10.17605/OSF.IO/BJ5M8",
+        "caption": (
+            "Chance of a Russian breakthrough by day of the campaign. From "
+            '<a href="https://doi.org/10.1080/09662839.2025.2523031">“Don’t count on the U.S.”</a>, '
+            "with Jan Kofroň, <em>European Security</em>, 2026. "
+            'You can <a href="blog/posts/2025-08-10-suwalki-gap-monte-carlo-deterrence/index.html">try the simulation yourself</a>.'
+        ),
         "source_file": "pol_invasion_war_simulation_biddle.r",
         "source_url": "https://osf.io/bj5m8/",
         "sha256": sha_r,
         "n_obs": 500000,
-        "years": day_labels,
+        "x": sc1["days"],
+        "x_ticks": [1, 7, 14, 21, 28],
+        "x_prefix": "Day",
+        "y_ticks": [0, 25, 50, 75, 100],
+        "reference_id": "SC1_ALL",
         "max_y": 100.0,
         "default_id": "SC1_IDEAL_80K",
         "items": homepage_items,
@@ -513,15 +519,15 @@ def build_biddle_simulation() -> tuple[dict[str, Any], dict[str, Any]]:
         "equipment_table": equip_rows,
         "scenarios": {
             "sc1": {
-                "title": "Scenario 1: Russian Contract Forces Only (R = 120,000; τ_R ~ 1984–1998)",
-                "subtitle": "NATO defenders B ~ Uniform(50,000, 100,000) · τ_B ~ Uniform(1992, 2002) · Theater frontage w_th = 330 km",
+                "title": "Russia attacks with 120,000 contract soldiers",
+                "subtitle": "50,000 to 100,000 NATO defenders on a 330 km front. Russian weapons date from 1984–1998, NATO weapons from 1992–2002.",
                 "bin_centers_k": sc1["bin_centers_k"],
                 "day_summary": dict(zip([str(d) for d in sc1["days"]], sc1["all_pct"])),
                 "curves": sc1["curves"],
             },
             "sc2": {
-                "title": "Scenario 2: Russia Mobilizes Conscripts (R = 200,000; τ_R ~ 1980–1995)",
-                "subtitle": "NATO defenders B ~ Uniform(50,000, 150,000) · τ_B ~ Uniform(1992, 2002) · Theater frontage w_th = 330 km",
+                "title": "Russia attacks with 200,000 soldiers, including conscripts",
+                "subtitle": "50,000 to 150,000 NATO defenders on a 330 km front. Russian weapons date from 1980–1995, NATO weapons from 1992–2002.",
                 "bin_centers_k": sc2["bin_centers_k"],
                 "day_summary_lt100": dict(zip([str(d) for d in sc2["days"]], sc2["lt100_pct"])),
                 "day_summary_gt100": dict(zip([str(d) for d in sc2["days"]], sc2["gt100_pct"])),
@@ -534,200 +540,123 @@ def build_biddle_simulation() -> tuple[dict[str, Any], dict[str, Any]]:
 
 
 def build_biddle_note_widget_html(note_payload: dict[str, Any]) -> str:
-    """Self-contained interactive Fig. 2 & Fig. 5 simulation explorer + Military Balance 2024 equipment table."""
-    equip_rows_html = []
+    """Interactive version of Figures 2 and 5, plus the Military Balance 2024 equipment table."""
+    equip_rows = []
     for row in note_payload["equipment_table"]:
         is_total = "total" in row["army"].lower()
-        style = ' style="font-weight:800;border-top:2px solid var(--color-border-strong);"' if is_total else ""
-        label = "Weighted Total / Sum" if is_total else html.escape(row["army"])
-        brig = f"{int(row['brigades'])}" if row["brigades"].is_integer() else f"{row['brigades']:.1f}"
-        equip_rows_html.append(
-            f"<tr{style}>"
-            f'<td style="padding:8px 12px 8px 0;border-bottom:1px solid var(--color-border);">{label}</td>'
-            f'<td style="padding:8px 12px;border-bottom:1px solid var(--color-border);font-family:var(--font-mono);text-align:right;">{row["mean_intro_year"]:.1f}</td>'
-            f'<td style="padding:8px 0 8px 12px;border-bottom:1px solid var(--color-border);font-family:var(--font-mono);text-align:right;">{brig}</td>'
-            f"</tr>"
+        label = "Weighted mean and total" if is_total else html.escape(row["army"])
+        brigades = f"{row['brigades']:g}"
+        equip_rows.append(
+            f'<tr{" class=\"total\"" if is_total else ""}><td>{label}</td><td>{row["mean_intro_year"]:.1f}</td><td>{brigades}</td></tr>'
         )
-
     json_str = json.dumps(note_payload, ensure_ascii=False)
 
     return f"""```{{=html}}
 <script id="biddle-note-data" type="application/json">{json_str}</script>
 
-<div class="biddle-explorer" style="border-top:2px solid var(--color-border-strong);border-bottom:2px solid var(--color-border-strong);padding:24px 0;margin:32px 0;">
-  <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;margin-bottom:16px;">
-    <div>
-      <span class="editorial-kicker">Interactive Monte Carlo Replication · OSF BJ5M8</span>
-      <h3 id="bn-title" style="margin:0;">Scenario 1: Russian Contract Forces Only (R = 120,000)</h3>
-      <div id="bn-sub" class="ledger-meta" style="margin-top:4px;"></div>
-    </div>
-    <div class="lab-tabs" role="tablist" aria-label="Select Invasion Scenario">
-      <button type="button" class="lab-tab-btn active" data-bn-sc="sc1">Scenario 1 (R = 120k)</button>
-      <button type="button" class="lab-tab-btn" data-bn-sc="sc2">Scenario 2 (R = 200k Conscripts)</button>
+<div class="explorer">
+  <div class="tabs" role="group" aria-label="Scenario">
+    <button type="button" class="active" data-bn="scenario" data-value="sc1">120,000 Russian troops</button>
+    <button type="button" data-bn="scenario" data-value="sc2">200,000 with conscripts</button>
+  </div>
+  <h3 id="bn-title"></h3>
+  <p id="bn-sub" class="soft"></p>
+  <div class="choice"><span class="soft">Length of campaign</span>
+    <div class="tabs" role="group" aria-label="Length of campaign">
+      <button type="button" data-bn="day" data-value="14">14 days</button>
+      <button type="button" class="active" data-bn="day" data-value="28">28 days</button>
     </div>
   </div>
-
-  <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:center;padding:12px 0;margin-bottom:16px;border-top:1px solid var(--color-border);border-bottom:1px solid var(--color-border);">
-    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-      <span class="ledger-meta">CAMPAIGN HORIZON:</span>
-      <button type="button" class="pub-filter-pill" data-bn-day="14">14 Days</button>
-      <button type="button" class="pub-filter-pill active" data-bn-day="28">28 Days</button>
-    </div>
-    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-      <span class="ledger-meta">DEFENSE DEPTH (d):</span>
-      <button type="button" class="pub-filter-pill active" data-bn-depth="all">All (10–30 km)</button>
-      <button type="button" class="pub-filter-pill" data-bn-depth="10">10 km</button>
-      <button type="button" class="pub-filter-pill" data-bn-depth="15">15 km</button>
-      <button type="button" class="pub-filter-pill" data-bn-depth="20">20 km</button>
-      <button type="button" class="pub-filter-pill" data-bn-depth="25">25 km</button>
-      <button type="button" class="pub-filter-pill" data-bn-depth="30">30 km</button>
+  <div class="choice"><span class="soft">Depth of defence</span>
+    <div class="tabs" role="group" aria-label="Depth of defence">
+      <button type="button" class="active" data-bn="depth" data-value="all">All</button>
+      <button type="button" data-bn="depth" data-value="10">10 km</button>
+      <button type="button" data-bn="depth" data-value="15">15 km</button>
+      <button type="button" data-bn="depth" data-value="20">20 km</button>
+      <button type="button" data-bn="depth" data-value="25">25 km</button>
+      <button type="button" data-bn="depth" data-value="30">30 km</button>
     </div>
   </div>
-
-  <div class="lab-chart-stage">
-    <div id="bn-svg-wrap"></div>
-    <div style="display:flex;flex-wrap:wrap;gap:24px;margin-top:12px;padding-top:12px;border-top:1px solid var(--color-border);font-family:var(--font-mono);font-size:12px;">
-      <span><strong style="color:var(--color-accent);">━━━</strong> Ideal Exposure (fe &le; 0.235)</span>
-      <span><strong>— —</strong> Mid Exposure (0.235 &lt; fe &le; 0.365)</span>
-      <span><strong>····</strong> Poor Exposure (fe &gt; 0.365)</span>
-      <span style="opacity:0.7;">Horizontal dashed thresholds: 50% &amp; 10% breakthrough risk (per Figs. 2 &amp; 5)</span>
-    </div>
-    <div id="bn-readout" style="margin-top:12px;font-size:0.9rem;color:var(--color-ink-muted);"></div>
-    <div style="margin-top:8px;font-family:var(--font-mono);font-size:11px;color:var(--color-ink-subtle);">
-      PROVENANCE: <code>pol_invasion_war_simulation_biddle.r</code> (sha256:{note_payload['sha256_r']}, 250,000 draws/scenario, seed=2024) &rarr; <code>scripts/build_empirical_viz_data.py</code> &rarr; <a href="https://osf.io/bj5m8/" target="_blank" rel="noopener">Verify on OSF (10.17605/OSF.IO/BJ5M8)</a>
-    </div>
-  </div>
+  <div id="bn-chart"></div>
+  <p id="bn-readout"></p>
+  <p class="soft">Chance of a breakthrough by number of NATO defenders. Concealment is the exposure of the defending force (f<sub>e</sub>): good is up to 0.235, medium up to 0.365, poor above that. The dashed lines mark 50% and 10%. 250,000 simulated campaigns per scenario. <a href="https://osf.io/bj5m8/">Data and code on OSF</a></p>
 </div>
 
-<div style="margin:32px 0;">
-  <span class="editorial-kicker">Appendix Data · The Military Balance 2024</span>
-  <h3 style="margin-bottom:8px;">European NATO Armies: Weighted Mean Equipment Introduction Year &amp; Modeled Brigades</h3>
-  <p style="font-size:0.92rem;margin-bottom:16px;">Computed directly from Sheet <code>Tech_Y</code> of <code>pol_ivasion_war_simulation_military_balance_2024_equipment_data.xlsx</code> (sha256:{note_payload['sha256_xlsx']}):</p>
-  <table style="width:100%;max-width:640px;border-collapse:collapse;font-size:0.94rem;">
-    <thead>
-      <tr style="border-bottom:2px solid var(--color-border-strong);font-family:var(--font-mono);font-size:12px;text-transform:uppercase;letter-spacing:0.08em;">
-        <th style="padding:8px 12px 8px 0;text-align:left;">Armed Forces</th>
-        <th style="padding:8px 12px;text-align:right;">Weighted Intro Year (All Equip.)</th>
-        <th style="padding:8px 0 8px 12px;text-align:right;">Modeled Brigades</th>
-      </tr>
-    </thead>
-    <tbody>
-      {''.join(equip_rows_html)}
-    </tbody>
-  </table>
-</div>
+<h3>Age of equipment in European NATO armies</h3>
+<p>Average year in which each army’s equipment was introduced, weighted by quantity, and the brigades we assume it could send. From <em>The Military Balance 2024</em>.</p>
+<table class="data-table">
+  <thead><tr><th>Army</th><th>Average year introduced</th><th>Brigades in the model</th></tr></thead>
+  <tbody>{''.join(equip_rows)}</tbody>
+</table>
 
 <script>
 document.addEventListener("DOMContentLoaded", function () {{
-  const dataEl = document.getElementById("biddle-note-data");
-  const wrap = document.getElementById("bn-svg-wrap");
-  if (!dataEl || !wrap) return;
-  const payload = JSON.parse(dataEl.textContent);
+  const payload = JSON.parse(document.getElementById("biddle-note-data").textContent);
+  const wrap = document.getElementById("bn-chart");
+  const state = {{ scenario: "sc1", day: "28", depth: "all" }};
 
-  let scKey = "sc1";
-  let dayKey = "28";
-  let depthKey = "all";
-
-  function cssVar(name, fb) {{
-    return getComputedStyle(document.body).getPropertyValue(name).trim() || fb;
-  }}
-
-  function renderBiddleExplorer() {{
-    const sc = payload.scenarios[scKey];
+  function draw() {{
+    const sc = payload.scenarios[state.scenario];
     const bins = sc.bin_centers_k;
-    const curves = sc.curves[dayKey][depthKey];
-    const accent = cssVar("--color-accent", "#B91C1C");
-    const ink = cssVar("--color-ink", "#0F1419");
-    const bg = cssVar("--color-surface-raised", "#FAF9F6");
+    const curves = sc.curves[state.day][state.depth];
+    const W = Math.max(280, wrap.clientWidth), H = 320, left = 44, right = 66, top = 12, bottom = 52;
+    const X = function (i) {{ return left + (i / (bins.length - 1)) * (W - left - right); }};
+    const Y = function (v) {{ return top + (1 - v / 100) * (H - top - bottom); }};
+    const end = function (vals) {{ return vals[vals.length - 1]; }};
+    let svg = '<svg width="' + W + '" height="' + H + '" role="img" aria-label="Chance of a breakthrough by number of NATO defenders">';
+
+    [0, 10, 25, 50, 75, 100].forEach(function (v) {{
+      const mark = v === 10 || v === 50;
+      svg += '<line x1="' + left + '" x2="' + (W - right) + '" y1="' + Y(v) + '" y2="' + Y(v) + '" stroke="var(' + (mark ? "--color-ink-subtle" : "--color-border") + ')"' + (mark ? ' stroke-dasharray="5 4"' : "") + "/>";
+      svg += '<text x="' + (left - 8) + '" y="' + (Y(v) + 5) + '" text-anchor="end">' + v + "%</text>";
+    }});
+    const step = bins.length > 5 && W < 560 ? 3 : 1;
+    bins.forEach(function (b, i) {{
+      if (i % step === 0) svg += '<text x="' + X(i) + '" y="' + (H - 28) + '" text-anchor="middle">' + b + "</text>";
+    }});
+    svg += '<text x="' + left + '" y="' + (H - 6) + '">Thousands of NATO defenders</text>';
+
+    const series = [["poor", "--color-line", 2, "Poor"], ["mid", "--color-ink", 2, "Medium"], ["ideal", "--color-accent", 3.5, "Good"]];
+    const ys = series.map(function (s) {{ return Y(end(curves[s[0]])); }});
+    for (let n = 0; n < 30; n++) for (let j = 1; j < 3; j++) {{
+      const d = 18 - (ys[j] - ys[j - 1]);
+      if (d > 0) {{ ys[j] += d / 2; ys[j - 1] -= d / 2; }}
+    }}
+    series.forEach(function (s, j) {{
+      const vals = curves[s[0]];
+      svg += '<polyline fill="none" stroke="var(' + s[1] + ')" stroke-width="' + s[2] + '" stroke-linejoin="round" points="' +
+        vals.map(function (v, i) {{ return X(i) + "," + Y(v); }}).join(" ") + '"/>';
+      svg += '<text class="end" x="' + (W - right + 8) + '" y="' + (ys[j] + 5) + '" style="fill:var(' + (j === 0 ? "--color-ink-muted" : s[1]) + ')">' + s[3] + "</text>";
+    }});
+    wrap.innerHTML = svg + "</svg>";
 
     document.getElementById("bn-title").textContent = sc.title;
     document.getElementById("bn-sub").textContent = sc.subtitle;
-
-    const W = 640, H = 250, padL = 48, padR = 24, padT = 20, padB = 40;
-    const plotW = W - padL - padR;
-    const plotH = H - padT - padB;
-
-    function xPos(i) {{ return padL + (i / (bins.length - 1)) * plotW; }}
-    function yPos(v) {{ return padT + plotH - (v / 100.0) * plotH; }}
-
-    let svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" height="250" role="img" aria-label="Breakthrough probability by defender troop strength">';
-    [0, 10, 25, 50, 75, 100].forEach(function (yv) {{
-      const gy = yPos(yv);
-      const isThresh = (yv === 10 || yv === 50);
-      svg += '<line x1="' + padL + '" y1="' + gy + '" x2="' + (W - padR) + '" y2="' + gy + '" stroke="' + ink + '" stroke-opacity="' + (isThresh ? "0.42" : "0.1") + '" stroke-dasharray="' + (isThresh ? "5 4" : "2 3") + '"/>';
-      svg += '<text x="' + (padL - 8) + '" y="' + (gy + 4) + '" text-anchor="end" font-size="10.5" font-weight="' + (isThresh ? "700" : "300") + '" fill="' + ink + '" opacity="0.7" font-family="JetBrains Mono, monospace">' + yv + '%</text>';
-    }});
-
-    bins.forEach(function (bk, idx) {{
-      svg += '<text x="' + xPos(idx) + '" y="' + (H - 16) + '" text-anchor="middle" font-size="10.5" fill="' + ink + '" opacity="0.75" font-family="JetBrains Mono, monospace">' + bk + 'k</text>';
-    }});
-    svg += '<text x="' + (padL + plotW / 2) + '" y="' + (H - 2) + '" text-anchor="middle" font-size="10.5" font-weight="700" fill="' + ink + '" opacity="0.75" font-family="JetBrains Mono, monospace">NATO DEFENDERS IN THEATER (THOUSANDS OF TROOPS)</text>';
-
-    const styles = [
-      {{ key: "poor", col: ink, dash: "2 4", width: "1.8", op: "0.6" }},
-      {{ key: "mid", col: ink, dash: "7 5", width: "2.0", op: "0.78" }},
-      {{ key: "ideal", col: accent, dash: "", width: "2.8", op: "1" }}
-    ];
-
-    styles.forEach(function (st) {{
-      const vals = curves[st.key];
-      const pts = vals.map(function (v, idx) {{ return xPos(idx) + "," + yPos(v); }}).join(" ");
-      svg += '<polyline fill="none" stroke="' + st.col + '" stroke-width="' + st.width + '" stroke-opacity="' + st.op + '"' + (st.dash ? ' stroke-dasharray="' + st.dash + '"' : '') + ' points="' + pts + '"/>';
-      vals.forEach(function (v, idx) {{
-        if (st.key === "ideal") {{
-          svg += '<circle cx="' + xPos(idx) + '" cy="' + yPos(v) + '" r="3.8" fill="' + accent + '" stroke="' + bg + '" stroke-width="1.4"/>';
-          if (idx === 0 || idx === vals.length - 1 || idx === Math.floor(vals.length / 2)) {{
-            const anchor = idx === 0 ? "start" : (idx === vals.length - 1 ? "end" : "middle");
-            const lx = idx === 0 ? (xPos(idx) + 6) : (idx === vals.length - 1 ? (xPos(idx) - 4) : xPos(idx));
-            const ly = v > 90 ? (yPos(v) + 14) : (yPos(v) - 8);
-            svg += '<text x="' + lx + '" y="' + ly + '" text-anchor="' + anchor + '" font-size="10" font-weight="700" fill="' + accent + '" font-family="JetBrains Mono, monospace">' + v.toFixed(1) + '%</text>';
-          }}
-        }}
-      }});
-    }});
-
-    svg += "</svg>";
-    wrap.innerHTML = svg;
-
-    const idealStart = curves.ideal[0].toFixed(1);
-    const idealEnd = curves.ideal[curves.ideal.length - 1].toFixed(1);
-    const poorEnd = curves.poor[curves.poor.length - 1].toFixed(1);
-    const depthLabel = depthKey === "all" ? "pooled across all depths (10–30 km)" : ("forward defense depth d = " + depthKey + " km");
-    document.getElementById("bn-readout").innerHTML =
-      "<strong>SIMULATION READOUT (Day " + dayKey + ", " + depthLabel + "):</strong> " +
-      "At <strong>" + bins[0] + "k</strong> NATO defenders with ideal concealment, breakthrough probability is <strong>" + idealStart + "%</strong>; " +
-      "increasing NATO forces to <strong>" + bins[bins.length - 1] + "k</strong> reduces ideal-exposure breakthrough risk to <strong>" + idealEnd + "%</strong> " +
-      "(compared to <strong>" + poorEnd + "%</strong> under poor force exposure <code>fe &gt; 0.365</code>).";
+    document.getElementById("bn-readout").textContent =
+      "After " + state.day + " days" + (state.depth === "all" ? "" : " with positions " + state.depth + " km deep") +
+      ", well-concealed defenders are broken through in " + curves.ideal[0].toFixed(1) + "% of campaigns with about " + bins[0] +
+      ",000 troops and in " + end(curves.ideal).toFixed(1) + "% with about " + end(bins) + ",000. With poor concealment, " +
+      end(bins) + ",000 troops are still broken through in " + end(curves.poor).toFixed(1) + "%.";
   }}
 
-  document.querySelectorAll("[data-bn-sc]").forEach(function (b) {{
+  document.querySelectorAll("[data-bn]").forEach(function (b) {{
+    b.setAttribute("aria-pressed", String(b.classList.contains("active")));
     b.addEventListener("click", function () {{
-      document.querySelectorAll("[data-bn-sc]").forEach(function (x) {{ x.classList.remove("active"); }});
-      b.classList.add("active");
-      scKey = b.getAttribute("data-bn-sc");
-      renderBiddleExplorer();
+      state[b.dataset.bn] = b.dataset.value;
+      document.querySelectorAll('[data-bn="' + b.dataset.bn + '"]').forEach(function (x) {{
+        x.classList.toggle("active", x === b);
+        x.setAttribute("aria-pressed", String(x === b));
+      }});
+      draw();
     }});
   }});
-  document.querySelectorAll("[data-bn-day]").forEach(function (b) {{
-    b.addEventListener("click", function () {{
-      document.querySelectorAll("[data-bn-day]").forEach(function (x) {{ x.classList.remove("active"); }});
-      b.classList.add("active");
-      dayKey = b.getAttribute("data-bn-day");
-      renderBiddleExplorer();
-    }});
+  let width = wrap.clientWidth;
+  window.addEventListener("resize", function () {{
+    if (wrap.clientWidth === width) return;
+    width = wrap.clientWidth;
+    draw();
   }});
-  document.querySelectorAll("[data-bn-depth]").forEach(function (b) {{
-    b.addEventListener("click", function () {{
-      document.querySelectorAll("[data-bn-depth]").forEach(function (x) {{ x.classList.remove("active"); }});
-      b.classList.add("active");
-      depthKey = b.getAttribute("data-bn-depth");
-      renderBiddleExplorer();
-    }});
-  }});
-  const themeToggle = document.querySelector(".quarto-color-scheme-toggle");
-  if (themeToggle) themeToggle.addEventListener("click", function () {{ setTimeout(renderBiddleExplorer, 60); }});
-
-  renderBiddleExplorer();
+  draw();
 }});
 </script>
 ```

@@ -3,30 +3,44 @@
   "datasets": {
     "biddle": {
       "chart_type": "line",
-      "show_all_xticks": true,
       "unit_suffix": "%",
-      "title": "Simulated chance of a Russian breakthrough at the Suwałki Gap, by day of the campaign",
-      "finding": "A simulated Russian force of 120,000 breaks through within 28 days in 55% of all runs, but in only 22% when at least 80,000 well-concealed European NATO troops defend.",
-      "subtitle": "Kofroň & Stauber (2026, European Security 35(1): 23–48) · Biddle (2004) model, 250k draws/scenario · OSF DOI: 10.17605/OSF.IO/BJ5M8",
+      "headline": "In our simulations, 120,000 Russian troops break through the Suwałki Gap within 28 days in 55% of runs. Against at least 80,000 well-concealed European NATO troops, they do in 22%.",
+      "caption": "Chance of a Russian breakthrough by day of the campaign. From <a href=\"https://doi.org/10.1080/09662839.2025.2523031\">“Don’t count on the U.S.”</a>, with Jan Kofroň, <em>European Security</em>, 2026. You can <a href=\"blog/posts/2025-08-10-suwalki-gap-monte-carlo-deterrence/index.html\">try the simulation yourself</a>.",
       "source_file": "pol_invasion_war_simulation_biddle.r",
       "source_url": "https://osf.io/bj5m8/",
       "sha256": "9fa184dcdc1d268e",
       "n_obs": 500000,
-      "years": [
-        "Day 1",
-        "Day 3",
-        "Day 5",
-        "Day 7",
-        "Day 14",
-        "Day 21",
-        "Day 28"
+      "x": [
+        1,
+        3,
+        5,
+        7,
+        14,
+        21,
+        28
       ],
+      "x_ticks": [
+        1,
+        7,
+        14,
+        21,
+        28
+      ],
+      "x_prefix": "Day",
+      "y_ticks": [
+        0,
+        25,
+        50,
+        75,
+        100
+      ],
+      "reference_id": "SC1_ALL",
       "max_y": 100.0,
       "default_id": "SC1_IDEAL_80K",
       "items": [
         {
           "id": "SC1_IDEAL_80K",
-          "label": "120k Russian troops, 80k+ NATO, well concealed",
+          "label": "120,000 Russian troops, 80,000+ NATO, well concealed",
           "values": [
             0.0,
             0.1,
@@ -41,7 +55,7 @@
         },
         {
           "id": "SC1_ALL",
-          "label": "120k Russian troops, all runs",
+          "label": "120,000 Russian troops, all runs",
           "values": [
             0.0,
             1.3,
@@ -56,7 +70,7 @@
         },
         {
           "id": "SC2_LT100",
-          "label": "200k Russian troops, under 100k NATO",
+          "label": "200,000 Russian troops, under 100,000 NATO",
           "values": [
             0.0,
             3.2,
@@ -71,7 +85,7 @@
         },
         {
           "id": "SC2_GT100",
-          "label": "200k Russian troops, 100k+ NATO",
+          "label": "200,000 Russian troops, 100,000+ NATO",
           "values": [
             0.0,
             1.1,
@@ -86,7 +100,7 @@
         },
         {
           "id": "SC2_IDEAL_120K",
-          "label": "200k Russian troops, 120k+ NATO, well concealed",
+          "label": "200,000 Russian troops, 120,000+ NATO, well concealed",
           "values": [
             0.0,
             0.3,
@@ -103,42 +117,55 @@
     },
     "unga": {
       "chart_type": "line",
-      "title": "How far states vote from the United States in the UN General Assembly, 2004–2024",
-      "finding": "Czechia's estimated voting distance from the United States peaked at 4.5 in 2006 and was at its lowest, 1.7, in 2024. Lower values mean closer voting.",
-      "subtitle": "Variable: USA_geodist = |USA − D1| (pscl::ideal 1D Bayesian IRT; 2025 partial session n_rc=32 omitted per ideal_UNGA_251022.R) · OSF DOI: 10.17605/OSF.IO/6J9TS",
+      "headline": "In 2024, Czechia voted closer to the United States in the UN General Assembly than in any other year since 2004.",
+      "caption": "Estimated distance from the US voting position, 2004–2024. Lower means closer.",
       "source_file": "ideal_UNGA_2004_2025.csv",
       "source_url": "https://osf.io/6j9ts/",
       "sha256": "3821e84e574adb83",
       "n_obs": 4238,
-      "years": [
-        "2004",
-        "2005",
-        "2006",
-        "2007",
-        "2008",
-        "2009",
-        "2010",
-        "2011",
-        "2012",
-        "2013",
-        "2014",
-        "2015",
-        "2016",
-        "2017",
-        "2018",
-        "2019",
-        "2020",
-        "2021",
-        "2022",
-        "2023",
-        "2024"
+      "x": [
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024
+      ],
+      "x_ticks": [
+        2004,
+        2008,
+        2012,
+        2016,
+        2020,
+        2024
+      ],
+      "y_ticks": [
+        0,
+        2,
+        4,
+        6
       ],
       "max_y": 6.5,
       "default_id": "CZE",
       "items": [
         {
           "id": "CZE",
-          "label": "Czechia (CZE)",
+          "label": "Czechia",
           "values": [
             3.599,
             4.038,
@@ -167,7 +194,7 @@
         },
         {
           "id": "POL",
-          "label": "Poland (POL)",
+          "label": "Poland",
           "values": [
             3.548,
             4.048,
@@ -196,7 +223,7 @@
         },
         {
           "id": "HUN",
-          "label": "Hungary (HUN)",
+          "label": "Hungary",
           "values": [
             3.55,
             3.992,
@@ -225,7 +252,7 @@
         },
         {
           "id": "SVK",
-          "label": "Slovakia (SVK)",
+          "label": "Slovakia",
           "values": [
             3.612,
             4.162,
@@ -254,7 +281,7 @@
         },
         {
           "id": "GBR",
-          "label": "United Kingdom (GBR)",
+          "label": "United Kingdom",
           "values": [
             2.939,
             3.38,
@@ -283,7 +310,7 @@
         },
         {
           "id": "RUS",
-          "label": "Russia (RUS)",
+          "label": "Russia",
           "values": [
             4.369,
             5.081,
@@ -312,7 +339,7 @@
         },
         {
           "id": "NATO_MED",
-          "label": "NATO Median (excl. USA)",
+          "label": "NATO median, without the US",
           "values": [
             3.594,
             4.016,
@@ -343,9 +370,8 @@
     },
     "glowin": {
       "chart_type": "bar",
-      "title": "Which states appear most in other countries' news, 2018–2021",
-      "finding": "The United States receives 13.8% of the global news visibility of states, compared with 7.2% for Russia. Czechia ranks 40th of 147.",
-      "subtitle": "Variable: Visibility_GlobalShare (%) · Aggregate 2018–2021 across >3.4M articles, >2,200 outlets, 63 languages · OSF DOI: 10.17605/OSF.IO/2X9R3",
+      "headline": "The United States gets 13.8% of the world’s news attention to states. Czechia ranks 40th of 147.",
+      "caption": "Share of global news visibility, 2018–2021, from 3.4 million articles in 63 languages. With Michal Parízek.",
       "source_file": "Global Media Visibility of States Dataset V1 - GLOWIN.csv",
       "source_url": "https://osf.io/2x9r3/",
       "sha256": "9596c7fb5f5ffced",
@@ -356,7 +382,7 @@
       "items": [
         {
           "id": "USA",
-          "label": "United States (USA)",
+          "label": "United States",
           "iso3": "USA",
           "rank": 1,
           "visibility": 25.871,
@@ -365,7 +391,7 @@
         },
         {
           "id": "RUS",
-          "label": "Russia (RUS)",
+          "label": "Russia",
           "iso3": "RUS",
           "rank": 2,
           "visibility": 13.392,
@@ -374,7 +400,7 @@
         },
         {
           "id": "GBR",
-          "label": "United Kingdom (GBR)",
+          "label": "United Kingdom",
           "iso3": "GBR",
           "rank": 3,
           "visibility": 10.253,
@@ -383,7 +409,7 @@
         },
         {
           "id": "FRA",
-          "label": "France (FRA)",
+          "label": "France",
           "iso3": "FRA",
           "rank": 4,
           "visibility": 10.124,
@@ -392,7 +418,7 @@
         },
         {
           "id": "CHN",
-          "label": "China (CHN)",
+          "label": "China",
           "iso3": "CHN",
           "rank": 5,
           "visibility": 9.091,
@@ -401,7 +427,7 @@
         },
         {
           "id": "DEU",
-          "label": "Germany (DEU)",
+          "label": "Germany",
           "iso3": "DEU",
           "rank": 6,
           "visibility": 6.705,
@@ -410,7 +436,7 @@
         },
         {
           "id": "UKR",
-          "label": "Ukraine (UKR)",
+          "label": "Ukraine",
           "iso3": "UKR",
           "rank": 15,
           "visibility": 2.916,
@@ -419,7 +445,7 @@
         },
         {
           "id": "POL",
-          "label": "Poland (POL)",
+          "label": "Poland",
           "iso3": "POL",
           "rank": 33,
           "visibility": 1.278,
@@ -428,7 +454,7 @@
         },
         {
           "id": "CZE",
-          "label": "Czechia (CZE)",
+          "label": "Czechia",
           "iso3": "CZE",
           "rank": 40,
           "visibility": 1.043,
@@ -437,7 +463,7 @@
         },
         {
           "id": "AUT",
-          "label": "Austria (AUT)",
+          "label": "Austria",
           "iso3": "AUT",
           "rank": 43,
           "visibility": 0.974,
@@ -446,7 +472,7 @@
         },
         {
           "id": "HUN",
-          "label": "Hungary (HUN)",
+          "label": "Hungary",
           "iso3": "HUN",
           "rank": 61,
           "visibility": 0.673,
@@ -455,7 +481,7 @@
         },
         {
           "id": "SVK",
-          "label": "Slovakia (SVK)",
+          "label": "Slovakia",
           "iso3": "SVK",
           "rank": 105,
           "visibility": 0.239,
@@ -515,8 +541,8 @@
     ],
     "scenarios": {
       "sc1": {
-        "title": "Scenario 1: Russian Contract Forces Only (R = 120,000; τ_R ~ 1984–1998)",
-        "subtitle": "NATO defenders B ~ Uniform(50,000, 100,000) · τ_B ~ Uniform(1992, 2002) · Theater frontage w_th = 330 km",
+        "title": "Russia attacks with 120,000 contract soldiers",
+        "subtitle": "50,000 to 100,000 NATO defenders on a 330 km front. Russian weapons date from 1984–1998, NATO weapons from 1992–2002.",
         "bin_centers_k": [
           55,
           65,
@@ -817,8 +843,8 @@
         }
       },
       "sc2": {
-        "title": "Scenario 2: Russia Mobilizes Conscripts (R = 200,000; τ_R ~ 1980–1995)",
-        "subtitle": "NATO defenders B ~ Uniform(50,000, 150,000) · τ_B ~ Uniform(1992, 2002) · Theater frontage w_th = 330 km",
+        "title": "Russia attacks with 200,000 soldiers, including conscripts",
+        "subtitle": "50,000 to 150,000 NATO defenders on a 330 km front. Russian weapons date from 1980–1995, NATO weapons from 1992–2002.",
         "bin_centers_k": [
           55,
           65,
