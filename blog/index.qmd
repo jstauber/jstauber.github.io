@@ -1,7 +1,7 @@
 ---
-title: "Research Notes & Insights"
-pagetitle: "Research Notes & Blog"
-description: "Short research briefs, methodological tutorials on NLP & LLMs in political science, and data notes on European security and party politics by Jakub Stauber."
+title: "Notes"
+pagetitle: "Notes"
+description: "Notes by Jakub Stauber on language models and other tools for political research, open data, party politics and European security."
 listing:
   contents: posts
   sort: "date desc"
@@ -15,4 +15,4 @@ page-layout: full
 toc: false
 ---
 
-Short plain-language research summaries, open-data announcements, and methodological notes on **political parties**, **NLP/LLMs in social science**, and **European defense analysis**. Subscribe via [RSS](../blog/index.xml) to follow new posts.
+I write a weekly note on language models and tools for political data analysis, and occasional notes on my own papers and datasets. You can follow them by [RSS](../blog/index.xml).

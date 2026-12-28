@@ -14,7 +14,7 @@ Outputs:
   - references.bib           (clean BibTeX file downloadable by visitors)
   - _generated/publications_list.html (interactive filterable UI fragment)
   - _generated/featured_publications.html (homepage selected publications)
-  - _generated/metrics_bar.html (live scholarly metrics strip)
+  - _generated/publications_summary.html (counts, citations and h-index in one sentence)
   - _generated/scholar_meta.html (Google Scholar Highwire Press + JSON-LD tags)
 """
 
@@ -358,21 +358,13 @@ def build_bibtex(entry: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
-def format_authors_academic(authors: list[str]) -> str:
-    if not authors:
-        return "<strong>Jakub Stauber</strong>"
-    formatted = []
-    for name in authors:
-        esc = html.escape(name)
-        if "stauber" in name.lower():
-            formatted.append(f"<strong>{esc}</strong>")
-        else:
-            formatted.append(esc)
-    if len(formatted) == 1:
-        return formatted[0]
-    if len(formatted) == 2:
-        return f"{formatted[0]} &amp; {formatted[1]}"
-    return ", ".join(formatted[:-1]) + f", &amp; {formatted[-1]}"
+def format_coauthors(authors: list[str]) -> str:
+    """'With X and Y', or an empty string for work by Jakub Stauber alone."""
+    others = [html.escape(a) for a in authors if "stauber" not in a.lower()]
+    if not others:
+        return ""
+    names = others[0] if len(others) == 1 else ", ".join(others[:-1]) + f" and {others[-1]}"
+    return f"With {names}. "
 
 
 def should_skip_duplicate_or_thesis(entry: dict[str, Any]) -> bool:
@@ -576,128 +568,68 @@ def merge_catalog() -> dict[str, Any]:
     return {"summary": summary, "publications": final_list}
 
 
-def render_publication_card(pub: dict[str, Any], idx: int, compact: bool = False) -> str:
+def render_publication(pub: dict[str, Any], idx: int, compact: bool = False) -> str:
     title = html.escape(pub.get("title", ""))
-    authors_html = format_authors_academic(pub.get("authors", []))
     year = pub.get("year") or "Forthcoming"
     venue = html.escape(pub.get("venue") or "")
     vol = html.escape(str(pub.get("volume") or ""))
     issue = html.escape(str(pub.get("issue") or ""))
-    pages = html.escape(str(pub.get("pages") or ""))
+    # Word joiners keep page ranges such as 23–48 on one line
+    pages = html.escape(str(pub.get("pages") or "")).replace("–", "\u2060–\u2060")
     doi = pub.get("doi")
-    cat = pub.get("category", "article")
-    citations = pub.get("cited_by_count", 0)
+    category = pub.get("category", "article")
+    citations = pub.get("cited_by_count") or 0
     tags = pub.get("tags") or []
     abstract = html.escape(pub.get("abstract") or "")
     bibtex = html.escape(pub.get("bibtex") or "")
     cite_key = html.escape(pub.get("cite_key") or f"pub-{idx}")
 
-    vol_issue_str = ""
-    if vol and issue:
-        vol_issue_str = f" {vol}({issue})"
-    elif vol:
-        vol_issue_str = f" {vol}"
+    link = f"https://doi.org/{doi}" if doi else (pub.get("download_url") or pub.get("oa_url") or "")
+    title_html = f'<a href="{html.escape(link)}">{title}</a>' if link else title
+
+    where = f"<em>{venue}</em>" if venue else ""
+    if vol:
+        where += f" {vol}({issue})" if issue else f" {vol}"
     if pages:
-        vol_issue_str += f": {pages}"
+        where += f", {pages}"
+    if compact:
+        where += f", {year}"
+    detail = format_coauthors(pub.get("authors", [])) + where
+    if citations > 1 and not compact:
+        detail += f". Cited {citations} times"
 
-    title_link = f"https://doi.org/{html.escape(doi)}" if doi else (pub.get("download_url") or pub.get("oa_url") or "")
-    title_html = (
-        f'<a href="{html.escape(title_link)}" target="_blank" rel="noopener">{title}</a>'
-        if title_link
-        else title
-    )
-
-    cat_labels = {
-        "article": "Journal Article",
-        "chapter": "Book Chapter",
-        "dataset": "Dataset",
-        "working-paper": "Working Paper",
-    }
-    cat_badge = cat_labels.get(cat, "Publication")
-
-    badges_row_html = ""
-    if not compact:
-        badges_html = [f'<span class="pub-badge pub-badge-type">{cat_badge}</span>']
-        if pub.get("is_oa"):
-            badges_html.append('<span class="pub-badge pub-badge-oa"><i class="bi bi-unlock-fill"></i> Open Access</span>')
-        if pub.get("replication_url"):
-            badges_html.append('<span class="pub-badge pub-badge-rep"><i class="bi bi-database-check"></i> Replication Data</span>')
-        if citations and citations > 0:
-            badges_html.append(f'<span class="pub-badge pub-badge-cite" title="OpenAlex citation count"><i class="bi bi-quote"></i> {citations} citations</span>')
-        for t in tags[:3]:
-            badges_html.append(f'<span class="pub-tag">{html.escape(t)}</span>')
-        badges_row_html = f'<div class="pub-badges">{"".join(badges_html)}</div>'
+    if compact:
+        return f'<article class="pub"><h3>{title_html}</h3><p>{detail}</p></article>'
 
     actions: list[str] = []
-    if doi:
-        actions.append(
-            f'<a class="pub-btn pub-btn-primary" href="https://doi.org/{html.escape(doi)}" target="_blank" rel="noopener">'
-            f'<i class="bi bi-box-arrow-up-right"></i> DOI</a>'
-        )
-    if not compact and pub.get("oa_url") and (not doi or pub.get("oa_url") != f"https://doi.org/{doi}"):
-        actions.append(
-            f'<a class="pub-btn" href="{html.escape(pub["oa_url"])}" target="_blank" rel="noopener">'
-            f'<i class="bi bi-file-earmark-pdf"></i> Full Text</a>'
-        )
-    if not compact and pub.get("replication_url"):
-        actions.append(
-            f'<a class="pub-btn pub-btn-accent" href="{html.escape(pub["replication_url"])}" target="_blank" rel="noopener">'
-            f'<i class="bi bi-code-square"></i> Replication</a>'
-        )
-    if not compact and pub.get("download_url"):
-        actions.append(
-            f'<a class="pub-btn pub-btn-accent" href="{html.escape(pub["download_url"])}" target="_blank" rel="noopener">'
-            f'<i class="bi bi-download"></i> Download Data</a>'
-        )
-
-    if abstract and not compact:
-        actions.append(
-            f'<button type="button" class="pub-btn pub-toggle-btn" data-target="abs-{cite_key}" aria-expanded="false">'
-            f'<i class="bi bi-card-text"></i> Abstract</button>'
-        )
+    drawers: list[str] = []
+    if pub.get("oa_url") and pub["oa_url"] != link:
+        actions.append(f'<a href="{html.escape(pub["oa_url"])}">Full text</a>')
+    if pub.get("replication_url"):
+        actions.append(f'<a href="{html.escape(pub["replication_url"])}">Data and code</a>')
+    if pub.get("download_url") and pub["download_url"] != link:
+        actions.append(f'<a href="{html.escape(pub["download_url"])}">Download data</a>')
+    if abstract:
+        actions.append(f'<button type="button" data-drawer="abs-{cite_key}" aria-expanded="false">Abstract</button>')
+        drawers.append(f'<div id="abs-{cite_key}" class="drawer" hidden><p>{abstract}</p></div>')
     if bibtex:
-        actions.append(
-            f'<button type="button" class="pub-btn pub-toggle-btn" data-target="bib-{cite_key}" aria-expanded="false">'
-            f'<i class="bi bi-braces"></i> BibTeX</button>'
+        actions.append(f'<button type="button" data-drawer="bib-{cite_key}" aria-expanded="false">BibTeX</button>')
+        drawers.append(
+            f'<div id="bib-{cite_key}" class="drawer" hidden><pre id="bib-code-{cite_key}">{bibtex}</pre>'
+            f'<button type="button" class="text-button" data-copy="bib-code-{cite_key}">Copy BibTeX</button></div>'
         )
 
-    drawers = []
-    if abstract and not compact:
-        drawers.append(
-            f'<div id="abs-{cite_key}" class="pub-drawer" hidden>'
-            f'<p class="pub-abstract-text">{abstract}</p>'
-            f'</div>'
-        )
-    if bibtex:
-        drawers.append(
-            f'<div id="bib-{cite_key}" class="pub-drawer" hidden>'
-            f'<div class="pub-bib-header"><span>BibTeX Citation</span>'
-            f'<button type="button" class="pub-copy-bib" data-bib="{cite_key}"><i class="bi bi-clipboard"></i> Copy</button></div>'
-            f'<pre id="bib-code-{cite_key}" class="pub-bib-pre"><code>{bibtex}</code></pre>'
-            f'</div>'
-        )
-
-    search_blob = html.escape(
+    search = html.escape(
         f"{pub.get('title', '')} {' '.join(pub.get('authors', []))} {pub.get('venue', '')} {year} {' '.join(tags)}".lower()
     )
-    has_data = "true" if (pub.get("replication_url") or pub.get("download_url") or cat == "dataset") else "false"
-    is_oa_attr = "true" if pub.get("is_oa") else "false"
-
-    venue_html = f'<span class="pub-venue"><em>{venue}</em>{vol_issue_str}</span>' if venue else ""
+    has_data = "true" if (pub.get("replication_url") or pub.get("download_url") or category == "dataset") else "false"
 
     return f"""
-<article class="pub-card" data-category="{html.escape(cat)}" data-year="{year}" data-oa="{is_oa_attr}" data-replication="{has_data}" data-search="{search_blob}">
-  <div class="pub-year-col">
-    <span class="pub-year-pill">{year}</span>
-  </div>
-  <div class="pub-body-col">
-    <h3 class="pub-title">{title_html}</h3>
-    <div class="pub-authors">{authors_html}</div>
-    {venue_html}
-    {badges_row_html}
-    <div class="pub-actions">{''.join(actions)}</div>
-    {''.join(drawers)}
-  </div>
+<article class="pub" data-type="{html.escape(category)}" data-year="{year}" data-has-data="{has_data}" data-search="{search}">
+  <h3>{title_html}</h3>
+  <p>{detail}</p>
+  <div class="act">{''.join(actions)}</div>
+  {''.join(drawers)}
 </article>
 """.strip()
 
@@ -711,92 +643,61 @@ def generate_html_fragments(catalog: dict[str, Any]) -> None:
     summary = catalog["summary"]
     pubs = catalog["publications"]
 
-    # 1. Metrics bar HTML
-    metrics_html = f"""
-<div class="metrics-strip" aria-label="Academic Impact Metrics">
-  <div class="metric-item">
-    <span class="metric-value">{summary['total_publications']}</span>
-    <span class="metric-label">Publications &amp; Datasets</span>
-  </div>
-  <div class="metric-item">
-    <span class="metric-value">{summary['total_citations']}</span>
-    <span class="metric-label">Citations (OpenAlex)</span>
-  </div>
-  <div class="metric-item">
-    <span class="metric-value">{summary['h_index']}</span>
-    <span class="metric-label">h-index</span>
-  </div>
-  <div class="metric-item">
-    <span class="metric-value">{summary['open_access_count']}</span>
-    <span class="metric-label">Open-Access Outputs</span>
-  </div>
-</div>
-"""
-    (GEN_DIR / "metrics_bar.html").write_text(wrap_raw_html(metrics_html), encoding="utf-8")
+    # 1. Summary line for the publications page
+    first_year = min(p["year"] for p in pubs if p.get("year"))
+    summary_html = (
+        f'<p class="lead">Articles, chapters, datasets and preprints since {first_year}. '
+        f"{summary['total_citations']} citations and an h-index of {summary['h_index']} on OpenAlex.</p>"
+    )
+    (GEN_DIR / "publications_summary.html").write_text(wrap_raw_html(summary_html), encoding="utf-8")
 
-    # 1b. CV bibliometrics row, so the CV never disagrees with the homepage
+    # 1b. CV bibliometrics row, so the CV never disagrees with the publications page
     cv_html = f"""
-<div class="cv-entry">
-  <div class="cv-period">Bibliometrics</div>
-  <div class="cv-org">OpenAlex: h-index <strong>{summary['h_index']}</strong>, <strong>{summary['total_citations']}</strong> citations · Google Scholar: h-index <strong>6</strong>, <strong>117+</strong> citations · Web of Science: h-index <strong>4</strong>, <strong>32+</strong> citations</div>
+<div class="row-item">
+  <div class="when">Citations</div>
+  <div class="about">OpenAlex: {summary['total_citations']} citations, h-index {summary['h_index']}. Google Scholar: 117+ citations, h-index 6. Web of Science: 32+ citations, h-index 4.</div>
 </div>
 """
     (GEN_DIR / "cv_bibliometrics.html").write_text(wrap_raw_html(cv_html), encoding="utf-8")
 
-    # 2. Featured publications for Homepage (top 4 flagship works for uncluttered pacing)
+    # 2. Four featured publications for the homepage
     featured = [p for p in pubs if p.get("featured")][:4]
     if len(featured) < 4:
         featured = pubs[:4]
-    featured_cards = "\n".join(render_publication_card(p, i, compact=True) for i, p in enumerate(featured))
-    featured_html = f"""
-<div class="pub-list featured-pub-list">
-{featured_cards}
-</div>
-"""
-    (GEN_DIR / "featured_publications.html").write_text(wrap_raw_html(featured_html), encoding="utf-8")
+    featured_items = "\n".join(render_publication(p, i, compact=True) for i, p in enumerate(featured))
+    (GEN_DIR / "featured_publications.html").write_text(
+        wrap_raw_html(f'<div class="pub-list">\n{featured_items}\n</div>'), encoding="utf-8"
+    )
 
-    # 3. Full Interactive Publications Page fragment
-    all_cards = "\n".join(render_publication_card(p, i, compact=False) for i, p in enumerate(pubs))
+    # 3. Full publications list, grouped by year
+    groups: dict[Any, list[str]] = {}
+    for i, p in enumerate(pubs):
+        groups.setdefault(p.get("year") or "Forthcoming", []).append(render_publication(p, i))
+    years_html = "\n".join(
+        f'<section class="year"><h2>{year}</h2><div>\n' + "\n".join(items) + "\n</div></section>"
+        for year, items in groups.items()
+    )
+    updated = datetime.strptime(summary["updated_at"], "%Y-%m-%d %H:%M UTC")
     full_pubs_html = f"""
-<div class="pub-analytics-bar">
-  <div class="pub-Controls-header">
-    <span><i class="bi bi-bar-chart-fill"></i> OUTPUTS BY PUBLICATION YEAR (CLICK ANY YEAR TO FILTER)</span>
-    <span>ORCID · OPENALEX · CROSSREF</span>
-  </div>
-  <div id="pub-year-histogram" class="pub-year-bars" aria-label="Publications per year"></div>
+<div id="year-bars" class="year-bars" role="group" aria-label="Filter by year"></div>
+<div class="filter-bar">
+  <input type="search" id="filter-input" placeholder="Search title, co-author or journal" aria-label="Search publications">
+  <span id="filter-count" class="soft" role="status">{len(pubs)} works</span>
+</div>
+<div class="tabs" role="group" aria-label="Filter by type">
+  <button type="button" class="active" data-type-filter="all" aria-pressed="true">All</button>
+  <button type="button" data-type-filter="article" aria-pressed="false">Articles</button>
+  <button type="button" data-type-filter="chapter" aria-pressed="false">Chapters</button>
+  <button type="button" data-type-filter="dataset" aria-pressed="false">Datasets</button>
+  <button type="button" data-type-filter="working-paper" aria-pressed="false">Preprints</button>
+  <button type="button" data-type-filter="data" aria-pressed="false">With open data</button>
 </div>
 
-<div class="pub-controls-panel">
-  <div class="pub-search-row">
-    <div class="pub-search-input-wrap">
-      <i class="bi bi-search"></i>
-      <input type="search" id="pub-search-input" placeholder="Filter by keyword, co-author, journal, or year..." aria-label="Search publications">
-    </div>
-    <a class="pub-btn pub-btn-download-bib" href="references.bib" download="Jakub_Stauber_Publications.bib">
-      <i class="bi bi-download"></i> Download All (.bib)
-    </a>
-  </div>
-  <div class="pub-filter-pills" role="tablist" aria-label="Filter publications by type">
-    <button type="button" class="pub-filter-pill active" data-filter="all">All ({len(pubs)})</button>
-    <button type="button" class="pub-filter-pill" data-filter="article">Journal Articles ({sum(1 for p in pubs if p.get('category') == 'article')})</button>
-    <button type="button" class="pub-filter-pill" data-filter="chapter">Book Chapters ({sum(1 for p in pubs if p.get('category') == 'chapter')})</button>
-    <button type="button" class="pub-filter-pill" data-filter="dataset">Datasets ({sum(1 for p in pubs if p.get('category') == 'dataset')})</button>
-    <button type="button" class="pub-filter-pill" data-filter="working-paper">Preprints ({sum(1 for p in pubs if p.get('category') == 'working-paper')})</button>
-    <button type="button" class="pub-filter-pill" data-filter="replication">Replication &amp; Open Data</button>
-  </div>
-  <div class="pub-sync-status">
-    <span><i class="bi bi-arrow-repeat"></i> Automatically synced via ORCID (<a href="https://orcid.org/{ORCID_ID}" target="_blank" rel="noopener">{ORCID_ID}</a>), CrossRef &amp; OpenAlex · Last verified: {summary['updated_at']}</span>
-    <span id="pub-visible-count">Showing {len(pubs)} of {len(pubs)}</span>
-  </div>
+<div data-filter-list="works">
+{years_html}
 </div>
-
-<div id="pub-catalog-container" class="pub-list">
-{all_cards}
-</div>
-<div id="pub-empty-state" class="pub-empty-state" hidden>
-  <i class="bi bi-journal-x"></i>
-  <p>No publications match your current filter. Try clearing the search box.</p>
-</div>
+<p id="filter-empty" hidden>No publications match. Clear the search or choose All.</p>
+<p class="source">Updated weekly from ORCID, OpenAlex and Crossref, most recently on {updated.day} {updated:%B %Y}. <a href="references.bib" download="Jakub_Stauber_Publications.bib">Download all as BibTeX</a></p>
 """
     (GEN_DIR / "publications_list.html").write_text(wrap_raw_html(full_pubs_html), encoding="utf-8")
 

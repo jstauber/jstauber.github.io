@@ -1,218 +1,100 @@
 ---
 pagetitle: "Assistant Professor of Political Science, Charles University"
-description: "Academic website of Mgr. Jakub Stauber, Ph.D., Assistant Professor at the Institute of Political Studies, Charles University (FSV UK). Research on political parties, quantitative methods, natural language processing (NLP), and European security."
+description: "Jakub Stauber studies political parties and European security with statistics and language models. Assistant professor at the Institute of Political Studies, Charles University, Prague."
 toc: false
 page-layout: full
+listing:
+  id: latest-notes
+  contents: blog/posts
+  sort: "date desc"
+  max-items: 3
+  template: assets/latest-notes.ejs
+  date-format: "D MMMM YYYY"
 ---
 
 ```{=html}
-<div class="editorial-wrap">
-
-  <!-- ASYMMETRIC FLUSH-LEFT EDITORIAL MASTHEAD (PURE ARCHIVAL PAPER) -->
-  <section class="hero-masthead" aria-label="Introduction">
-    <div class="hero-main">
-      <div class="hero-meta-bar">
-        <span class="hero-meta-accent">CHARLES UNIVERSITY · IPS FSV UK</span>
-        <span>/</span>
-        <span>PRAGUE</span>
-      </div>
-
-      <h1 class="hero-name">Jakub Stauber, <span class="degree-light">Ph.D.</span></h1>
-
-      <p class="hero-lead">
-        Assistant Professor at the Institute of Political Studies, Charles University. Researching <strong>political parties &amp; institutionalization</strong>, <strong>quantitative methods &amp; NLP</strong>, and <strong>European defense &amp; security</strong>.
-      </p>
-
-      <div class="hero-actions">
-        <a class="btn-academic btn-academic-primary" href="publications.html">Publications</a>
-        <a class="btn-academic" href="cv.html">Curriculum Vitae</a>
-      </div>
-
-      <p class="hero-prize">
-        <strong>2025 Best Paper Prize</strong>, <a href="https://ecpr.eu/Group/central-east-european-politics" target="_blank" rel="noopener">ECPR Standing Group on Central and East European Politics</a>, with Tomáš Cirhan
-      </p>
+<div class="wrap">
+  <div class="intro">
+    <!-- The portrait comes first: Quarto lifts a leading <h1> out into its own title block. -->
+    <picture class="portrait">
+      <source srcset="assets/profile.webp" type="image/webp">
+      <img class="portrait" src="assets/profile.jpg" alt="Portrait of Jakub Stauber" width="720" height="960" fetchpriority="high">
+    </picture>
+    <h1>Jakub Stauber</h1>
+    <div class="rest">
+      <p class="lead">I study political parties and European security, and I use statistics and language models to do it. I’m an assistant professor at the Institute of Political Studies, Charles University, in Prague.</p>
+      <p class="soft">Tomáš Cirhan and I won the <a href="https://ecpr.eu/Group/central-east-european-politics">2025 Best Paper Prize</a> of the ECPR Standing Group on Central and East European Politics.</p>
     </div>
-
-    <div class="hero-colophon" role="complementary" aria-label="Portrait & Academic Identifiers">
-      <div class="hero-portrait-frame">
-        <div class="hero-portrait-img-wrap">
-          <picture>
-            <source srcset="assets/profile.webp" type="image/webp">
-            <img src="assets/profile.jpg" alt="Mgr. Jakub Stauber, Ph.D. — Assistant Professor of Political Science, Charles University (IPS FSV UK)" class="hero-avatar" width="344" height="458" fetchpriority="high">
-          </picture>
-        </div>
-      </div>
-      <div class="colophon-spec">
-        <div class="colophon-row">
-          <span class="colophon-label">ORCID</span>
-          <a href="https://orcid.org/0000-0002-5548-5178" target="_blank" rel="noopener">0000-0002-5548-5178</a>
-        </div>
-        <div class="colophon-row">
-          <span class="colophon-label">WIKIPEDIA</span>
-          <a href="https://cs.wikipedia.org/wiki/Jakub_Stauber" target="_blank" rel="noopener">cs:Jakub Stauber</a>
-        </div>
-        <div class="colophon-row">
-          <span class="colophon-label">DIRECT</span>
-          <button type="button" class="dossier-copy-email" title="Copy institutional email">COPY EMAIL</button>
-        </div>
-      </div>
-    </div>
-  </section>
-```
-
-{{< include _generated/metrics_bar.html >}}
-
-```{=html}
-  <figure class="studio-plate">
-    <div class="studio-plate-frame">
-      <img src="assets/art/fsv-uk-plate.jpg" alt="Modern brass-lattice facade of the Faculty of Social Sciences, Charles University (FSV UK) Jinonice Campus in Prague bearing the Charles University seal" width="1280" height="520" loading="lazy">
-    </div>
-    <figcaption>
-      <span>PRAGUE · FACULTY OF SOCIAL SCIENCES, CHARLES UNIVERSITY (FSV UK JINONICE)</span>
-      <span>PHOTO: MOJMÍR CHURAVÝ (CC BY-SA 4.0)</span>
-    </figcaption>
-  </figure>
+  </div>
 ```
 
 {{< include _generated/empirical_data_script.html >}}
 
 ```{=html}
-  <!-- SECTION I: SELECTED PUBLICATIONS (REUSES _generated/featured_publications.html) -->
-  <section class="editorial-section" aria-labelledby="sec-selected-pubs">
-    <div class="editorial-section-aside">
-      <span class="editorial-kicker">I · Selected Works</span>
-      <h2 id="sec-selected-pubs" class="editorial-section-title">Selected <em>Publications</em></h2>
-      <p class="editorial-aside-note">
-        The full list includes abstracts, open-access copies and BibTeX.
-      </p>
-      <p style="margin-top:24px;">
-        <a class="btn-academic" href="publications.html">All Publications &rarr;</a>
-      </p>
+  <section class="study" aria-labelledby="chart-headline">
+    <div class="tabs" role="tablist" aria-label="Choose a chart">
+      <button type="button" role="tab" data-chart="biddle">Suwałki Gap</button>
+      <button type="button" role="tab" data-chart="unga">UN voting</button>
+      <button type="button" role="tab" data-chart="glowin">World news</button>
     </div>
+    <h2 id="chart-headline"></h2>
+    <div id="plot"></div>
+    <p id="chart-source" class="source"></p>
+  </section>
 
+  <section class="split">
     <div>
+      <h2>Selected publications</h2>
 ```
 
 {{< include _generated/featured_publications.html >}}
 
 ```{=html}
+      <a class="more" href="publications.html">All publications and data</a>
     </div>
-  </section>
+    <div class="side">
+      <h2>Latest notes</h2>
+```
 
-  <!-- SECTION II: RESEARCH AGENDA (4-COL INDEX + 8-COL NUMBERED LEDGER) -->
-  <section class="editorial-section" aria-labelledby="sec-agenda">
-    <div class="editorial-section-aside">
-      <span class="editorial-kicker">II · Research Agenda</span>
-      <h2 id="sec-agenda" class="editorial-section-title">Three Lines of <em>Inquiry</em></h2>
-      <p class="editorial-aside-note">
-        Grounded in primary party-organization data, panel surveys, multilingual news corpora, and formal simulation models.
-      </p>
-    </div>
+::: {#latest-notes}
+:::
 
-    <div class="editorial-ledger">
-      <article class="ledger-row">
-        <span class="ledger-num">01</span>
-        <div class="ledger-body">
-          <div class="ledger-meta">COMPARATIVE POLITICS</div>
-          <h3>Political Parties, Personalization &amp; Crisis Polarization</h3>
-          <p>Party institutionalization, entrepreneurial party organizations, leader personalization, and panel-survey evidence on partisan polarization during crises.</p>
-        </div>
-        <a class="ledger-link" href="research.html#authlib-syri">Projects &rarr;</a>
-      </article>
-
-      <article class="ledger-row">
-        <span class="ledger-num">02</span>
-        <div class="ledger-body">
-          <div class="ledger-meta">COMPUTATIONAL SOCIAL SCIENCE · CAPS-LAB PRAGUE</div>
-          <h3>NLP, Machine Learning &amp; Global Information Flows</h3>
-          <p>Measuring cross-national media visibility across 147 states (&gt;3.4M articles, 63 languages) using supervised machine learning and Large Language Models, and studying how disruptive actions shape states' soft power (DISSOFT).</p>
-        </div>
-        <a class="ledger-link" href="research.html#caps-lab">Projects &rarr;</a>
-      </article>
-
-      <article class="ledger-row">
-        <span class="ledger-num">03</span>
-        <div class="ledger-body">
-          <div class="ledger-meta">QUANTITATIVE SECURITY · NATO &amp; UNGA</div>
-          <h3>European Defense Spending &amp; Deterrence Modeling</h3>
-          <p>Panel models of European and NATO defense budgets, Monte Carlo simulations of Suwałki Gap deterrence, and Bayesian IRT scaling of UNGA voting alignment.</p>
-        </div>
-        <a class="ledger-link" href="publications.html">Studies &rarr;</a>
-      </article>
-    </div>
-  </section>
-
-  <!-- SECTION III: REPRODUCIBLE EMPIRICAL DATA LAB (CSV -> PYTHON -> JSON -> SVG) -->
-  <section id="empirical-sandbox" class="editorial-section" aria-labelledby="sec-datalab">
-    <div class="editorial-section-aside">
-      <span class="editorial-kicker">III · Open Data</span>
-      <h2 id="sec-datalab" class="editorial-section-title">Explore <em>the Data</em></h2>
-      <p class="editorial-aside-note">
-        Interactive charts from three open datasets, all free to download and reuse.
-      </p>
-      <p style="margin-top:20px;">
-        <a class="btn-academic" href="blog/posts/2025-08-10-suwalki-gap-monte-carlo-deterrence/index.html">Simulation Note &rarr;</a>
-      </p>
-    </div>
-
-    <div class="lab-editorial">
-      <div class="lab-header">
-        <div class="lab-tabs" role="tablist">
-          <button type="button" class="lab-tab-btn active" data-lab="biddle">Suwałki Gap</button>
-          <button type="button" class="lab-tab-btn" data-lab="unga">UN Voting</button>
-          <button type="button" class="lab-tab-btn" data-lab="glowin">News Visibility</button>
-        </div>
-        <h3 id="lab-chart-title">Simulated chance of a Russian breakthrough at the Suwałki Gap, by day of the campaign</h3>
-        <p id="lab-chart-finding" class="lab-finding"></p>
-      </div>
-
-      <div class="lab-grid">
-        <div id="lab-country-controls" class="lab-controls" aria-label="Select country series"></div>
-        <div class="lab-chart-stage">
-          <div id="lab-svg-container"></div>
-          <details class="lab-method">
-            <summary>Method and source</summary>
-            <div id="lab-chart-note"></div>
-          </details>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION IV: PUBLIC APPEARANCES & MEDIA COMMENTARY -->
-  <section class="editorial-section" aria-labelledby="sec-media-home">
-    <div class="editorial-section-aside">
-      <span class="editorial-kicker">IV · Public Presence</span>
-      <h2 id="sec-media-home" class="editorial-section-title">Media &amp; <em>Press</em></h2>
-      <p class="editorial-aside-note">
-        Broadcast interviews (ČT24, Studio 6), podcasts (Podcast 10:35), and commentary (ECPR <em>The Loop</em>).
-      </p>
-      <p style="margin-top:24px;">
-        <a class="btn-academic" href="media.html">All Appearances &rarr;</a>
-      </p>
-    </div>
-
-    <div>
+```{=html}
+      <h2>In the media</h2>
 ```
 
 {{< include _generated/recent_media.html >}}
 
 ```{=html}
+      <a class="more" href="media.html">All appearances</a>
     </div>
   </section>
 
-  <!-- CLOSING CONTACT & INQUIRIES BAR -->
-  <div class="editorial-dispatch-bar">
-    <div>
-      <span class="editorial-kicker">Media &amp; Academic Inquiries</span>
-      <h3>Commentary &amp; Research Collaboration</h3>
-      <p style="margin-bottom:0;">Available in Czech and English for media commentary and academic collaboration on Central European party politics, polarization, and European security.</p>
+  <section>
+    <h2>What I work on</h2>
+    <div class="topics">
+      <div>
+        <h3>Parties and polarization</h3>
+        <p>How new parties become lasting organizations, what happens when they depend on one leader, and how crises such as COVID-19 divide their voters.</p>
+      </div>
+      <div>
+        <h3>News and language models</h3>
+        <p>Which countries the world’s media write about, measured in 3.4 million articles in 63 languages. Next: how disruptive actions change a state’s soft power. <a href="research.html">See the projects</a></p>
+      </div>
+      <div>
+        <h3>Defence and security</h3>
+        <p>What drives military spending in Europe, whether NATO could hold the Suwałki Gap, and how states align in UN votes.</p>
+      </div>
     </div>
-    <div style="display:flex; gap:16px; flex-wrap:wrap;">
-      <a class="btn-academic btn-academic-primary" href="mailto:jakub.stauber@fsv.cuni.cz">jakub.stauber@fsv.cuni.cz</a>
-      <a class="btn-academic" href="blog/index.html">Research Notes</a>
-    </div>
-  </div>
+  </section>
 
+  <figure class="place">
+    <img src="assets/art/fsv-uk-plate.jpg" alt="The Faculty of Social Sciences building in Jinonice, Prague" width="1280" height="520" loading="lazy">
+    <figcaption>Faculty of Social Sciences, Jinonice. Photo: Mojmír Churavý, CC BY-SA 4.0</figcaption>
+  </figure>
+  <section class="reach">
+    <p class="big">Write to me at <a href="mailto:jakub.stauber@fsv.cuni.cz">jakub.stauber@fsv.cuni.cz</a></p>
+    <p>I comment for the media in Czech and English on Czech and Central European politics, polarization and European security.</p>
+  </section>
 </div>
 ```
