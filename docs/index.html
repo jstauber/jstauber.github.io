@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Academic website of Mgr. Jakub Stauber, Ph.D., Assistant Professor at the Institute of Political Studies, Charles University (FSV UK). Research on political parties, quantitative methods, natural language processing (NLP), and European security.">
+<meta name="description" content="Jakub Stauber studies political parties and European security with statistics and language models. Assistant professor at the Institute of Political Studies, Charles University, Prague.">
 
 <title>Assistant Professor of Political Science, Charles University – Jakub Stauber</title>
 <style>
@@ -37,6 +37,8 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
 <link href="./assets/favicon.svg" rel="icon" type="image/svg+xml">
+<script src="site_libs/quarto-listing/list.min.js"></script>
+<script src="site_libs/quarto-listing/quarto-listing.js"></script>
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -79,11 +81,34 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<script>
+
+  window.document.addEventListener("DOMContentLoaded", function (_event) {
+    const listingTargetEl = window.document.querySelector('#listing-latest-notes .list');
+    if (!listingTargetEl) {
+      // No listing discovered, do not attach.
+      return; 
+    }
+
+    const options = {
+      valueNames: ['listing-project','listing-website','listing-format','listing-engines','listing-language','listing-title','listing-description','listing-author','listing-date','listing-image','listing-categories','listing-path','listing-outputHref','listing-date-modified','listing-filename','listing-file-modified','listing-reading-time','listing-word-count','listing-image-alt',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-date-modified-sort'] },{ data: ['listing-file-modified-sort'] },{ data: ['listing-reading-time-sort'] },{ data: ['listing-word-count-sort'] }],
+      
+      searchColumns: ["listing-project","listing-website","listing-format","listing-engines","listing-language","listing-title","listing-description","listing-author","listing-date","listing-image","listing-categories","listing-path","listing-outputHref","listing-date-modified","listing-filename","listing-file-modified","listing-reading-time","listing-word-count","listing-image-alt"],
+    };
+
+    window['quarto-listings'] = window['quarto-listings'] || {};
+    window['quarto-listings']['listing-latest-notes'] = new List('listing-latest-notes', options);
+
+    if (window['quarto-listing-loaded']) {
+      window['quarto-listing-loaded']();
+    }
+  });
+  </script>
 <style>html{ scroll-behavior: smooth; }</style>
 <meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@200;800&amp;family=JetBrains+Mono:wght@300;700&amp;family=Plus+Jakarta+Sans:wght@200;400;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&amp;display=swap" rel="stylesheet">
 <meta name="author" content="Mgr. Jakub Stauber, Ph.D.">
 <meta name="keywords" content="Jakub Stauber, Political Science, Charles University, FSV UK, Political Parties, Quantitative Methods, Natural Language Processing, European Security, GLOWIN, SYRI, AuthLIB, Czech Politics">
 <script type="application/ld+json">
@@ -131,17 +156,46 @@ ul.task-list li input[type="checkbox"] {
 <!-- Umami Cloud Analytics (Hobby Plan — Cookieless, GDPR-Compliant) -->
 <script defer="" src="https://cloud.umami.is/script.js" data-website-id="bc446604-0b1a-4065-b5ef-5770be96f341" data-domains="jakubstauber.com,www.jakubstauber.com,jstauber.github.io" data-exclude-search="true" data-exclude-hash="true"></script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
 
-<link rel="stylesheet" href="assets/editorial-v3.css">
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="assets/site.css">
 <meta property="og:title" content="Assistant Professor of Political Science, Charles University">
-<meta property="og:description" content="Academic website of Mgr. Jakub Stauber, Ph.D., Assistant Professor at the Institute of Political Studies, Charles University (FSV UK). Research on political parties, quantitative methods, natural language processing (NLP), and European security.">
+<meta property="og:description" content="Jakub Stauber studies political parties and European security with statistics and language models. Assistant professor at the Institute of Political Studies, Charles University, Prague.">
 <meta property="og:image" content="https://jakubstauber.com/assets/og-card.png">
 <meta property="og:site_name" content="Jakub Stauber, Ph.D.&nbsp;| Charles University">
 <meta property="og:locale" content="en_US">
 <meta property="og:image:height" content="630">
 <meta property="og:image:width" content="1200">
 <meta name="twitter:title" content="Assistant Professor of Political Science, Charles University">
-<meta name="twitter:description" content="Academic website of Mgr. Jakub Stauber, Ph.D., Assistant Professor at the Institute of Political Studies, Charles University (FSV UK). Research on political parties, quantitative methods, natural language processing (NLP), and European security.">
+<meta name="twitter:description" content="Jakub Stauber studies political parties and European security with statistics and language models. Assistant professor at the Institute of Political Studies, Charles University, Prague.">
 <meta name="twitter:image" content="https://jakubstauber.com/assets/og-card.png">
 <meta name="twitter:creator" content="@jstauber01">
 <meta name="twitter:card" content="summary_large_image">
@@ -324,10 +378,6 @@ ul.task-list li input[type="checkbox"] {
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
-    <a href="./index.html" class="navbar-brand navbar-brand-logo">
-    <img src="./assets/logo-v3.svg" alt="Jakub Stauber Monogram Logo" class="navbar-logo light-content">
-    <img src="./assets/logo-v3.svg" alt="Jakub Stauber Monogram Logo" class="navbar-logo dark-content">
-    </a>
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">Jakub Stauber</span>
     </a>
@@ -336,11 +386,7 @@ ul.task-list li input[type="checkbox"] {
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
-            <ul class="navbar-nav navbar-nav-scroll me-auto">
-  <li class="nav-item">
-    <a class="nav-link active" href="./index.html" aria-current="page"> 
-<span class="menu-text">Home</span></a>
-  </li>  
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item">
     <a class="nav-link" href="./research.html"> 
 <span class="menu-text">Research</span></a>
@@ -390,848 +436,302 @@ ul.task-list li input[type="checkbox"] {
 
 
 
-<div class="editorial-wrap">
-
-  <!-- ASYMMETRIC FLUSH-LEFT EDITORIAL MASTHEAD (PURE ARCHIVAL PAPER) -->
-  <section class="hero-masthead" aria-label="Introduction">
-    <div class="hero-main">
-      <div class="hero-meta-bar">
-        <span class="hero-meta-accent">CHARLES UNIVERSITY · IPS FSV UK</span>
-        <span>/</span>
-        <span>PRAGUE</span>
-      </div>
-
-      <h1 class="hero-name">Jakub Stauber, <span class="degree-light">Ph.D.</span></h1>
-
-      <p class="hero-lead">
-        Assistant Professor at the Institute of Political Studies, Charles University. Researching <strong>political parties &amp; institutionalization</strong>, <strong>quantitative methods &amp; NLP</strong>, and <strong>European defense &amp; security</strong>.
-      </p>
-
-      <div class="hero-actions">
-        <a class="btn-academic btn-academic-primary" href="publications.html">Publications</a>
-        <a class="btn-academic" href="cv.html">Curriculum Vitae</a>
-      </div>
-
-      <p class="hero-prize">
-        <strong>2025 Best Paper Prize</strong>, <a href="https://ecpr.eu/Group/central-east-european-politics" target="_blank" rel="noopener">ECPR Standing Group on Central and East European Politics</a>, with Tomáš Cirhan
-      </p>
+<div class="wrap">
+  <div class="intro">
+    <!-- The portrait comes first: Quarto lifts a leading <h1> out into its own title block. -->
+    <picture class="portrait">
+      <source srcset="assets/profile.webp" type="image/webp">
+      <img class="portrait" src="assets/profile.jpg" alt="Portrait of Jakub Stauber" width="720" height="960" fetchpriority="high">
+    </picture>
+    <h1>Jakub Stauber</h1>
+    <div class="rest">
+      <p class="lead">I study political parties and European security, and I use statistics and language models to do it. I’m an assistant professor at the Institute of Political Studies, Charles University, in Prague.</p>
+      <p class="soft">Tomáš Cirhan and I won the <a href="https://ecpr.eu/Group/central-east-european-politics">2025 Best Paper Prize</a> of the ECPR Standing Group on Central and East European Politics.</p>
     </div>
-
-    <div class="hero-colophon" role="complementary" aria-label="Portrait &amp; Academic Identifiers">
-      <div class="hero-portrait-frame">
-        <div class="hero-portrait-img-wrap">
-          <picture>
-            <source srcset="assets/profile.webp" type="image/webp">
-            <img src="assets/profile.jpg" alt="Mgr. Jakub Stauber, Ph.D. — Assistant Professor of Political Science, Charles University (IPS FSV UK)" class="hero-avatar" width="344" height="458" fetchpriority="high">
-          </picture>
-        </div>
-      </div>
-      <div class="colophon-spec">
-        <div class="colophon-row">
-          <span class="colophon-label">ORCID</span>
-          <a href="https://orcid.org/0000-0002-5548-5178" target="_blank" rel="noopener">0000-0002-5548-5178</a>
-        </div>
-        <div class="colophon-row">
-          <span class="colophon-label">WIKIPEDIA</span>
-          <a href="https://cs.wikipedia.org/wiki/Jakub_Stauber" target="_blank" rel="noopener">cs:Jakub Stauber</a>
-        </div>
-        <div class="colophon-row">
-          <span class="colophon-label">DIRECT</span>
-          <button type="button" class="dossier-copy-email" title="Copy institutional email">COPY EMAIL</button>
-        </div>
-      </div>
-    </div>
-  </section>
-<div class="metrics-strip" aria-label="Academic Impact Metrics">
-  <div class="metric-item">
-    <span class="metric-value">17</span>
-    <span class="metric-label">Publications &amp; Datasets</span>
   </div>
-  <div class="metric-item">
-    <span class="metric-value">121</span>
-    <span class="metric-label">Citations (OpenAlex)</span>
-  </div>
-  <div class="metric-item">
-    <span class="metric-value">6</span>
-    <span class="metric-label">h-index</span>
-  </div>
-  <div class="metric-item">
-    <span class="metric-value">10</span>
-    <span class="metric-label">Open-Access Outputs</span>
-  </div>
-</div>
-  <figure class="studio-plate figure">
-    <div class="studio-plate-frame">
-      <img src="assets/art/fsv-uk-plate.jpg" alt="Modern brass-lattice facade of the Faculty of Social Sciences, Charles University (FSV UK) Jinonice Campus in Prague bearing the Charles University seal" width="1280" height="520" loading="lazy" class="figure-img">
-    </div>
-    <figcaption>
-      <span>PRAGUE · FACULTY OF SOCIAL SCIENCES, CHARLES UNIVERSITY (FSV UK JINONICE)</span>
-      <span>PHOTO: MOJMÍR CHURAVÝ (CC BY-SA 4.0)</span>
-    </figcaption>
-  </figure>
 <script id="empirical-lab-data" type="application/json">
-{"pipeline": "scripts/build_empirical_viz_data.py", "datasets": {"biddle": {"chart_type": "line", "show_all_xticks": true, "unit_suffix": "%", "title": "Simulated chance of a Russian breakthrough at the Suwałki Gap, by day of the campaign", "finding": "A simulated Russian force of 120,000 breaks through within 28 days in 55% of all runs, but in only 22% when at least 80,000 well-concealed European NATO troops defend.", "subtitle": "Kofroň & Stauber (2026, European Security 35(1): 23–48) · Biddle (2004) model, 250k draws/scenario · OSF DOI: 10.17605/OSF.IO/BJ5M8", "source_file": "pol_invasion_war_simulation_biddle.r", "source_url": "https://osf.io/bj5m8/", "sha256": "9fa184dcdc1d268e", "n_obs": 500000, "years": ["Day 1", "Day 3", "Day 5", "Day 7", "Day 14", "Day 21", "Day 28"], "max_y": 100.0, "default_id": "SC1_IDEAL_80K", "items": [{"id": "SC1_IDEAL_80K", "label": "120k Russian troops, 80k+ NATO, well concealed", "values": [0.0, 0.1, 1.8, 4.0, 12.0, 18.3, 21.6], "latest": 21.6, "note": "Scenario 1 (Russia R=120,000 contract forces; European NATO B ≥ 80,000 [~10+ deployed brigades + Polish forces] with ideal concealment fe ≤ 0.235) — Breakthrough probability (G > d): Day 7 = 4.0% → Day 14 = 12.0% → Day 28 = 21.6%."}, {"id": "SC1_ALL", "label": "120k Russian troops, all runs", "values": [0.0, 1.3, 8.0, 16.5, 39.8, 50.8, 55.0], "latest": 55.0, "note": "Scenario 1 pooled across all 250,000 draws (R=120,000, B ~ U[50k, 100k], fe ~ U[0.1, 0.5], d ∈ {10..30} km; reproduces Fig. 1) — Day 7 = 16.5% → Day 14 = 39.8% → Day 21 = 50.8% → Day 28 = 55.0%."}, {"id": "SC2_LT100", "label": "200k Russian troops, under 100k NATO", "values": [0.0, 3.2, 16.4, 32.9, 72.2, 85.5, 89.6], "latest": 89.6, "note": "Scenario 2 (Russia deploys conscripts, R=200,000) when NATO fields < 100,000 troops (reproduces Fig. 4 top panel) — Day 7 = 32.9% → Day 14 = 72.2% → Day 21 = 85.5% → Day 28 = 89.6%."}, {"id": "SC2_GT100", "label": "200k Russian troops, 100k+ NATO", "values": [0.0, 1.1, 7.0, 14.7, 36.3, 47.3, 51.6], "latest": 51.6, "note": "Scenario 2 (R=200,000 with conscripts) when NATO deploys ≥ 100,000 troops (reproduces Fig. 4 bottom panel) — Day 7 = 14.7% → Day 14 = 36.3% → Day 21 = 47.3% → Day 28 = 51.6%."}, {"id": "SC2_IDEAL_120K", "label": "200k Russian troops, 120k+ NATO, well concealed", "values": [0.0, 0.3, 2.6, 5.9, 16.5, 24.0, 27.8], "latest": 27.8, "note": "Scenario 2 (R=200,000 with conscripts) when European NATO deploys ≥ 120,000 troops (~20 brigades alongside Poland) with ideal force concealment (fe ≤ 0.235) — Day 7 = 5.9% → Day 14 = 16.5% → Day 28 = 27.8%."}]}, "unga": {"chart_type": "line", "title": "How far states vote from the United States in the UN General Assembly, 2004–2024", "finding": "Czechia's estimated voting distance from the United States peaked at 4.5 in 2006 and was at its lowest, 1.7, in 2024. Lower values mean closer voting.", "subtitle": "Variable: USA_geodist = |USA − D1| (pscl::ideal 1D Bayesian IRT; 2025 partial session n_rc=32 omitted per ideal_UNGA_251022.R) · OSF DOI: 10.17605/OSF.IO/6J9TS", "source_file": "ideal_UNGA_2004_2025.csv", "source_url": "https://osf.io/6j9ts/", "sha256": "3821e84e574adb83", "n_obs": 4238, "years": ["2004", "2005", "2006", "2007", "2008", "2009", "2010", "2011", "2012", "2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024"], "max_y": 6.5, "default_id": "CZE", "items": [{"id": "CZE", "label": "Czechia (CZE)", "values": [3.599, 4.038, 4.492, 3.386, 3.332, 3.194, 2.076, 2.754, 2.357, 2.376, 2.517, 2.756, 2.58, 3.419, 3.895, 3.672, 3.788, 2.894, 1.878, 2.475, 1.716], "latest": 1.716, "note": "USA_geodist (|USA − D1|) in CSV — 2004: 3.599 (n_rc=73) → 2014: 2.517 (n_rc=80) → 2024: 1.716 (n_rc=95) · 2004–2024 range: 1.716 (2024) to 4.492 (2006) · Partial 2025 (n_rc=32): 3.420."}, {"id": "POL", "label": "Poland (POL)", "values": [3.548, 4.048, 4.493, 3.574, 3.301, 3.114, 2.124, 2.79, 2.479, 2.403, 2.604, 2.741, 2.676, 3.456, 3.907, 3.514, 3.74, 3.066, 2.172, 2.599, 1.985], "latest": 1.985, "note": "USA_geodist (|USA − D1|) in CSV — 2004: 3.548 (n_rc=73) → 2014: 2.604 (n_rc=80) → 2024: 1.985 (n_rc=95) · 2004–2024 range: 1.985 (2024) to 4.493 (2006) · Partial 2025 (n_rc=32): 3.452."}, {"id": "HUN", "label": "Hungary (HUN)", "values": [3.55, 3.992, 4.539, 3.538, 3.407, 3.224, 2.147, 2.802, 2.476, 2.412, 2.546, 2.678, 2.646, 3.444, 3.584, 3.559, 3.269, 2.685, 1.761, 2.466, 1.669], "latest": 1.669, "note": "USA_geodist (|USA − D1|) in CSV — 2004: 3.550 (n_rc=73) → 2014: 2.546 (n_rc=80) → 2024: 1.669 (n_rc=95) · 2004–2024 range: 1.669 (2024) to 4.539 (2006) · Partial 2025 (n_rc=32): 3.482."}, {"id": "SVK", "label": "Slovakia (SVK)", "values": [3.612, 4.162, 4.572, 3.58, 3.45, 3.206, 2.18, 2.776, 2.535, 2.424, 2.583, 2.774, 2.735, 3.541, 4.117, 3.814, 3.858, 3.123, 2.234, 2.795, 2.194], "latest": 2.194, "note": "USA_geodist (|USA − D1|) in CSV — 2004: 3.612 (n_rc=73) → 2014: 2.583 (n_rc=80) → 2024: 2.194 (n_rc=95) · 2004–2024 range: 2.180 (2010) to 4.572 (2006) · Partial 2025 (n_rc=32): 3.330."}, {"id": "GBR", "label": "United Kingdom (GBR)", "values": [2.939, 3.38, 4.119, 3.282, 2.972, 2.834, 1.593, 2.336, 1.945, 2.036, 2.28, 2.246, 2.061, 2.963, 3.729, 3.212, 3.272, 2.571, 1.573, 2.123, 1.397], "latest": 1.397, "note": "USA_geodist (|USA − D1|) in CSV — 2004: 2.939 (n_rc=73) → 2014: 2.280 (n_rc=80) → 2024: 1.397 (n_rc=95) · 2004–2024 range: 1.397 (2024) to 4.119 (2006) · Partial 2025 (n_rc=32): 3.772."}, {"id": "RUS", "label": "Russia (RUS)", "values": [4.369, 5.081, 6.133, 5.112, 5.079, 4.694, 4.088, 4.744, 4.864, 3.439, 4.632, 3.443, 3.418, 4.23, 4.964, 4.509, 5.867, 4.516, 4.833, 5.648, 5.074], "latest": 5.074, "note": "USA_geodist (|USA − D1|) in CSV — 2004: 4.369 (n_rc=73) → 2014: 4.632 (n_rc=80) → 2024: 5.074 (n_rc=95) · 2004–2024 range: 3.418 (2016) to 6.133 (2006) · Partial 2025 (n_rc=32): 7.031."}, {"id": "NATO_MED", "label": "NATO Median (excl. USA)", "values": [3.594, 4.016, 4.531, 3.568, 3.395, 3.256, 2.172, 2.827, 2.541, 2.451, 2.593, 2.823, 2.703, 3.504, 4.115, 3.789, 3.903, 3.182, 2.192, 2.798, 2.195], "latest": 2.195, "note": "Computed annual median of USA_geodist across NATO member states (nato==1, iso3!='USA') in ideal_UNGA_2004_2025.csv — 2004: 3.594 → 2014: 2.593 → 2024: 2.195."}]}, "glowin": {"chart_type": "bar", "title": "Which states appear most in other countries' news, 2018–2021", "finding": "The United States receives 13.8% of the global news visibility of states, compared with 7.2% for Russia. Czechia ranks 40th of 147.", "subtitle": "Variable: Visibility_GlobalShare (%) · Aggregate 2018–2021 across >3.4M articles, >2,200 outlets, 63 languages · OSF DOI: 10.17605/OSF.IO/2X9R3", "source_file": "Global Media Visibility of States Dataset V1 - GLOWIN.csv", "source_url": "https://osf.io/2x9r3/", "sha256": "9596c7fb5f5ffced", "n_obs": 147, "unit": "% global share", "default_id": "CZE", "max_x": 15.0, "items": [{"id": "USA", "label": "United States (USA)", "iso3": "USA", "rank": 1, "visibility": 25.871, "value": 13.849, "note": "Rank #1 of 147 states · Visibility_GlobalShare = 13.849% · Mean Visibility = 25.871 across the other 146 audience states (147-state median share = 0.238%; cross-sectional aggregate 2018–2021)."}, {"id": "RUS", "label": "Russia (RUS)", "iso3": "RUS", "rank": 2, "visibility": 13.392, "value": 7.169, "note": "Rank #2 of 147 states · Visibility_GlobalShare = 7.169% · Mean Visibility = 13.392 across the other 146 audience states (147-state median share = 0.238%; cross-sectional aggregate 2018–2021)."}, {"id": "GBR", "label": "United Kingdom (GBR)", "iso3": "GBR", "rank": 3, "visibility": 10.253, "value": 5.489, "note": "Rank #3 of 147 states · Visibility_GlobalShare = 5.489% · Mean Visibility = 10.253 across the other 146 audience states (147-state median share = 0.238%; cross-sectional aggregate 2018–2021)."}, {"id": "FRA", "label": "France (FRA)", "iso3": "FRA", "rank": 4, "visibility": 10.124, "value": 5.42, "note": "Rank #4 of 147 states · Visibility_GlobalShare = 5.420% · Mean Visibility = 10.124 across the other 146 audience states (147-state median share = 0.238%; cross-sectional aggregate 2018–2021)."}, {"id": "CHN", "label": "China (CHN)", "iso3": "CHN", "rank": 5, "visibility": 9.091, "value": 4.867, "note": "Rank #5 of 147 states · Visibility_GlobalShare = 4.867% · Mean Visibility = 9.091 across the other 146 audience states (147-state median share = 0.238%; cross-sectional aggregate 2018–2021)."}, {"id": "DEU", "label": "Germany (DEU)", "iso3": "DEU", "rank": 6, "visibility": 6.705, "value": 3.589, "note": "Rank #6 of 147 states · Visibility_GlobalShare = 3.589% · Mean Visibility = 6.705 across the other 146 audience states (147-state median share = 0.238%; cross-sectional aggregate 2018–2021)."}, {"id": "UKR", "label": "Ukraine (UKR)", "iso3": "UKR", "rank": 15, "visibility": 2.916, "value": 1.561, "note": "Rank #15 of 147 states · Visibility_GlobalShare = 1.561% · Mean Visibility = 2.916 across the other 146 audience states (147-state median share = 0.238%; cross-sectional aggregate 2018–2021)."}, {"id": "POL", "label": "Poland (POL)", "iso3": "POL", "rank": 33, "visibility": 1.278, "value": 0.684, "note": "Rank #33 of 147 states · Visibility_GlobalShare = 0.684% · Mean Visibility = 1.278 across the other 146 audience states (147-state median share = 0.238%; cross-sectional aggregate 2018–2021)."}, {"id": "CZE", "label": "Czechia (CZE)", "iso3": "CZE", "rank": 40, "visibility": 1.043, "value": 0.558, "note": "Rank #40 of 147 states · Visibility_GlobalShare = 0.558% · Mean Visibility = 1.043 across the other 146 audience states (147-state median share = 0.238%; cross-sectional aggregate 2018–2021)."}, {"id": "AUT", "label": "Austria (AUT)", "iso3": "AUT", "rank": 43, "visibility": 0.974, "value": 0.521, "note": "Rank #43 of 147 states · Visibility_GlobalShare = 0.521% · Mean Visibility = 0.974 across the other 146 audience states (147-state median share = 0.238%; cross-sectional aggregate 2018–2021)."}, {"id": "HUN", "label": "Hungary (HUN)", "iso3": "HUN", "rank": 61, "visibility": 0.673, "value": 0.36, "note": "Rank #61 of 147 states · Visibility_GlobalShare = 0.360% · Mean Visibility = 0.673 across the other 146 audience states (147-state median share = 0.238%; cross-sectional aggregate 2018–2021)."}, {"id": "SVK", "label": "Slovakia (SVK)", "iso3": "SVK", "rank": 105, "visibility": 0.239, "value": 0.128, "note": "Rank #105 of 147 states · Visibility_GlobalShare = 0.128% · Mean Visibility = 0.239 across the other 146 audience states (147-state median share = 0.238%; cross-sectional aggregate 2018–2021)."}]}}}
+{"pipeline": "scripts/build_empirical_viz_data.py", "datasets": {"biddle": {"chart_type": "line", "unit_suffix": "%", "headline": "In our simulations, 120,000 Russian troops break through the Suwałki Gap within 28 days in 55% of runs. Against at least 80,000 well-concealed European NATO troops, they do in 22%.", "caption": "Chance of a Russian breakthrough by day of the campaign. From <a href=\"https://doi.org/10.1080/09662839.2025.2523031\">“Don’t count on the U.S.”</a>, with Jan Kofroň, <em>European Security</em>, 2026. You can <a href=\"blog/posts/2025-08-10-suwalki-gap-monte-carlo-deterrence/index.html\">try the simulation yourself</a>.", "source_file": "pol_invasion_war_simulation_biddle.r", "source_url": "https://osf.io/bj5m8/", "sha256": "9fa184dcdc1d268e", "n_obs": 500000, "x": [1, 3, 5, 7, 14, 21, 28], "x_ticks": [1, 7, 14, 21, 28], "x_prefix": "Day", "y_ticks": [0, 25, 50, 75, 100], "reference_id": "SC1_ALL", "max_y": 100.0, "default_id": "SC1_IDEAL_80K", "items": [{"id": "SC1_IDEAL_80K", "label": "120,000 Russian troops, 80,000+ NATO, well concealed", "values": [0.0, 0.1, 1.8, 4.0, 12.0, 18.3, 21.6], "latest": 21.6, "note": "Scenario 1 (Russia R=120,000 contract forces; European NATO B ≥ 80,000 [~10+ deployed brigades + Polish forces] with ideal concealment fe ≤ 0.235) — Breakthrough probability (G > d): Day 7 = 4.0% → Day 14 = 12.0% → Day 28 = 21.6%."}, {"id": "SC1_ALL", "label": "120,000 Russian troops, all runs", "values": [0.0, 1.3, 8.0, 16.5, 39.8, 50.8, 55.0], "latest": 55.0, "note": "Scenario 1 pooled across all 250,000 draws (R=120,000, B ~ U[50k, 100k], fe ~ U[0.1, 0.5], d ∈ {10..30} km; reproduces Fig. 1) — Day 7 = 16.5% → Day 14 = 39.8% → Day 21 = 50.8% → Day 28 = 55.0%."}, {"id": "SC2_LT100", "label": "200,000 Russian troops, under 100,000 NATO", "values": [0.0, 3.2, 16.4, 32.9, 72.2, 85.5, 89.6], "latest": 89.6, "note": "Scenario 2 (Russia deploys conscripts, R=200,000) when NATO fields < 100,000 troops (reproduces Fig. 4 top panel) — Day 7 = 32.9% → Day 14 = 72.2% → Day 21 = 85.5% → Day 28 = 89.6%."}, {"id": "SC2_GT100", "label": "200,000 Russian troops, 100,000+ NATO", "values": [0.0, 1.1, 7.0, 14.7, 36.3, 47.3, 51.6], "latest": 51.6, "note": "Scenario 2 (R=200,000 with conscripts) when NATO deploys ≥ 100,000 troops (reproduces Fig. 4 bottom panel) — Day 7 = 14.7% → Day 14 = 36.3% → Day 21 = 47.3% → Day 28 = 51.6%."}, {"id": "SC2_IDEAL_120K", "label": "200,000 Russian troops, 120,000+ NATO, well concealed", "values": [0.0, 0.3, 2.6, 5.9, 16.5, 24.0, 27.8], "latest": 27.8, "note": "Scenario 2 (R=200,000 with conscripts) when European NATO deploys ≥ 120,000 troops (~20 brigades alongside Poland) with ideal force concealment (fe ≤ 0.235) — Day 7 = 5.9% → Day 14 = 16.5% → Day 28 = 27.8%."}]}, "unga": {"chart_type": "line", "headline": "In 2024, Czechia voted closer to the United States in the UN General Assembly than in any other year since 2004.", "caption": "Estimated distance from the US voting position, 2004–2024. Lower means closer.", "source_file": "ideal_UNGA_2004_2025.csv", "source_url": "https://osf.io/6j9ts/", "sha256": "3821e84e574adb83", "n_obs": 4238, "x": [2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024], "x_ticks": [2004, 2008, 2012, 2016, 2020, 2024], "y_ticks": [0, 2, 4, 6], "max_y": 6.5, "default_id": "CZE", "items": [{"id": "CZE", "label": "Czechia", "values": [3.599, 4.038, 4.492, 3.386, 3.332, 3.194, 2.076, 2.754, 2.357, 2.376, 2.517, 2.756, 2.58, 3.419, 3.895, 3.672, 3.788, 2.894, 1.878, 2.475, 1.716], "latest": 1.716, "note": "USA_geodist (|USA − D1|) in CSV — 2004: 3.599 (n_rc=73) → 2014: 2.517 (n_rc=80) → 2024: 1.716 (n_rc=95) · 2004–2024 range: 1.716 (2024) to 4.492 (2006) · Partial 2025 (n_rc=32): 3.420."}, {"id": "POL", "label": "Poland", "values": [3.548, 4.048, 4.493, 3.574, 3.301, 3.114, 2.124, 2.79, 2.479, 2.403, 2.604, 2.741, 2.676, 3.456, 3.907, 3.514, 3.74, 3.066, 2.172, 2.599, 1.985], "latest": 1.985, "note": "USA_geodist (|USA − D1|) in CSV — 2004: 3.548 (n_rc=73) → 2014: 2.604 (n_rc=80) → 2024: 1.985 (n_rc=95) · 2004–2024 range: 1.985 (2024) to 4.493 (2006) · Partial 2025 (n_rc=32): 3.452."}, {"id": "HUN", "label": "Hungary", "values": [3.55, 3.992, 4.539, 3.538, 3.407, 3.224, 2.147, 2.802, 2.476, 2.412, 2.546, 2.678, 2.646, 3.444, 3.584, 3.559, 3.269, 2.685, 1.761, 2.466, 1.669], "latest": 1.669, "note": "USA_geodist (|USA − D1|) in CSV — 2004: 3.550 (n_rc=73) → 2014: 2.546 (n_rc=80) → 2024: 1.669 (n_rc=95) · 2004–2024 range: 1.669 (2024) to 4.539 (2006) · Partial 2025 (n_rc=32): 3.482."}, {"id": "SVK", "label": "Slovakia", "values": [3.612, 4.162, 4.572, 3.58, 3.45, 3.206, 2.18, 2.776, 2.535, 2.424, 2.583, 2.774, 2.735, 3.541, 4.117, 3.814, 3.858, 3.123, 2.234, 2.795, 2.194], "latest": 2.194, "note": "USA_geodist (|USA − D1|) in CSV — 2004: 3.612 (n_rc=73) → 2014: 2.583 (n_rc=80) → 2024: 2.194 (n_rc=95) · 2004–2024 range: 2.180 (2010) to 4.572 (2006) · Partial 2025 (n_rc=32): 3.330."}, {"id": "GBR", "label": "United Kingdom", "values": [2.939, 3.38, 4.119, 3.282, 2.972, 2.834, 1.593, 2.336, 1.945, 2.036, 2.28, 2.246, 2.061, 2.963, 3.729, 3.212, 3.272, 2.571, 1.573, 2.123, 1.397], "latest": 1.397, "note": "USA_geodist (|USA − D1|) in CSV — 2004: 2.939 (n_rc=73) → 2014: 2.280 (n_rc=80) → 2024: 1.397 (n_rc=95) · 2004–2024 range: 1.397 (2024) to 4.119 (2006) · Partial 2025 (n_rc=32): 3.772."}, {"id": "RUS", "label": "Russia", "values": [4.369, 5.081, 6.133, 5.112, 5.079, 4.694, 4.088, 4.744, 4.864, 3.439, 4.632, 3.443, 3.418, 4.23, 4.964, 4.509, 5.867, 4.516, 4.833, 5.648, 5.074], "latest": 5.074, "note": "USA_geodist (|USA − D1|) in CSV — 2004: 4.369 (n_rc=73) → 2014: 4.632 (n_rc=80) → 2024: 5.074 (n_rc=95) · 2004–2024 range: 3.418 (2016) to 6.133 (2006) · Partial 2025 (n_rc=32): 7.031."}, {"id": "NATO_MED", "label": "NATO median, without the US", "values": [3.594, 4.016, 4.531, 3.568, 3.395, 3.256, 2.172, 2.827, 2.541, 2.451, 2.593, 2.823, 2.703, 3.504, 4.115, 3.789, 3.903, 3.182, 2.192, 2.798, 2.195], "latest": 2.195, "note": "Computed annual median of USA_geodist across NATO member states (nato==1, iso3!='USA') in ideal_UNGA_2004_2025.csv — 2004: 3.594 → 2014: 2.593 → 2024: 2.195."}]}, "glowin": {"chart_type": "bar", "headline": "The United States gets 13.8% of the world’s news attention to states. Czechia ranks 40th of 147.", "caption": "Share of global news visibility, 2018–2021, from 3.4 million articles in 63 languages. With Michal Parízek.", "source_file": "Global Media Visibility of States Dataset V1 - GLOWIN.csv", "source_url": "https://osf.io/2x9r3/", "sha256": "9596c7fb5f5ffced", "n_obs": 147, "unit": "% global share", "default_id": "CZE", "max_x": 15.0, "items": [{"id": "USA", "label": "United States", "iso3": "USA", "rank": 1, "visibility": 25.871, "value": 13.849, "note": "Rank #1 of 147 states · Visibility_GlobalShare = 13.849% · Mean Visibility = 25.871 across the other 146 audience states (147-state median share = 0.238%; cross-sectional aggregate 2018–2021)."}, {"id": "RUS", "label": "Russia", "iso3": "RUS", "rank": 2, "visibility": 13.392, "value": 7.169, "note": "Rank #2 of 147 states · Visibility_GlobalShare = 7.169% · Mean Visibility = 13.392 across the other 146 audience states (147-state median share = 0.238%; cross-sectional aggregate 2018–2021)."}, {"id": "GBR", "label": "United Kingdom", "iso3": "GBR", "rank": 3, "visibility": 10.253, "value": 5.489, "note": "Rank #3 of 147 states · Visibility_GlobalShare = 5.489% · Mean Visibility = 10.253 across the other 146 audience states (147-state median share = 0.238%; cross-sectional aggregate 2018–2021)."}, {"id": "FRA", "label": "France", "iso3": "FRA", "rank": 4, "visibility": 10.124, "value": 5.42, "note": "Rank #4 of 147 states · Visibility_GlobalShare = 5.420% · Mean Visibility = 10.124 across the other 146 audience states (147-state median share = 0.238%; cross-sectional aggregate 2018–2021)."}, {"id": "CHN", "label": "China", "iso3": "CHN", "rank": 5, "visibility": 9.091, "value": 4.867, "note": "Rank #5 of 147 states · Visibility_GlobalShare = 4.867% · Mean Visibility = 9.091 across the other 146 audience states (147-state median share = 0.238%; cross-sectional aggregate 2018–2021)."}, {"id": "DEU", "label": "Germany", "iso3": "DEU", "rank": 6, "visibility": 6.705, "value": 3.589, "note": "Rank #6 of 147 states · Visibility_GlobalShare = 3.589% · Mean Visibility = 6.705 across the other 146 audience states (147-state median share = 0.238%; cross-sectional aggregate 2018–2021)."}, {"id": "UKR", "label": "Ukraine", "iso3": "UKR", "rank": 15, "visibility": 2.916, "value": 1.561, "note": "Rank #15 of 147 states · Visibility_GlobalShare = 1.561% · Mean Visibility = 2.916 across the other 146 audience states (147-state median share = 0.238%; cross-sectional aggregate 2018–2021)."}, {"id": "POL", "label": "Poland", "iso3": "POL", "rank": 33, "visibility": 1.278, "value": 0.684, "note": "Rank #33 of 147 states · Visibility_GlobalShare = 0.684% · Mean Visibility = 1.278 across the other 146 audience states (147-state median share = 0.238%; cross-sectional aggregate 2018–2021)."}, {"id": "CZE", "label": "Czechia", "iso3": "CZE", "rank": 40, "visibility": 1.043, "value": 0.558, "note": "Rank #40 of 147 states · Visibility_GlobalShare = 0.558% · Mean Visibility = 1.043 across the other 146 audience states (147-state median share = 0.238%; cross-sectional aggregate 2018–2021)."}, {"id": "AUT", "label": "Austria", "iso3": "AUT", "rank": 43, "visibility": 0.974, "value": 0.521, "note": "Rank #43 of 147 states · Visibility_GlobalShare = 0.521% · Mean Visibility = 0.974 across the other 146 audience states (147-state median share = 0.238%; cross-sectional aggregate 2018–2021)."}, {"id": "HUN", "label": "Hungary", "iso3": "HUN", "rank": 61, "visibility": 0.673, "value": 0.36, "note": "Rank #61 of 147 states · Visibility_GlobalShare = 0.360% · Mean Visibility = 0.673 across the other 146 audience states (147-state median share = 0.238%; cross-sectional aggregate 2018–2021)."}, {"id": "SVK", "label": "Slovakia", "iso3": "SVK", "rank": 105, "visibility": 0.239, "value": 0.128, "note": "Rank #105 of 147 states · Visibility_GlobalShare = 0.128% · Mean Visibility = 0.239 across the other 146 audience states (147-state median share = 0.238%; cross-sectional aggregate 2018–2021)."}]}}}
 </script>
-  <!-- SECTION I: SELECTED PUBLICATIONS (REUSES _generated/featured_publications.html) -->
-  <section class="editorial-section" aria-labelledby="sec-selected-pubs">
-    <div class="editorial-section-aside">
-      <span class="editorial-kicker">I · Selected Works</span>
-      <h2 id="sec-selected-pubs" class="editorial-section-title anchored">Selected <em>Publications</em></h2>
-      <p class="editorial-aside-note">
-        The full list includes abstracts, open-access copies and BibTeX.
-      </p>
-      <p style="margin-top:24px;">
-        <a class="btn-academic" href="publications.html">All Publications →</a>
-      </p>
+  <section class="study" aria-labelledby="chart-headline">
+    <div class="tabs" role="tablist" aria-label="Choose a chart">
+      <button type="button" role="tab" data-chart="biddle">Suwałki Gap</button>
+      <button type="button" role="tab" data-chart="unga">UN voting</button>
+      <button type="button" role="tab" data-chart="glowin">World news</button>
     </div>
+    <h2 id="chart-headline" class="anchored"></h2>
+    <div id="plot"></div>
+    <p id="chart-source" class="source"></p>
+  </section>
 
+  <section class="split">
     <div>
-<div class="pub-list featured-pub-list">
-<article class="pub-card" data-category="article" data-year="2026" data-oa="true" data-replication="true" data-search="don’t count on the u.s.: can russia achieve a rapid breakthrough in central europe? jan kofroň jakub stauber european security 2026 european security nato &amp; defense central europe">
-  <div class="pub-year-col">
-    <span class="pub-year-pill">2026</span>
-  </div>
-  <div class="pub-body-col">
-    <h3 class="pub-title anchored"><a href="https://doi.org/10.1080/09662839.2025.2523031" target="_blank" rel="noopener">Don’t count on the U.S.: can Russia achieve a rapid breakthrough in central Europe?</a></h3>
-    <div class="pub-authors">Jan Kofroň &amp; <strong>Jakub Stauber</strong></div>
-    <span class="pub-venue"><em>European Security</em> 35(1): 23–48</span>
-    
-    <div class="pub-actions"><a class="pub-btn pub-btn-primary" href="https://doi.org/10.1080/09662839.2025.2523031" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i> DOI</a><button type="button" class="pub-btn pub-toggle-btn" data-target="bib-kofro2026dont" aria-expanded="false"><i class="bi bi-braces"></i> BibTeX</button></div>
-    <div id="bib-kofro2026dont" class="pub-drawer" hidden=""><div class="pub-bib-header"><span>BibTeX Citation</span><button type="button" class="pub-copy-bib" data-bib="kofro2026dont"><i class="bi bi-clipboard"></i> Copy</button></div><pre id="bib-code-kofro2026dont" class="pub-bib-pre"><code>@article{kofro2026dont,
-  author = {Jan Kofroň and Jakub Stauber},
-  title = {Don’t count on the U.S.: can Russia achieve a rapid breakthrough in central Europe?},
-  year = {2026},
-  journal = {European Security},
-  volume = {35},
-  number = {1},
-  pages = {23--48},
-  doi = {10.1080/09662839.2025.2523031},
-  url = {https://doi.org/10.1080/09662839.2025.2523031},
-}</code></pre></div>
-  </div>
-</article>
-<article class="pub-card" data-category="article" data-year="2026" data-oa="true" data-replication="false" data-search="party preferences as a polarizing factor during the covid-19 crisis? the evidence from panel survey tomáš cirhan jakub stauber political studies review 2026 political parties polarization panel survey">
-  <div class="pub-year-col">
-    <span class="pub-year-pill">2026</span>
-  </div>
-  <div class="pub-body-col">
-    <h3 class="pub-title anchored"><a href="https://doi.org/10.1177/14789299251410829" target="_blank" rel="noopener">Party Preferences as a Polarizing Factor During the COVID-19 crisis? The Evidence From Panel Survey</a></h3>
-    <div class="pub-authors">Tomáš Cirhan &amp; <strong>Jakub Stauber</strong></div>
-    <span class="pub-venue"><em>Political Studies Review</em> 24(4): 663–684</span>
-    
-    <div class="pub-actions"><a class="pub-btn pub-btn-primary" href="https://doi.org/10.1177/14789299251410829" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i> DOI</a><button type="button" class="pub-btn pub-toggle-btn" data-target="bib-cirhan2026party" aria-expanded="false"><i class="bi bi-braces"></i> BibTeX</button></div>
-    <div id="bib-cirhan2026party" class="pub-drawer" hidden=""><div class="pub-bib-header"><span>BibTeX Citation</span><button type="button" class="pub-copy-bib" data-bib="cirhan2026party"><i class="bi bi-clipboard"></i> Copy</button></div><pre id="bib-code-cirhan2026party" class="pub-bib-pre"><code>@article{cirhan2026party,
-  author = {Tomáš Cirhan and Jakub Stauber},
-  title = {Party Preferences as a Polarizing Factor During the COVID-19 crisis? The Evidence From Panel Survey},
-  year = {2026},
-  journal = {Political Studies Review},
-  volume = {24},
-  number = {4},
-  pages = {663--684},
-  doi = {10.1177/14789299251410829},
-  url = {https://doi.org/10.1177/14789299251410829},
-}</code></pre></div>
-  </div>
-</article>
-<article class="pub-card" data-category="dataset" data-year="2026" data-oa="true" data-replication="true" data-search="united nations general assembly voting alignment with the united states, 2004-2025 jakub stauber open science framework (osf) 2026 unga voting foreign policy open data">
-  <div class="pub-year-col">
-    <span class="pub-year-pill">2026</span>
-  </div>
-  <div class="pub-body-col">
-    <h3 class="pub-title anchored"><a href="https://doi.org/10.17605/osf.io/6j9ts" target="_blank" rel="noopener">United Nations General Assembly Voting Alignment with the United States, 2004-2025</a></h3>
-    <div class="pub-authors"><strong>Jakub Stauber</strong></div>
-    <span class="pub-venue"><em>Open Science Framework (OSF)</em></span>
-    
-    <div class="pub-actions"><a class="pub-btn pub-btn-primary" href="https://doi.org/10.17605/osf.io/6j9ts" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i> DOI</a><button type="button" class="pub-btn pub-toggle-btn" data-target="bib-stauber2026united" aria-expanded="false"><i class="bi bi-braces"></i> BibTeX</button></div>
-    <div id="bib-stauber2026united" class="pub-drawer" hidden=""><div class="pub-bib-header"><span>BibTeX Citation</span><button type="button" class="pub-copy-bib" data-bib="stauber2026united"><i class="bi bi-clipboard"></i> Copy</button></div><pre id="bib-code-stauber2026united" class="pub-bib-pre"><code>@misc{stauber2026united,
-  author = {Jakub Stauber},
-  title = {United Nations General Assembly Voting Alignment with the United States, 2004-2025},
-  year = {2026},
-  howpublished = {Open Science Framework (OSF)},
-  doi = {10.17605/osf.io/6j9ts},
-  url = {https://doi.org/10.17605/osf.io/6j9ts},
-}</code></pre></div>
-  </div>
-</article>
-<article class="pub-card" data-category="article" data-year="2024" data-oa="false" data-replication="true" data-search="spending on personnel or equipment: panel analysis of military expenditures in the nato countries 2005–2019 jan kofroň jakub stauber european security 2024 nato &amp; defense panel analysis quantitative methods">
-  <div class="pub-year-col">
-    <span class="pub-year-pill">2024</span>
-  </div>
-  <div class="pub-body-col">
-    <h3 class="pub-title anchored"><a href="https://doi.org/10.1080/09662839.2023.2293075" target="_blank" rel="noopener">Spending on personnel or equipment: panel analysis of military expenditures in the NATO countries 2005–2019</a></h3>
-    <div class="pub-authors">Jan Kofroň &amp; <strong>Jakub Stauber</strong></div>
-    <span class="pub-venue"><em>European Security</em> 33(4): 665–689</span>
-    
-    <div class="pub-actions"><a class="pub-btn pub-btn-primary" href="https://doi.org/10.1080/09662839.2023.2293075" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i> DOI</a><button type="button" class="pub-btn pub-toggle-btn" data-target="bib-kofro2024spending" aria-expanded="false"><i class="bi bi-braces"></i> BibTeX</button></div>
-    <div id="bib-kofro2024spending" class="pub-drawer" hidden=""><div class="pub-bib-header"><span>BibTeX Citation</span><button type="button" class="pub-copy-bib" data-bib="kofro2024spending"><i class="bi bi-clipboard"></i> Copy</button></div><pre id="bib-code-kofro2024spending" class="pub-bib-pre"><code>@article{kofro2024spending,
-  author = {Jan Kofroň and Jakub Stauber},
-  title = {Spending on personnel or equipment: panel analysis of military expenditures in the NATO countries 2005–2019},
-  year = {2024},
-  journal = {European Security},
-  volume = {33},
-  number = {4},
-  pages = {665--689},
-  doi = {10.1080/09662839.2023.2293075},
-  url = {https://doi.org/10.1080/09662839.2023.2293075},
-}</code></pre></div>
-  </div>
-</article>
+      <h2 class="anchored">Selected publications</h2>
+<div class="pub-list">
+<article class="pub"><h3 class="anchored"><a href="https://doi.org/10.1080/09662839.2025.2523031">Don’t count on the U.S.: can Russia achieve a rapid breakthrough in central Europe?</a></h3><p>With Jan Kofroň. <em>European Security</em> 35(1), 23⁠–⁠48, 2026</p></article>
+<article class="pub"><h3 class="anchored"><a href="https://doi.org/10.1177/14789299251410829">Party Preferences as a Polarizing Factor During the COVID-19 crisis? The Evidence From Panel Survey</a></h3><p>With Tomáš Cirhan. <em>Political Studies Review</em> 24(4), 663⁠–⁠684, 2026</p></article>
+<article class="pub"><h3 class="anchored"><a href="https://doi.org/10.17605/osf.io/6j9ts">United Nations General Assembly Voting Alignment with the United States, 2004-2025</a></h3><p><em>Open Science Framework (OSF)</em>, 2026</p></article>
+<article class="pub"><h3 class="anchored"><a href="https://doi.org/10.1080/09662839.2023.2293075">Spending on personnel or equipment: panel analysis of military expenditures in the NATO countries 2005–2019</a></h3><p>With Jan Kofroň. <em>European Security</em> 33(4), 665⁠–⁠689, 2024</p></article>
 </div>
+      <a class="more" href="publications.html">All publications and data</a>
+    </div>
+    <div class="side">
+      <h2 class="anchored">Latest notes</h2>
+<div id="listing-latest-notes" class="quarto-listing quarto-listing-container-custom">
+<ul class="list">
+
+<li data-index="0" data-categories="V2Vla2x5JTJDSm91cm5hbHMlMkNMTE1zJTJDVGV4dCUyMEFubm90YXRpb24=" data-listing-date-sort="1798329600000" data-listing-file-modified-sort="1798450836967" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="11" data-listing-word-count-sort="2088"><a href="./blog/posts/2026-12-27-weekly-journals-prompt-stability/index.html">Is Your Prompt Part of Your Finding? New LLM Papers in the Journals</a><small>27 December 2026</small></li>
+
+<li data-index="1" data-categories="UG9saXRpY2FsJTIwUGFydGllcyUyQ1BvbGFyaXphdGlvbiUyQ1BhbmVsJTIwU3VydmV5JTJDQ3plY2hpYSUyQ1NZUkk=" data-listing-date-sort="1793491200000" data-listing-file-modified-sort="1798450836966" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="534"><a href="./blog/posts/2026-11-15-covid-polarization-party-preferences/index.html">Party Preferences and Crisis Polarization: Evidence from the Czech COVID-19 Panel Survey</a><small>1 November 2026</small></li>
+
+<li data-index="2" data-categories="T3BlbiUyMERhdGElMkNOTFAlMkNJbnRlcm5hdGlvbmFsJTIwUmVsYXRpb25zJTJDUg==" data-listing-date-sort="1786320000000" data-listing-file-modified-sort="1798450836966" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="429"><a href="./blog/posts/2026-08-10-open-datasets-glowin-unga/index.html">Open Datasets on Global News Visibility (GLOWIN) and UN General Assembly Voting Alignment (2004–2025)</a><small>10 August 2026</small></li>
+
+</ul>
+<div class="listing-no-matching d-none">No matching items</div>
+</div>
+      <h2 class="anchored">In the media</h2>
+<ul class="list media-list">
+<li><a href="https://www.ceskatelevize.cz/porady/1096902795-studio-6/226411010101222/cast/1227275/">Závěry jednání vlády a koaliční rady</a><small>Česká televize, Studio 6, 22 December 2026</small></li>
+<li><a href="https://www.ceskatelevize.cz/porady/1096902795-studio-6/226411010101027/cast/1216333/">Koalice podpořila zrušení poplatků za ČT a ČRo; Debata o financování veřejnoprávních médií</a><small>Česká televize, Studio 6, 27 October 2026</small></li>
+<li><a href="https://ct24.ceskatelevize.cz/clanek/domaci/vyroky-o-zaujatych-soudech-podryvaji-duveru-v-justici-varuje-pavel-375804">Výroky o zaujatých soudech podrývají důvěru v justici, varuje Pavel</a><small>ČT24 (Česká televize), 21 July 2026</small></li>
+</ul>
+      <a class="more" href="media.html">All appearances</a>
     </div>
   </section>
 
-  <!-- SECTION II: RESEARCH AGENDA (4-COL INDEX + 8-COL NUMBERED LEDGER) -->
-  <section class="editorial-section" aria-labelledby="sec-agenda">
-    <div class="editorial-section-aside">
-      <span class="editorial-kicker">II · Research Agenda</span>
-      <h2 id="sec-agenda" class="editorial-section-title anchored">Three Lines of <em>Inquiry</em></h2>
-      <p class="editorial-aside-note">
-        Grounded in primary party-organization data, panel surveys, multilingual news corpora, and formal simulation models.
-      </p>
-    </div>
-
-    <div class="editorial-ledger">
-      <article class="ledger-row">
-        <span class="ledger-num">01</span>
-        <div class="ledger-body">
-          <div class="ledger-meta">COMPARATIVE POLITICS</div>
-          <h3 class="anchored">Political Parties, Personalization &amp; Crisis Polarization</h3>
-          <p>Party institutionalization, entrepreneurial party organizations, leader personalization, and panel-survey evidence on partisan polarization during crises.</p>
-        </div>
-        <a class="ledger-link" href="research.html#authlib-syri">Projects →</a>
-      </article>
-
-      <article class="ledger-row">
-        <span class="ledger-num">02</span>
-        <div class="ledger-body">
-          <div class="ledger-meta">COMPUTATIONAL SOCIAL SCIENCE · CAPS-LAB PRAGUE</div>
-          <h3 class="anchored">NLP, Machine Learning &amp; Global Information Flows</h3>
-          <p>Measuring cross-national media visibility across 147 states (&gt;3.4M articles, 63 languages) using supervised machine learning and Large Language Models, and studying how disruptive actions shape states' soft power (DISSOFT).</p>
-        </div>
-        <a class="ledger-link" href="research.html#caps-lab">Projects →</a>
-      </article>
-
-      <article class="ledger-row">
-        <span class="ledger-num">03</span>
-        <div class="ledger-body">
-          <div class="ledger-meta">QUANTITATIVE SECURITY · NATO &amp; UNGA</div>
-          <h3 class="anchored">European Defense Spending &amp; Deterrence Modeling</h3>
-          <p>Panel models of European and NATO defense budgets, Monte Carlo simulations of Suwałki Gap deterrence, and Bayesian IRT scaling of UNGA voting alignment.</p>
-        </div>
-        <a class="ledger-link" href="publications.html">Studies →</a>
-      </article>
-    </div>
-  </section>
-
-  <!-- SECTION III: REPRODUCIBLE EMPIRICAL DATA LAB (CSV -> PYTHON -> JSON -> SVG) -->
-  <section id="empirical-sandbox" class="editorial-section" aria-labelledby="sec-datalab">
-    <div class="editorial-section-aside">
-      <span class="editorial-kicker">III · Open Data</span>
-      <h2 id="sec-datalab" class="editorial-section-title anchored">Explore <em>the Data</em></h2>
-      <p class="editorial-aside-note">
-        Interactive charts from three open datasets, all free to download and reuse.
-      </p>
-      <p style="margin-top:20px;">
-        <a class="btn-academic" href="blog/posts/2025-08-10-suwalki-gap-monte-carlo-deterrence/index.html">Simulation Note →</a>
-      </p>
-    </div>
-
-    <div class="lab-editorial">
-      <div class="lab-header">
-        <div class="lab-tabs" role="tablist">
-          <button type="button" class="lab-tab-btn active" data-lab="biddle">Suwałki Gap</button>
-          <button type="button" class="lab-tab-btn" data-lab="unga">UN Voting</button>
-          <button type="button" class="lab-tab-btn" data-lab="glowin">News Visibility</button>
-        </div>
-        <h3 id="lab-chart-title" class="anchored">Simulated chance of a Russian breakthrough at the Suwałki Gap, by day of the campaign</h3>
-        <p id="lab-chart-finding" class="lab-finding"></p>
+  <section>
+    <h2 class="anchored">What I work on</h2>
+    <div class="topics">
+      <div>
+        <h3 class="anchored">Parties and polarization</h3>
+        <p>How new parties become lasting organizations, what happens when they depend on one leader, and how crises such as COVID-19 divide their voters.</p>
       </div>
-
-      <div class="lab-grid">
-        <div id="lab-country-controls" class="lab-controls" aria-label="Select country series"></div>
-        <div class="lab-chart-stage">
-          <div id="lab-svg-container"></div>
-          <details class="lab-method">
-            <summary>Method and source</summary>
-            <div id="lab-chart-note"></div>
-          </details>
-        </div>
+      <div>
+        <h3 class="anchored">News and language models</h3>
+        <p>Which countries the world’s media write about, measured in 3.4 million articles in 63 languages. Next: how disruptive actions change a state’s soft power. <a href="research.html">See the projects</a></p>
+      </div>
+      <div>
+        <h3 class="anchored">Defence and security</h3>
+        <p>What drives military spending in Europe, whether NATO could hold the Suwałki Gap, and how states align in UN votes.</p>
       </div>
     </div>
   </section>
 
-  <!-- SECTION IV: PUBLIC APPEARANCES & MEDIA COMMENTARY -->
-  <section class="editorial-section" aria-labelledby="sec-media-home">
-    <div class="editorial-section-aside">
-      <span class="editorial-kicker">IV · Public Presence</span>
-      <h2 id="sec-media-home" class="editorial-section-title anchored">Media &amp; <em>Press</em></h2>
-      <p class="editorial-aside-note">
-        Broadcast interviews (ČT24, Studio 6), podcasts (Podcast 10:35), and commentary (ECPR <em>The Loop</em>).
-      </p>
-      <p style="margin-top:24px;">
-        <a class="btn-academic" href="media.html">All Appearances →</a>
-      </p>
-    </div>
-
-    <div>
-<div class="news-list">
-<div class="news-item"><span class="news-date">2026-12-22</span><span class="news-text"><strong>Česká televize — Studio 6:</strong> <a href="https://www.ceskatelevize.cz/porady/1096902795-studio-6/226411010101222/cast/1227275/" target="_blank" rel="noopener">Závěry jednání vlády a koaliční rady (Studio 6)</a></span></div>
-<div class="news-item"><span class="news-date">2026-10-27</span><span class="news-text"><strong>Česká televize — Studio 6:</strong> <a href="https://www.ceskatelevize.cz/porady/1096902795-studio-6/226411010101027/cast/1216333/" target="_blank" rel="noopener">Koalice podpořila zrušení poplatků za ČT a ČRo; Debata o financování veřejnoprávních médií (Studio 6)</a></span></div>
-<div class="news-item"><span class="news-date">2026-07-21</span><span class="news-text"><strong>ČT24 (Česká televize):</strong> <a href="https://ct24.ceskatelevize.cz/clanek/domaci/vyroky-o-zaujatych-soudech-podryvaji-duveru-v-justici-varuje-pavel-375804" target="_blank" rel="noopener">Výroky o zaujatých soudech podrývají důvěru v justici, varuje Pavel</a></span></div>
-</div>
-    </div>
+  <figure class="place figure">
+    <img src="assets/art/fsv-uk-plate.jpg" alt="The Faculty of Social Sciences building in Jinonice, Prague" width="1280" height="520" loading="lazy" class="figure-img">
+    <figcaption>Faculty of Social Sciences, Jinonice. Photo: Mojmír Churavý, CC BY-SA 4.0</figcaption>
+  </figure>
+  <section class="reach">
+    <p class="big">Write to me at <a href="mailto:jakub.stauber@fsv.cuni.cz">jakub.stauber@fsv.cuni.cz</a></p>
+    <p>I comment for the media in Czech and English on Czech and Central European politics, polarization and European security.</p>
   </section>
-
-  <!-- CLOSING CONTACT & INQUIRIES BAR -->
-  <div class="editorial-dispatch-bar">
-    <div>
-      <span class="editorial-kicker">Media &amp; Academic Inquiries</span>
-      <h3 class="anchored">Commentary &amp; Research Collaboration</h3>
-      <p style="margin-bottom:0;">Available in Czech and English for media commentary and academic collaboration on Central European party politics, polarization, and European security.</p>
-    </div>
-    <div style="display:flex; gap:16px; flex-wrap:wrap;">
-      <a class="btn-academic btn-academic-primary" href="mailto:jakub.stauber@fsv.cuni.cz">jakub.stauber@fsv.cuni.cz</a>
-      <a class="btn-academic" href="blog/index.html">Research Notes</a>
-    </div>
-  </div>
-
 </div>
+
 
 
 
 </main> <!-- /main -->
-<div id="js-scroll-progress" aria-hidden="true"></div>
-<div id="js-toast" class="js-toast" role="status" aria-live="polite"></div>
-
-<!-- Global Cmd+K / Ctrl+K Editorial Command Dialog -->
-<div id="cmdk-backdrop" class="cmdk-backdrop" hidden="">
-  <div class="cmdk-modal" role="dialog" aria-modal="true" aria-label="Quick Navigation &amp; Command Palette">
-    <div class="cmdk-input-row">
-      <i class="bi bi-terminal" style="color:var(--color-accent); font-size:1rem;"></i>
-      <input type="text" id="cmdk-input" class="cmdk-input" placeholder="Jump to page, dataset, course, or action ('BibTeX', 'GLOWIN', 'email', 'dark')..." autocomplete="off">
-      <span class="cmdk-kbd">ESC</span>
-    </div>
-    <div id="cmdk-list" class="cmdk-list"></div>
-  </div>
-</div>
-
 <script>
 document.addEventListener("DOMContentLoaded", function () {
-  const toastEl = document.getElementById("js-toast");
-  function showToast(msg) {
-    if (!toastEl) return;
-    toastEl.textContent = msg;
-    toastEl.classList.add("show");
-    clearTimeout(window.__jsToastTimer);
-    window.__jsToastTimer = setTimeout(function () {
-      toastEl.classList.remove("show");
-    }, 2200);
+  // Umami: event names only, because event properties count against the free quota
+  function track(name) {
+    if (window.umami && typeof window.umami.track === "function") window.umami.track(name);
   }
 
-  function cssVar(name, fallback) {
-    const val = getComputedStyle(document.body).getPropertyValue(name).trim();
-    return val || fallback;
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; });
   }
 
-  // Umami Cloud (Hobby Plan) helper: flat zero-property event names so event properties never burn the 100k/mo Hobby quota
-  function trackUmami(eventName) {
-    try {
-      if (window.umami && typeof window.umami.track === "function") {
-        window.umami.track(eventName);
-      }
-    } catch (_) {}
-  }
-
-  // 1. Reading Progress Hairline
-  const progressBar = document.getElementById("js-scroll-progress");
-  function updateProgress() {
-    if (!progressBar) return;
-    const scrollTop = window.scrollY || document.documentElement.scrollTop;
-    const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-    progressBar.style.width = height > 0 ? Math.min(100, (scrollTop / height) * 100) + "%" : "0%";
-  }
-  window.addEventListener("scroll", updateProgress, { passive: true });
-  updateProgress();
-
-  // 2. Inject Cmd+K Quick Jumper into Broadsheet Masthead
-  const navTools = document.querySelector(".quarto-navbar-tools");
-  const isMac = /Mac|iPod|iPhone|iPad/.test(navigator.platform);
-  if (navTools) {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "cmdk-trigger-btn";
-    btn.setAttribute("aria-label", "Open Command Palette");
-    btn.innerHTML = '<span class="cmdk-label">INDEX</span><span class="cmdk-kbd">' + (isMac ? "⌘K" : "Ctrl+K") + "</span>";
-    btn.addEventListener("click", openCmdk);
-    navTools.insertBefore(btn, navTools.firstChild);
-  }
-
-  const offsetMeta = document.querySelector('meta[name="quarto:offset"]');
-  const rootPrefix = offsetMeta ? offsetMeta.getAttribute("content") : "./";
-
-  const commands = [
-    { label: "Home — Editorial Masthead & Empirical Data Lab", tag: "Page", href: rootPrefix + "index.html", icon: "bi-arrow-up-right" },
-    { label: "Publications & Open Data Archive", tag: "Page", href: rootPrefix + "publications.html", icon: "bi-journal-text" },
-    { label: "Research Projects (CAPS-Lab · UniBridge-AI · DISSOFT)", tag: "Page", href: rootPrefix + "research.html", icon: "bi-globe2" },
-    { label: "Teaching — AI & LLMs in Politics / Quantitative Methods", tag: "Page", href: rootPrefix + "teaching.html", icon: "bi-mortarboard" },
-    { label: "Media & Public Commentary (ČT24 · Studio 6 · Press)", tag: "Page", href: rootPrefix + "media.html", icon: "bi-broadcast" },
-    { label: "Research Note: Party Preferences & COVID-19 Polarization (PSR 2026)", tag: "Note", href: rootPrefix + "blog/posts/2026-11-15-covid-polarization-party-preferences/index.html", icon: "bi-journal-richtext" },
-    { label: "Research Note: Suwałki Gap Monte Carlo Deterrence Explorer", tag: "Simulation", href: rootPrefix + "blog/posts/2025-08-10-suwalki-gap-monte-carlo-deterrence/index.html", icon: "bi-graph-up" },
-    { label: "Research Notes & Dispatches", tag: "Page", href: rootPrefix + "blog/index.html", icon: "bi-newspaper" },
-    { label: "Curriculum Vitae (Print-Ready Ledger)", tag: "Page", href: rootPrefix + "cv.html", icon: "bi-file-earmark-person" },
-    { label: "Download Master Bibliography (references.bib)", tag: "BibTeX", href: rootPrefix + "references.bib", icon: "bi-download" },
-    { label: "OSF Dataset: Global Media Visibility of States V1 (2024)", tag: "Dataset", href: "https://osf.io/2x9r3/", ext: true, icon: "bi-database" },
-    { label: "OSF Dataset: UNGA Voting Alignment with U.S. 2004–2025 (2026)", tag: "Dataset", href: "https://osf.io/6j9ts/", ext: true, icon: "bi-database-check" },
-    { label: "Copy Institutional Email (jakub.stauber@fsv.cuni.cz)", tag: "Action", action: "copy-email", icon: "bi-clipboard-check" },
-    { label: "Toggle Dark / Light Broadsheet Theme", tag: "Theme", action: "toggle-theme", icon: "bi-circle-half" },
-    { label: "Open Google Scholar Profile", tag: "External", href: "https://scholar.google.com/citations?user=RZ_TSfwAAAAJ&hl=en", ext: true, icon: "bi-google" },
-    { label: "Open ORCID Registry (0000-0002-5548-5178)", tag: "External", href: "https://orcid.org/0000-0002-5548-5178", ext: true, icon: "bi-person-badge" }
-  ];
-
-  const backdrop = document.getElementById("cmdk-backdrop");
-  const cmdInput = document.getElementById("cmdk-input");
-  const cmdList = document.getElementById("cmdk-list");
-  let activeIdx = 0;
-  let filteredCmds = commands.slice();
-
-  function renderCmdList() {
-    if (!cmdList) return;
-    cmdList.innerHTML = "";
-    filteredCmds.forEach(function (cmd, idx) {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "cmdk-item" + (idx === activeIdx ? " selected" : "");
-      btn.innerHTML = '<span><i class="bi ' + cmd.icon + '" style="margin-right:8px;"></i>' + cmd.label + '</span><span class="cmdk-item-tag">' + cmd.tag + "</span>";
-      btn.addEventListener("click", function () { runCommand(cmd); });
-      cmdList.appendChild(btn);
-    });
-  }
-
-  function runCommand(cmd) {
-    closeCmdk();
-    if (cmd.action === "copy-email") {
-      navigator.clipboard && navigator.clipboard.writeText("jakub.stauber@fsv.cuni.cz");
-      trackUmami("email-copy");
-      showToast("COPIED: jakub.stauber@fsv.cuni.cz");
-    } else if (cmd.action === "toggle-theme") {
-      const toggle = document.querySelector(".quarto-color-scheme-toggle");
-      if (toggle) toggle.click();
-    } else if (cmd.href) {
-      if (cmd.ext) window.open(cmd.href, "_blank", "noopener");
-      else window.location.href = cmd.href;
-    }
-  }
-
-  function openCmdk() {
-    if (!backdrop) return;
-    backdrop.removeAttribute("hidden");
-    cmdInput.value = "";
-    filteredCmds = commands.slice();
-    activeIdx = 0;
-    renderCmdList();
-    setTimeout(function () { cmdInput.focus(); }, 20);
-  }
-
-  function closeCmdk() {
-    if (backdrop) backdrop.setAttribute("hidden", "");
-  }
-
-  document.addEventListener("keydown", function (e) {
-    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-      e.preventDefault();
-      if (backdrop.hasAttribute("hidden")) openCmdk(); else closeCmdk();
-    } else if (e.key === "Escape" && backdrop && !backdrop.hasAttribute("hidden")) {
-      closeCmdk();
-    } else if (backdrop && !backdrop.hasAttribute("hidden")) {
-      if (e.key === "ArrowDown") {
-        e.preventDefault();
-        activeIdx = (activeIdx + 1) % Math.max(1, filteredCmds.length);
-        renderCmdList();
-      } else if (e.key === "ArrowUp") {
-        e.preventDefault();
-        activeIdx = (activeIdx - 1 + Math.max(1, filteredCmds.length)) % Math.max(1, filteredCmds.length);
-        renderCmdList();
-      } else if (e.key === "Enter" && filteredCmds[activeIdx]) {
-        e.preventDefault();
-        runCommand(filteredCmds[activeIdx]);
-      }
-    }
+  document.addEventListener("click", function (e) {
+    const link = e.target.closest("a[href]");
+    if (!link) return;
+    const href = link.getAttribute("href").toLowerCase();
+    if (href.includes("references.bib")) track("bibtex-download");
+    else if (href.includes("osf.io") || href.includes("figshare") || href.includes("v4dashboard")) track("replication-data-click");
+    else if (href.includes("doi.org")) track("doi-article-click");
+    else if (link.closest(".media-list")) track("media-appearance-click");
   });
 
-  if (backdrop) {
-    backdrop.addEventListener("click", function (e) {
-      if (e.target === backdrop) closeCmdk();
-    });
-  }
-  if (cmdInput) {
-    cmdInput.addEventListener("input", function () {
-      const q = cmdInput.value.trim().toLowerCase();
-      filteredCmds = commands.filter(function (c) {
-        return !q || c.label.toLowerCase().indexOf(q) !== -1 || c.tag.toLowerCase().indexOf(q) !== -1;
-      });
-      activeIdx = 0;
-      renderCmdList();
-    });
-  }
+  // Homepage charts, drawn from the JSON written by scripts/build_empirical_viz_data.py
+  const plot = document.getElementById("plot");
+  const labData = document.getElementById("empirical-lab-data");
+  if (plot && labData) {
+    const datasets = JSON.parse(labData.textContent).datasets;
+    const tabs = document.querySelectorAll("[data-chart]");
+    const headline = document.getElementById("chart-headline");
+    const source = document.getElementById("chart-source");
+    let mode = "biddle";
+    let selected = datasets[mode].default_id;
 
-  // 3. Animated Count-Up for Monumental Fraunces 200 Metrics
-  if ("IntersectionObserver" in window) {
-    const metricObs = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        const el = entry.target;
-        metricObs.unobserve(el);
-        const target = parseInt(el.getAttribute("data-count") || el.textContent, 10);
-        if (isNaN(target) || target <= 0) return;
-        const duration = 800;
-        const start = performance.now();
-        function step(now) {
-          const p = Math.min(1, (now - start) / duration);
-          const eased = 1 - Math.pow(1 - p, 3);
-          el.textContent = Math.round(eased * target);
-          if (p < 1) requestAnimationFrame(step);
+    function drawBars(ds) {
+      const top = Math.max.apply(null, ds.items.map(function (i) { return i.value; }));
+      plot.className = "plot bars";
+      plot.innerHTML = ds.items.map(function (i) {
+        return '<button type="button" data-id="' + esc(i.id) + '" class="' + (i.id === selected ? "on" : "") + '"><span>' +
+          esc(i.label) + '</span><i style="--v:' + (i.value / top) * 100 + '%">' + i.value.toFixed(1) + "%</i></button>";
+      }).join("");
+    }
+
+    function drawLines(ds) {
+      plot.className = "plot";
+      plot.innerHTML = '<svg role="img"></svg><div class="keys"></div>';
+      const svg = plot.firstChild;
+      const keys = plot.lastChild;
+      const phone = window.matchMedia("(max-width: 760px)").matches;
+      const W = svg.clientWidth, H = svg.clientHeight, left = 40, top = 10, bottom = 30, right = 6;
+      const xs = ds.x, x0 = xs[0], x1 = xs[xs.length - 1];
+      const X = function (v) { return left + ((v - x0) / (x1 - x0)) * (W - left - right); };
+      const Y = function (v) { return top + (1 - v / ds.max_y) * (H - top - bottom); };
+      const last = function (i) { return i.values[i.values.length - 1]; };
+      const show = function (v) { return ds.unit_suffix ? Math.round(v) + ds.unit_suffix : v.toFixed(1); };
+      const rank = function (i) { return i.id === selected ? 2 : i.id === ds.reference_id ? 1 : 0; };
+      const colors = ["--color-line", "--color-ink", "--color-accent"], widths = [1.25, 2.25, 3.5];
+      let out = "";
+
+      ds.y_ticks.forEach(function (t) {
+        out += '<line x1="' + left + '" x2="' + (W - right) + '" y1="' + Y(t) + '" y2="' + Y(t) + '" stroke="var(--color-border)"/>' +
+          '<text x="' + (left - 8) + '" y="' + (Y(t) + 5) + '" text-anchor="end">' + t + (ds.unit_suffix || "") + "</text>";
+      });
+      ds.x_ticks.forEach(function (t) {
+        out += '<text x="' + X(t) + '" y="' + (H - 6) + '" text-anchor="' + (t === x0 ? "start" : t === x1 ? "end" : "middle") + '">' +
+          (t === x0 && ds.x_prefix ? ds.x_prefix + " " : "") + t + "</text>";
+      });
+      ds.items.slice().sort(function (a, b) { return rank(a) - rank(b); }).forEach(function (i) {
+        const r = rank(i), col = "var(" + colors[r] + ")";
+        out += '<polyline fill="none" stroke="' + col + '" stroke-width="' + widths[r] + '" stroke-linejoin="round" points="' +
+          i.values.map(function (v, j) { return X(xs[j]) + "," + Y(v); }).join(" ") + '"/>';
+        if (r) out += '<circle cx="' + X(x1) + '" cy="' + Y(last(i)) + '" r="5" fill="' + col + '"/>';
+      });
+      svg.setAttribute("aria-label", ds.headline);
+      svg.innerHTML = out;
+
+      // Labels sit beside the line ends, pushed apart where they would overlap
+      const items = ds.items.slice().sort(function (a, b) { return last(b) - last(a); });
+      const gap = Math.min(44, (H - 20) / items.length);
+      let ys = items.map(function (i) { return Y(last(i)); });
+      for (let n = 0; n < 60; n++) {
+        for (let j = 1; j < ys.length; j++) {
+          const d = gap - (ys[j] - ys[j - 1]);
+          if (d > 0) { ys[j] += d / 2; ys[j - 1] -= d / 2; }
         }
-        requestAnimationFrame(step);
+      }
+      const over = Math.max(0, ys[ys.length - 1] - (H - 16));
+      keys.innerHTML = items.map(function (i, j) {
+        return '<button type="button" data-id="' + esc(i.id) + '" class="' + ["", "ref", "on"][rank(i)] + '"' +
+          (phone ? "" : ' style="top:' + (ys[j] - over) + 'px"') + "><b>" + show(last(i)) + "</b><span>" + esc(i.label) + "</span></button>";
+      }).join("");
+    }
+
+    function draw() {
+      const ds = datasets[mode];
+      tabs.forEach(function (t) {
+        t.classList.toggle("active", t.dataset.chart === mode);
+        t.setAttribute("aria-selected", t.dataset.chart === mode);
       });
-    }, { threshold: 0.3 });
-    document.querySelectorAll(".metric-value").forEach(function (el) {
-      el.setAttribute("data-count", el.textContent.trim());
-      metricObs.observe(el);
+      headline.textContent = ds.headline;
+      source.innerHTML = ds.caption + ' <a href="' + esc(ds.source_url) + '">Data and code on OSF</a>';
+      if (ds.chart_type === "bar") drawBars(ds); else drawLines(ds);
+    }
+
+    plot.addEventListener("click", function (e) {
+      const b = e.target.closest("[data-id]");
+      if (!b) return;
+      selected = b.dataset.id;
+      draw();
+      plot.querySelector('[data-id="' + selected + '"]').focus({ preventScroll: true });
     });
+    tabs.forEach(function (t) {
+      t.addEventListener("click", function () {
+        mode = t.dataset.chart;
+        selected = datasets[mode].default_id;
+        draw();
+      });
+    });
+    let width = window.innerWidth;
+    window.addEventListener("resize", function () {
+      if (window.innerWidth === width) return;
+      width = window.innerWidth;
+      draw();
+    });
+    draw();
   }
 
-  // 4. One-Click Email Copy & Hobby-Plan Academic Outbound Event Tracking
+  // Abstract and BibTeX under each publication
   document.addEventListener("click", function (e) {
-    const emailBtn = e.target.closest(".dossier-copy-email");
-    if (emailBtn) {
-      navigator.clipboard && navigator.clipboard.writeText("jakub.stauber@fsv.cuni.cz");
-      trackUmami("email-copy");
-      showToast("COPIED: jakub.stauber@fsv.cuni.cz");
+    const toggle = e.target.closest("[data-drawer]");
+    if (toggle) {
+      const drawer = document.getElementById(toggle.dataset.drawer);
+      drawer.hidden = !drawer.hidden;
+      toggle.setAttribute("aria-expanded", String(!drawer.hidden));
       return;
     }
-
-    const link = e.target.closest("a[href]");
-    if (link) {
-      const href = (link.getAttribute("href") || "").toLowerCase();
-      if (href.indexOf("references.bib") !== -1) {
-        trackUmami("bibtex-download");
-      } else if (href.indexOf("osf.io") !== -1 || href.indexOf("figshare") !== -1 || href.indexOf("v4dashboard") !== -1) {
-        trackUmami("replication-data-click");
-      } else if (href.indexOf("doi.org") !== -1) {
-        trackUmami("doi-article-click");
-      } else if (link.closest(".media-row") || link.closest("#sec-media-home")) {
-        trackUmami("media-appearance-click");
-      }
+    const copy = e.target.closest("[data-copy]");
+    if (copy && navigator.clipboard) {
+      navigator.clipboard.writeText(document.getElementById(copy.dataset.copy).innerText).then(function () {
+        track("bibtex-copy");
+        copy.textContent = "Copied";
+        setTimeout(function () { copy.textContent = "Copy BibTeX"; }, 1600);
+      });
     }
   });
 
-  // 7. Interactive Empirical Data Lab — Hydrated 100% from script-generated #empirical-lab-data JSON (Zero hardcoded values!)
-  const labStage = document.getElementById("lab-svg-container");
-  const labDataEl = document.getElementById("empirical-lab-data");
-  if (labStage && labDataEl) {
-    const payload = JSON.parse(labDataEl.textContent);
-    const datasets = payload.datasets;
+  // Search, type and year filters for the publications and media lists
+  const list = document.querySelector("[data-filter-list]");
+  if (list) {
+    const items = Array.from(list.querySelectorAll("[data-search]"));
+    const groups = Array.from(list.querySelectorAll(".year"));
+    const input = document.getElementById("filter-input");
+    const count = document.getElementById("filter-count");
+    const empty = document.getElementById("filter-empty");
+    const bars = document.getElementById("year-bars");
+    const types = document.querySelectorAll("[data-type-filter]");
+    const noun = list.dataset.filterList;
+    let type = "all", year = null;
 
-    let currentMode = datasets.biddle ? "biddle" : "unga";
-    let selectedId = datasets[currentMode].default_id || "CZE";
-    const controlsWrap = document.getElementById("lab-country-controls");
-    const titleEl = document.getElementById("lab-chart-title");
-    const noteEl = document.getElementById("lab-chart-note");
-    const findingEl = document.getElementById("lab-chart-finding");
-
-    // Draw at the real container width so labels keep their true size on phones
-    function chartWidth() {
-      return Math.max(240, Math.min(640, Math.round(labStage.clientWidth) || 560));
+    function apply() {
+      const q = input.value.trim().toLowerCase();
+      let shown = 0;
+      items.forEach(function (el) {
+        const typeOk = type === "all" || (type === "data" ? el.dataset.hasData === "true" : el.dataset.type === type);
+        el.hidden = !(typeOk && (!year || el.dataset.year === year) && el.dataset.search.includes(q));
+        if (!el.hidden) shown++;
+      });
+      groups.forEach(function (g) { g.hidden = !g.querySelector("[data-search]:not([hidden])"); });
+      count.textContent = shown === items.length ? shown + " " + noun : shown + " of " + items.length + " " + noun;
+      empty.hidden = shown > 0;
     }
 
-    function renderLineChart(ds, items, accentHex, inkHex, bgHex) {
-      const W = chartWidth(), H = 240, padL = 42, padR = 16, padT = 22, padB = 34;
-      const plotW = W - padL - padR;
-      const plotH = H - padT - padB;
-      const yrs = ds.years;
-      const maxY = ds.max_y;
-
-      function xPos(i) { return padL + (i / (yrs.length - 1)) * plotW; }
-      function yPos(v) { return padT + plotH - (v / maxY) * plotH; }
-
-      let svg = '<svg viewBox="0 0 ' + W + " " + H + '" width="100%" height="' + H + '" role="img" aria-label="' + ds.title + '">';
-      const unitSuffix = ds.unit_suffix || "";
-      for (let g = 0; g <= 3; g++) {
-        const gv = (maxY / 3) * g;
-        const gy = yPos(gv);
-        const lbl = unitSuffix === "%" ? Math.round(gv) + "%" : gv.toFixed(1);
-        svg += '<line x1="' + padL + '" y1="' + gy + '" x2="' + (W - padR) + '" y2="' + gy + '" stroke="' + inkHex + '" stroke-opacity="0.14" stroke-dasharray="2 3"/>';
-        svg += '<text x="' + (padL - 8) + '" y="' + (gy + 4) + '" text-anchor="end" font-size="10.5" fill="' + inkHex + '" opacity="0.55" font-family="JetBrains Mono, monospace">' + lbl + "</text>";
-      }
-      // Show all x-ticks for 7-point campaign day grids, or every 4 years for 21-year UNGA grid
-      yrs.forEach(function (yr, idx) {
-        if (ds.show_all_xticks || idx % 4 === 0 || idx === yrs.length - 1) {
-          svg += '<text x="' + xPos(idx) + '" y="' + (H - 8) + '" text-anchor="middle" font-size="10.5" fill="' + inkHex + '" opacity="0.7" font-family="JetBrains Mono, monospace">' + (W < 420 && idx > 0 ? yr.replace("Day ", "") : yr) + "</text>";
-        }
-      });
-
-      items.slice().sort(function (a, b) { return a.id === selectedId ? 1 : (b.id === selectedId ? -1 : 0); }).forEach(function (item) {
-        const isHi = item.id === selectedId;
-        const strokeCol = isHi ? accentHex : inkHex;
-        const pts = item.values.map(function (v, idx) { return xPos(idx) + "," + yPos(v); }).join(" ");
-        svg += '<polyline fill="none" stroke="' + strokeCol + '" stroke-width="' + (isHi ? "2.5" : "1.15") + '" stroke-opacity="' + (isHi ? "1" : "0.22") + '" points="' + pts + '"/>';
-        if (isHi) {
-          const midIdx = Math.floor(item.values.length / 2);
-          item.values.forEach(function (v, idx) {
-            svg += '<circle cx="' + xPos(idx) + '" cy="' + yPos(v) + '" r="3.2" fill="' + accentHex + '" stroke="' + bgHex + '" stroke-width="1.2"/>';
-            if (idx === 0 || idx === midIdx || idx === item.values.length - 1) {
-              const vStr = unitSuffix === "%" ? (v.toFixed(1) + "%") : v.toFixed(2);
-              const anchor = idx === 0 ? "start" : (idx === item.values.length - 1 ? "end" : "middle");
-              const lx = idx === 0 ? (xPos(idx) + 4) : (idx === item.values.length - 1 ? (xPos(idx) - 2) : xPos(idx));
-              svg += '<text x="' + lx + '" y="' + (yPos(v) - 8) + '" text-anchor="' + anchor + '" font-size="10" font-weight="700" fill="' + accentHex + '" font-family="JetBrains Mono, monospace">' + vStr + "</text>";
-            }
-          });
-        }
-      });
-      svg += "</svg>";
-      return svg;
-    }
-
-    function renderBarChart(ds, items, accentHex, inkHex) {
-      const rowH = 22;
-      const padL = 74, padR = 66, padT = 10, padB = 18;
-      const W = chartWidth();
-      const H = padT + items.length * rowH + padB;
-      const plotW = W - padL - padR;
-      const maxX = ds.max_x;
-
-      let svg = '<svg viewBox="0 0 ' + W + " " + H + '" width="100%" height="' + H + '" role="img" aria-label="' + ds.title + '">';
-      items.forEach(function (item, idx) {
-        const isHi = item.id === selectedId;
-        const y = padT + idx * rowH;
-        const barW = Math.max(2, (item.value / maxX) * plotW);
-        const fillCol = isHi ? accentHex : inkHex;
-        const fillOp = isHi ? "1" : "0.24";
-        const weight = isHi ? "700" : "300";
-
-        svg += '<text x="' + (padL - 8) + '" y="' + (y + 14) + '" text-anchor="end" font-size="10.5" font-weight="' + weight + '" fill="' + (isHi ? accentHex : inkHex) + '" font-family="JetBrains Mono, monospace">#' + item.rank + " " + item.iso3 + "</text>";
-        svg += '<rect x="' + padL + '" y="' + (y + 3) + '" width="' + barW.toFixed(1) + '" height="13" fill="' + fillCol + '" fill-opacity="' + fillOp + '"/>';
-        svg += '<text x="' + (padL + barW + 6).toFixed(1) + '" y="' + (y + 14) + '" text-anchor="start" font-size="10" font-weight="' + weight + '" fill="' + (isHi ? accentHex : inkHex) + '" font-family="JetBrains Mono, monospace">' + item.value.toFixed(3) + "%</text>";
-      });
-      svg += "</svg>";
-      return svg;
-    }
-
-    function renderLab() {
-      const ds = datasets[currentMode];
-      const items = ds.items || [];
-      let currentItem = items.find(function (it) { return it.id === selectedId; }) || items[0];
-      selectedId = currentItem.id;
-
-      const accentHex = cssVar("--color-accent", "#B91C1C");
-      const inkHex = cssVar("--color-ink", "#0F1419");
-      const bgHex = cssVar("--color-surface-raised", "#FAF9F6");
-
-      titleEl.textContent = ds.title;
-      if (findingEl) findingEl.textContent = ds.finding || "";
-      noteEl.innerHTML =
-        "<p>" + ds.subtitle + "</p><p><strong>" + currentItem.label + ":</strong> " + currentItem.note + "</p>" +
-        "<p>Source: <code>" + ds.source_file + "</code> (N=" + ds.n_obs + ", sha256:" + ds.sha256 + ") &rarr; <code>" + payload.pipeline + "</code> &rarr; <a href=\"" + ds.source_url + "\" target=\"_blank\" rel=\"noopener\">Check the raw files on OSF</a></p>";
-
-      const unitSuffix = ds.unit_suffix || "";
-      controlsWrap.innerHTML = "";
-      items.forEach(function (item) {
-        const isHi = item.id === selectedId;
-        const metricRight = ds.chart_type === "bar"
-          ? ("#" + item.rank + " · " + item.value.toFixed(2) + "%")
-          : (unitSuffix === "%" ? (item.latest.toFixed(1) + "%") : item.latest.toFixed(2));
+    if (bars) {
+      const counts = {};
+      items.forEach(function (el) { counts[el.dataset.year] = (counts[el.dataset.year] || 0) + 1; });
+      Object.keys(counts).filter(function (y) { return /^\d{4}$/.test(y); }).sort().forEach(function (y) {
         const b = document.createElement("button");
         b.type = "button";
-        b.className = "lab-country-btn" + (isHi ? " active" : "");
-        b.innerHTML =
-          "<span>" + item.label + "</span>" +
-          '<span style="font-family:\'JetBrains Mono\',monospace;font-size:11.5px;flex-shrink:0;margin-left:8px;">' + metricRight + "</span>";
+        b.setAttribute("aria-label", y + ": " + counts[y] + (counts[y] === 1 ? " publication" : " publications"));
+        b.setAttribute("aria-pressed", "false");
+        b.innerHTML = '<i style="height:' + counts[y] * 13 + 'px"></i>' + y;
         b.addEventListener("click", function () {
-          selectedId = item.id;
-          renderLab();
+          year = year === y ? null : y;
+          Array.from(bars.children).forEach(function (x) {
+            x.classList.toggle("active", x === b && year !== null);
+            x.setAttribute("aria-pressed", String(x === b && year !== null));
+          });
+          apply();
         });
-        controlsWrap.appendChild(b);
-      });
-
-      if (ds.chart_type === "bar") {
-        labStage.innerHTML = renderBarChart(ds, items, accentHex, inkHex);
-      } else {
-        labStage.innerHTML = renderLineChart(ds, items, accentHex, inkHex, bgHex);
-      }
-    }
-
-    document.querySelectorAll(".lab-tab-btn").forEach(function (tab) {
-      tab.addEventListener("click", function () {
-        document.querySelectorAll(".lab-tab-btn").forEach(function (t) { t.classList.remove("active"); });
-        tab.classList.add("active");
-        currentMode = tab.getAttribute("data-lab") || "unga";
-        selectedId = datasets[currentMode].default_id || "CZE";
-        renderLab();
-      });
-    });
-
-    const themeToggle = document.querySelector(".quarto-color-scheme-toggle");
-    if (themeToggle) {
-      themeToggle.addEventListener("click", function () {
-        setTimeout(renderLab, 60);
+        bars.appendChild(b);
       });
     }
 
-    let lastLabWidth = labStage.clientWidth;
-    window.addEventListener("resize", function () {
-      if (labStage.clientWidth === lastLabWidth) return;
-      lastLabWidth = labStage.clientWidth;
-      renderLab();
-    });
-
-    renderLab();
-  }
-
-  // 8. Expand / Collapse Abstract & BibTeX Drawers + Copy BibTeX
-  document.addEventListener("click", function (e) {
-    const toggleBtn = e.target.closest(".pub-toggle-btn");
-    if (toggleBtn) {
-      const targetId = toggleBtn.getAttribute("data-target");
-      const drawer = document.getElementById(targetId);
-      if (drawer) {
-        const isHidden = drawer.hasAttribute("hidden");
-        if (isHidden) {
-          drawer.removeAttribute("hidden");
-          toggleBtn.setAttribute("aria-expanded", "true");
-        } else {
-          drawer.setAttribute("hidden", "");
-          toggleBtn.setAttribute("aria-expanded", "false");
-        }
-      }
-      return;
-    }
-
-    const copyBtn = e.target.closest(".pub-copy-bib");
-    if (copyBtn) {
-      const key = copyBtn.getAttribute("data-bib");
-      const pre = document.getElementById("bib-code-" + key);
-      if (pre && navigator.clipboard) {
-        navigator.clipboard.writeText(pre.innerText).then(function () {
-          const orig = copyBtn.innerHTML;
-          copyBtn.innerHTML = "COPIED";
-          trackUmami("bibtex-copy");
-          showToast("COPIED BIBTEX CITATION");
-          setTimeout(function () { copyBtn.innerHTML = orig; }, 1600);
+    types.forEach(function (t) {
+      t.addEventListener("click", function () {
+        type = t.dataset.typeFilter;
+        types.forEach(function (x) {
+          x.classList.toggle("active", x === t);
+          x.setAttribute("aria-pressed", String(x === t));
         });
-      }
-    }
-  });
-
-  // 9. Interactive Publications Search, Filter Pills & Clickable Year Histogram
-  const searchInput = document.getElementById("pub-search-input");
-  const filterPills = document.querySelectorAll(".pub-filter-pill");
-  const catalog = document.getElementById("pub-catalog-container");
-  const emptyState = document.getElementById("pub-empty-state");
-  const countEl = document.getElementById("pub-visible-count");
-  const histWrap = document.getElementById("pub-year-histogram");
-
-  if (catalog) {
-    const cards = Array.from(catalog.querySelectorAll(".pub-card"));
-    let activeFilter = "all";
-    let activeYear = null;
-
-    if (histWrap) {
-      const yearCounts = {};
-      cards.forEach(function (c) {
-        const y = c.getAttribute("data-year");
-        if (y && /^\d{4}$/.test(y)) yearCounts[y] = (yearCounts[y] || 0) + 1;
-      });
-      const yearsSorted = Object.keys(yearCounts).sort();
-      const maxC = Math.max.apply(null, Object.values(yearCounts).concat([1]));
-      histWrap.innerHTML = "";
-      yearsSorted.forEach(function (yr) {
-        const cnt = yearCounts[yr];
-        const pct = Math.max(12, Math.round((cnt / maxC) * 48));
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "pub-year-bar-btn";
-        btn.setAttribute("data-yr", yr);
-        btn.setAttribute("title", yr + ": " + cnt + " output(s) — click to filter");
-        btn.innerHTML =
-          '<span style="font-family:\'JetBrains Mono\',monospace;font-size:11px;">' + cnt + "</span>" +
-          '<span class="pub-year-bar-fill" style="height:' + pct + 'px;"></span>' +
-          '<span class="pub-year-bar-lbl">' + yr + "</span>";
-        btn.addEventListener("click", function () {
-          if (activeYear === yr) {
-            activeYear = null;
-            btn.classList.remove("active");
-          } else {
-            activeYear = yr;
-            histWrap.querySelectorAll(".pub-year-bar-btn").forEach(function (b) { b.classList.remove("active"); });
-            btn.classList.add("active");
-          }
-          applyFilters();
-        });
-        histWrap.appendChild(btn);
-      });
-    }
-
-    function applyFilters() {
-      const q = (searchInput ? searchInput.value : "").trim().toLowerCase();
-      let shown = 0;
-
-      cards.forEach(function (card) {
-        const cat = card.getAttribute("data-category");
-        const yr = card.getAttribute("data-year");
-        const hasRep = card.getAttribute("data-replication") === "true";
-        const isOa = card.getAttribute("data-oa") === "true";
-        const blob = card.getAttribute("data-search") || "";
-
-        let matchesType = true;
-        if (activeFilter === "replication") matchesType = hasRep || isOa;
-        else if (activeFilter !== "all") matchesType = cat === activeFilter;
-
-        const matchesYear = !activeYear || yr === activeYear;
-        const matchesQuery = !q || blob.indexOf(q) !== -1;
-
-        if (matchesType && matchesYear && matchesQuery) {
-          card.style.display = "";
-          shown += 1;
-        } else {
-          card.style.display = "none";
-        }
-      });
-
-      if (countEl) {
-        countEl.textContent = "SHOWING " + shown + " OF " + cards.length + (activeYear ? " · YEAR " + activeYear : "");
-      }
-      if (emptyState) {
-        if (shown === 0) emptyState.removeAttribute("hidden");
-        else emptyState.setAttribute("hidden", "");
-      }
-    }
-
-    filterPills.forEach(function (pill) {
-      pill.addEventListener("click", function () {
-        filterPills.forEach(function (p) { p.classList.remove("active"); });
-        pill.classList.add("active");
-        activeFilter = pill.getAttribute("data-filter") || "all";
-        applyFilters();
+        apply();
       });
     });
-
-    if (searchInput) searchInput.addEventListener("input", applyFilters);
-  }
-
-  // 10. Subtle Scroll-Reveal Micro-Interaction (Progressive Enhancement)
-  if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    document.documentElement.classList.add("js-motion-ready");
-    const revealObs = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("is-visible");
-        revealObs.unobserve(entry.target);
-      });
-    }, { threshold: 0.08 });
-    document.querySelectorAll(".studio-plate, .editorial-section, .editorial-dispatch-bar").forEach(function (el) {
-      el.classList.add("js-reveal");
-      revealObs.observe(el);
-    });
+    input.addEventListener("input", apply);
   }
 });
 </script>
@@ -1763,7 +1263,7 @@ document.addEventListener("DOMContentLoaded", function () {
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>© 2026 Mgr. Jakub Stauber, Ph.D.&nbsp;· Institute of Political Studies, FSV UK, Charles University</p>
+<p>Jakub Stauber, Charles University</p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;
@@ -1772,17 +1272,12 @@ document.addEventListener("DOMContentLoaded", function () {
       <ul class="footer-items list-unstyled">
     <li class="nav-item">
     <a class="nav-link" href="https://orcid.org/0000-0002-5548-5178">
-<p>ORCID: 0000-0002-5548-5178</p>
+<p>ORCID</p>
 </a>
   </li>  
     <li class="nav-item">
     <a class="nav-link" href="https://scholar.google.com/citations?user=RZ_TSfwAAAAJ&amp;hl=en">
 <p>Google Scholar</p>
-</a>
-  </li>  
-    <li class="nav-item">
-    <a class="nav-link" href="./references.bib">
-<p>BibTeX (.bib)</p>
 </a>
   </li>  
 </ul>
