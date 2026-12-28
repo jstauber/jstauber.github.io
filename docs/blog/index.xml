@@ -10,7 +10,535 @@
 <atom:link href="https://jakubstauber.com/blog/index.xml" rel="self" type="application/rss+xml"/>
 <description>Notes by Jakub Stauber on language models and other tools for political research, open data, party politics and European security.</description>
 <generator>quarto-1.11.10</generator>
-<lastBuildDate>Sun, 27 Dec 2026 00:00:00 GMT</lastBuildDate>
+<lastBuildDate>Mon, 28 Dec 2026 00:00:00 GMT</lastBuildDate>
+<item>
+  <title>Your model has an expiry date: new LLMs for political research</title>
+  <dc:creator>Jakub Stauber</dc:creator>
+  <link>https://jakubstauber.com/blog/posts/2026-12-28-weekly-new-models-czech-test/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+<style>
+.wk{margin:var(--space-4) 0;padding:var(--space-3) 0;border-top:1px solid var(--color-border-strong);border-bottom:1px solid var(--color-border)}
+.wk p{max-width:none}
+.wk .wk-title{font-family:var(--font-display);font-weight:700;font-size:1.125rem;line-height:1.3;color:var(--color-ink);margin:0 0 var(--space-2)}
+.wk figcaption{font-size:.8125rem;line-height:1.5;color:var(--color-ink-muted);margin-top:var(--space-2);text-align:left}
+.wk .wk-legend{display:flex;flex-wrap:wrap;gap:4px var(--space-3);font-size:.8125rem;color:var(--color-ink-muted);margin:0 0 var(--space-2)}
+.wk-legend span{display:inline-flex;align-items:center;gap:var(--space-1)}
+.wk-key{width:12px;height:12px;border-radius:50%;display:inline-block}
+.wk-key-line{width:24px;height:2px;background:var(--color-ink-subtle);display:inline-block}
+.wk-open{background:var(--color-bg);border:2px solid var(--color-ink)}
+.wk-accent{background:var(--color-accent)}
+.wk-dumb,.wk-bars{display:grid;grid-template-columns:minmax(120px,250px) 1fr;column-gap:var(--space-3);align-items:center}
+.wk-lab{font-size:.875rem;line-height:1.3;color:var(--color-ink);padding:4px 0}
+.wk-lab small{display:block;color:var(--color-ink-muted);font-size:.8125rem}
+.wk-track{position:relative;height:28px;margin-right:12px;border-bottom:1px solid var(--color-border)}
+.wk-track i{position:absolute;display:block}
+.wk-ref{top:0;bottom:0;width:1px;background:var(--color-ink-subtle)}
+.wk-range{top:13px;height:2px;background:var(--color-ink-subtle)}
+.wk-dot{top:8px;width:12px;height:12px;margin-left:-6px;border-radius:50%}
+.wk-axis{position:relative;height:24px;font-family:var(--font-mono);font-size:.75rem;color:var(--color-ink-muted)}
+.wk-dumb .wk-axis{margin-right:12px}
+.wk-axis span{position:absolute;top:6px;transform:translateX(-50%)}
+.wk-swarm .wk-axis{border-top:1px solid var(--color-border)}
+.wk-swarm .wk-axis span:first-child{transform:none}
+.wk-swarm .wk-axis span:last-child{transform:translateX(-100%)}
+.wk svg{display:block;width:100%;height:auto;overflow:visible}
+.wk .wk-lane{font-size:.875rem;line-height:1.4;color:var(--color-ink-muted);margin:var(--space-2) 0 var(--space-1)}
+.wk .wk-lane strong{color:var(--color-ink);margin-right:var(--space-1)}
+.wk-fill-accent{fill:var(--color-accent)}
+.wk-fill-ink{fill:var(--color-ink-subtle)}
+.wk-fill-empty{fill:var(--color-border)}
+.wk circle:hover{stroke:var(--color-ink);stroke-width:4}
+.wk-human{stroke:var(--color-ink);stroke-width:2;stroke-dasharray:8 6}
+.wk-barrow{display:flex;align-items:center;gap:var(--space-1);min-height:36px}
+.wk-bar{display:block;height:16px;background:var(--color-ink-subtle);border-radius:0 4px 4px 0;flex:none}
+.wk-accentbar{background:var(--color-accent)}
+.wk-barrow b{font-family:var(--font-mono);font-weight:500;font-size:.8125rem;color:var(--color-ink);white-space:nowrap}
+@media (max-width:600px){.wk-time .wk-axis .wk-opt{display:none}}
+.wk-hollow{background:var(--color-bg);border:2px solid var(--color-accent)}
+.wk-muted{background:var(--color-ink-subtle)}
+#quarto-appendix.default{background:transparent}
+@media (max-width:600px){.wk-bars{grid-template-columns:1fr}.wk-dumb{grid-template-columns:120px 1fr;column-gap:var(--space-2)}.wk-lab{font-size:.8125rem}}
+</style>
+<p><em>This is the new models issue of a weekly series on LLMs and tools for political data analysis. The other weeks cover preprints, tools, and journals.</em></p>
+<section id="the-model-in-your-paper-may-no-longer-exist" class="level2">
+<h2 class="anchored" data-anchor-id="the-model-in-your-paper-may-no-longer-exist">The model in your paper may no longer exist</h2>
+<p><a href="../../../blog/posts/2026-12-27-weekly-journals-prompt-stability/index.html">The lead paper of the previous issue</a> measured prompt stability with GPT-3.5 Turbo. Nobody can repeat that measurement through OpenAI’s API today: the model was <a href="https://developers.openai.com/api/docs/deprecations">shut down on 23 October 2026</a>, together with GPT-4. OpenAI defines the state plainly:</p>
+<blockquote class="blockquote">
+<p>The model no longer accepts requests through the standard API. <em>(OpenAI, Deprecations)</em></p>
+</blockquote>
+<p>GPT-4o and GPT-4o mini follow on 14 January 2027. If a paper of yours under review depends on them, run any checks a reviewer might ask for before then.</p>
+<figure class="wk figure">
+<p class="wk-title">GPT-3.5 and GPT-4 are gone, and GPT-4o is next</p>
+<p class="wk-legend"><span><i class="wk-key wk-accent"></i>shut down</span><span><i class="wk-key wk-hollow"></i>shutdown date announced</span><span><i class="wk-key wk-muted"></i>earliest possible retirement</span></p>
+<div class="wk-dumb wk-time">
+<div class="wk-lab">GPT-3.5 Turbo<small>23 Oct 2026</small></div><div class="wk-track" aria-label="GPT-3.5 Turbo: shut down 23 Oct 2026" title="GPT-3.5 Turbo: shut down 23 Oct 2026"><i class="wk-ref" style="left:19.3%"></i><i class="wk-dot wk-accent" style="left:4.8%"></i></div>
+<div class="wk-lab">GPT-4<small>23 Oct 2026</small></div><div class="wk-track" aria-label="GPT-4: shut down 23 Oct 2026" title="GPT-4: shut down 23 Oct 2026"><i class="wk-ref" style="left:19.3%"></i><i class="wk-dot wk-accent" style="left:4.8%"></i></div>
+<div class="wk-lab">Claude Sonnet 4.5<small>30 Nov 2026</small></div><div class="wk-track" aria-label="Claude Sonnet 4.5: shut down 30 Nov 2026" title="Claude Sonnet 4.5: shut down 30 Nov 2026"><i class="wk-ref" style="left:19.3%"></i><i class="wk-dot wk-accent" style="left:13.1%"></i></div>
+<div class="wk-lab">GPT-4o and 4o mini<small>14 Jan 2027</small></div><div class="wk-track" aria-label="GPT-4o and 4o mini: shutdown announced for 14 Jan 2027" title="GPT-4o and 4o mini: shutdown announced for 14 Jan 2027"><i class="wk-ref" style="left:19.3%"></i><i class="wk-dot wk-hollow" style="left:23.0%"></i></div>
+<div class="wk-lab">Claude Opus 4.5<small>22 Jan 2027</small></div><div class="wk-track" aria-label="Claude Opus 4.5: shutdown announced for 22 Jan 2027" title="Claude Opus 4.5: shutdown announced for 22 Jan 2027"><i class="wk-ref" style="left:19.3%"></i><i class="wk-dot wk-hollow" style="left:24.7%"></i></div>
+<div class="wk-lab">Claude Haiku 5.5<small>7 Oct 2027</small></div><div class="wk-track" aria-label="Claude Haiku 5.5: will not retire before 7 Oct 2027" title="Claude Haiku 5.5: will not retire before 7 Oct 2027"><i class="wk-ref" style="left:19.3%"></i><i class="wk-dot wk-muted" style="left:81.2%"></i></div>
+<div class="wk-lab">Claude Sonnet 5.6<small>21 Dec 2027</small></div><div class="wk-track" aria-label="Claude Sonnet 5.6: will not retire before 21 Dec 2027" title="Claude Sonnet 5.6: will not retire before 21 Dec 2027"><i class="wk-ref" style="left:19.3%"></i><i class="wk-dot wk-muted" style="left:97.6%"></i></div>
+<div></div><div class="wk-axis"><span class="" style="left:20.1%">Jan 2027</span><span class="wk-opt" style="left:39.8%">Apr</span><span class="" style="left:59.7%">Jul</span><span class="wk-opt" style="left:79.9%">Oct</span><span class="" style="left:97.4%">Dec</span></div></div>
+<figcaption>The vertical line is the date of this post. Dates from the <a href="https://developers.openai.com/api/docs/deprecations">OpenAI</a> and <a href="https://platform.claude.com/docs/en/about-claude/model-deprecations">Anthropic</a> deprecation pages, read on 28 December 2026. They cover the companies’ own APIs; cloud resellers can keep other dates. Chart: this blog.</figcaption>
+</figure>
+<p>Anthropic promises that “[f]or publicly released models, Anthropic gives at least 60 days’ notice before retirement”, and names the cost to people like us:</p>
+<blockquote class="blockquote">
+<p>Researchers lose access to models for ongoing and comparative studies. <em>(Anthropic, Model deprecations)</em></p>
+</blockquote>
+<p>Two quieter changes matter as much for replication:</p>
+<ul>
+<li><strong>The name can stay while the model changes.</strong> DeepSeek still accepts its old model names, “but the corresponding models have been retired, their requests are served by the DeepSeek-V4.1-Flash-1214 model” (<a href="https://api-docs.deepseek.com/quick_start/pricing">DeepSeek, Models &amp; Pricing</a>). A script from the summer still runs, but it now measures something else.</li>
+<li><strong>“Temperature 0” is going away.</strong> In Anthropic’s newest API version, “a request that sends <code>temperature</code>, <code>top_p</code>, or <code>top_k</code> returns a 400 error, even at the parameter’s default value” (<a href="https://platform.claude.com/docs/en/api/migration-2026-10-21#sampling-parameters">Anthropic, API migration</a>).</li>
+</ul>
+<p>An open model avoids all three problems, because the file on your disk does not change. So the practical question is whether the new open models are good enough.</p>
+</section>
+<section id="test-can-a-free-model-read-the-czech-parliament" class="level2">
+<h2 class="anchored" data-anchor-id="test-can-a-free-model-read-the-czech-parliament">Test: can a free model read the Czech parliament?</h2>
+<p>Model announcements report scores for coding, maths and long tasks for agents. They rarely say anything about political text in a smaller language, so we ran a small test of our own.</p>
+<p><strong>The texts.</strong> <a href="https://huggingface.co/datasets/classla/ParlaSent">ParlaSent</a> (Mochtak, Rupnik &amp; Ljubešić 2023) holds sentences from several parliaments, labelled for sentiment by people. We took the first 100 Czech sentences. “Each seed-based dataset was annotated by two annotators, both being native speakers” (Section 3.5), who then discussed the cases where they differed.</p>
+<p><strong>The models.</strong> Three open models, compressed to 4 bits, on an ordinary cloud machine with four processor cores, 15 GB of memory and no graphics card. Reasoning was switched off, and the models could only answer <em>negative</em>, <em>neutral</em> or <em>positive</em>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1">PROMPT <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> (<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"The text below is one sentence from a debate in the Czech parliament. "</span></span>
+<span id="cb1-2">          <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Classify the sentiment it expresses as negative, neutral or positive. "</span></span>
+<span id="cb1-3">          <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Mixed sentences take the side they lean towards. "</span></span>
+<span id="cb1-4">          <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Statements without any sentiment are neutral. "</span></span>
+<span id="cb1-5">          <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Respond with one word: negative, neutral or positive."</span>)</span>
+<span id="cb1-6"></span>
+<span id="cb1-7">body <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> {</span>
+<span id="cb1-8">    <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"messages"</span>: [{<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"role"</span>: <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"system"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"content"</span>: PROMPT},</span>
+<span id="cb1-9">                 {<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"role"</span>: <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"user"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"content"</span>: sentence}],</span>
+<span id="cb1-10">    <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"temperature"</span>: <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"seed"</span>: <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"max_tokens"</span>: <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">8</span>,</span>
+<span id="cb1-11">    <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"grammar"</span>: <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">'root ::= "negative" | "neutral" | "positive"'</span>,</span>
+<span id="cb1-12">    <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"chat_template_kwargs"</span>: {<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"enable_thinking"</span>: <span class="va" style="color: #111111;
+background-color: null;
+font-style: inherit;">False</span>},</span>
+<span id="cb1-13">}</span></code></pre></div></div>
+<figure class="wk figure">
+<p class="wk-title">Sentences out of 100 where the model matches the human label</p>
+<div class="wk-dumb">
+<div class="wk-lab">Gemma 4 E4B<small>5 GB file</small></div><div class="wk-track" aria-label="Gemma 4 E4B: 77 of 100 match the human label, 95% interval 68 to 84" title="Gemma 4 E4B: 77 of 100 match the human label, 95% interval 68 to 84"><i class="wk-ref" style="left:75%"></i><i class="wk-range" style="left:67.8%;width:16.4%"></i><i class="wk-dot wk-accent" style="left:77.0%"></i></div>
+<div class="wk-lab">Gemma 4 E4B<small>prompt in Czech</small></div><div class="wk-track" aria-label="Gemma 4 E4B: 75 of 100 match the human label, 95% interval 66 to 82" title="Gemma 4 E4B: 75 of 100 match the human label, 95% interval 66 to 82"><i class="wk-ref" style="left:75%"></i><i class="wk-range" style="left:65.7%;width:16.8%"></i><i class="wk-dot wk-accent" style="left:75.0%"></i></div>
+<div class="wk-lab">Gemma 4 12B<small>7 GB file</small></div><div class="wk-track" aria-label="Gemma 4 12B: 77 of 100 match the human label, 95% interval 68 to 84" title="Gemma 4 12B: 77 of 100 match the human label, 95% interval 68 to 84"><i class="wk-ref" style="left:75%"></i><i class="wk-range" style="left:67.8%;width:16.4%"></i><i class="wk-dot wk-accent" style="left:77.0%"></i></div>
+<div class="wk-lab">Ministral 3 8B<small>5 GB file</small></div><div class="wk-track" aria-label="Ministral 3 8B: 70 of 100 match the human label, 95% interval 60 to 78" title="Ministral 3 8B: 70 of 100 match the human label, 95% interval 60 to 78"><i class="wk-ref" style="left:75%"></i><i class="wk-range" style="left:60.4%;width:17.7%"></i><i class="wk-dot wk-accent" style="left:70.0%"></i></div>
+<div class="wk-lab">Ministral 3 8B<small>prompt in Czech</small></div><div class="wk-track" aria-label="Ministral 3 8B: 71 of 100 match the human label, 95% interval 62 to 79" title="Ministral 3 8B: 71 of 100 match the human label, 95% interval 62 to 79"><i class="wk-ref" style="left:75%"></i><i class="wk-range" style="left:61.5%;width:17.5%"></i><i class="wk-dot wk-accent" style="left:71.0%"></i></div>
+<div class="wk-lab">Always “negative”<small>no model at all</small></div><div class="wk-track" aria-label="Always “negative”: 54 of 100 match the human label, 95% interval 44 to 63" title="Always “negative”: 54 of 100 match the human label, 95% interval 44 to 63"><i class="wk-ref" style="left:75%"></i><i class="wk-range" style="left:44.3%;width:19.1%"></i><i class="wk-dot wk-muted" style="left:54.0%"></i></div>
+<div></div><div class="wk-axis"><span style="left:0%">0</span><span style="left:20%">20</span><span style="left:40%">40</span><span style="left:60%">60</span><span style="left:80%">80</span><span style="left:100%">100</span></div></div>
+<figcaption>100 sentences from the Czech parliament; labels are negative, neutral or positive. Bars are 95% Wilson intervals. The vertical line marks 75: how often the two human coders agreed with each other on these sentences before they talked it over. Human labels: <a href="https://huggingface.co/datasets/classla/ParlaSent">ParlaSent</a>. Model labels and chart: this blog.</figcaption>
+</figure>
+<p><strong>The small Gemma model matched the human label on 77 sentences out of 100.</strong> Before the two human coders talked over their differences, they agreed with each other on 75. The two numbers measure different things, but they show the size of the problem: many of these sentences are hard to label for anyone. Where the two coders agreed from the start, the small Gemma matched the human label on 65 of 75 sentences. Where they did not, it matched 12 of 25. The coders’ own paper says that agreement “has not reached high values” because “sentiment perception is a highly subjective matter” (Section 3.5).</p>
+<p>The full comparison uses the same agreement score as the previous issue:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><span class="im" style="color: #00769E;
+background-color: null;
+font-style: inherit;">import</span> polars <span class="im" style="color: #00769E;
+background-color: null;
+font-style: inherit;">as</span> pl</span>
+<span id="cb2-2"></span>
+<span id="cb2-3">labels <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> pl.read_csv(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"data/czech_labels.csv"</span>)</span>
+<span id="cb2-4">match  <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">lambda</span> a, b: (labels[a] <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">==</span> labels[b]).<span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">sum</span>()</span>
+<span id="cb2-5"></span>
+<span id="cb2-6"><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">def</span> alpha(a, b):</span>
+<span id="cb2-7">    <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">"""Krippendorff's alpha for two raters: 1 = full agreement, 0 = chance."""</span></span>
+<span id="cb2-8">    n <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">len</span>(labels) <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span></span>
+<span id="cb2-9">    disagree <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> (labels[a] <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">!=</span> labels[b]).<span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">sum</span>() <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> n</span>
+<span id="cb2-10">    totals <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> pl.concat([labels[a], labels[b].alias(a)]).value_counts()[<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"count"</span>]</span>
+<span id="cb2-11">    expected <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> (totals <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> (totals <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>)).<span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">sum</span>() <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> (n <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> (n <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>))</span>
+<span id="cb2-12">    <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">return</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> disagree <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> expected</span>
+<span id="cb2-13"></span>
+<span id="cb2-14">models <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> [<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"gemma4_e4b"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"gemma4_e4b_czech_prompt"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"gemma4_12b"</span>,</span>
+<span id="cb2-15">          <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"ministral3_8b"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"ministral3_8b_czech_prompt"</span>]</span>
+<span id="cb2-16">recall <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">lambda</span> m, v: (labels.<span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">filter</span>(pl.col(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"human"</span>) <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">==</span> v)[m] <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">==</span> v).mean()</span>
+<span id="cb2-17"></span>
+<span id="cb2-18"><span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">print</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"coder 1 vs coder 2:"</span>, match(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"coder1"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"coder2"</span>),</span>
+<span id="cb2-19">      <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"of 100, alpha"</span>, <span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">round</span>(alpha(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"coder1"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"coder2"</span>), <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>))</span>
+<span id="cb2-20"><span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">print</span>(pl.DataFrame([{</span>
+<span id="cb2-21">    <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"model"</span>: m, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"match"</span>: match(m, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"human"</span>), <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"alpha"</span>: <span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">round</span>(alpha(m, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"human"</span>), <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>),</span>
+<span id="cb2-22">    <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">**</span>{v: <span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">round</span>(recall(m, v), <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>) <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">for</span> v <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">in</span> (<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"negative"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"neutral"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"positive"</span>)},</span>
+<span id="cb2-23">} <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">for</span> m <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">in</span> models]))</span></code></pre></div></div>
+<pre><code>coder 1 vs coder 2: 75 of 100, alpha 0.56
+
+(table borders removed)
+model                       match  alpha  negative  neutral  positive
+gemma4_e4b                     77   0.61      0.83     0.69      0.73
+gemma4_e4b_czech_prompt        75   0.59      0.78     0.71      0.73
+gemma4_12b                     77   0.60      0.76     0.89      0.45
+ministral3_8b                  70   0.46      0.81     0.66      0.27
+ministral3_8b_czech_prompt     71   0.49      0.80     0.71      0.27</code></pre>
+<p>The last three columns show how many of the sentences with each human label the model also gave that label. Only 11 sentences were positive, so read the last column with care.</p>
+<p>Four things stand out:</p>
+<ul>
+<li><strong>Bigger was not better here.</strong> Gemma 4 12B also matched 77 sentences, though not the same ones. It was better at spotting neutral sentences and worse at positive ones.</li>
+<li><strong>The language of the prompt made little difference.</strong> With the instructions in Czech, the small Gemma gave the same label for 95 of the 100 sentences, and Ministral for 91.</li>
+<li><strong>Repeating the run changed nothing.</strong> The small Gemma and Ministral each gave 100 identical answers the second time.</li>
+<li><strong>It was slow but free.</strong> The small Gemma took between 0.6 and 1.3 seconds per sentence, depending on the run. A million sentences would keep this machine busy for one to two weeks.</li>
+</ul>
+<section id="where-the-models-go-wrong" class="level3">
+<h3 class="anchored" data-anchor-id="where-the-models-go-wrong">Where the models go wrong</h3>
+<p>Irony is one trap. Gemma 4 E4B and Ministral read this sentence as positive:</p>
+<blockquote class="blockquote">
+<p>Jsem fascinována tím, co tady teď zaznělo od paní ministryně Marksové.</p>
+<p><em>(“I am fascinated by what we have just heard from Minister Marksová.”)</em></p>
+</blockquote>
+<p>The human label is negative, and only the larger Gemma saw it. One of the two coders missed it at first too. The next sentence fooled all three models:</p>
+<blockquote class="blockquote">
+<p>V té souvislosti by bylo skvělé, kdyby Parlament a Poslanecká sněmovna mohly přijmout usnesení, že se jednalo o zločin proti lidskosti a genocidu.</p>
+<p><em>(“In that connection it would be great if Parliament and the Chamber of Deputies could adopt a resolution that this was a crime against humanity and genocide.”)</em></p>
+</blockquote>
+<p>Both coders called it negative. Our guess is that the models followed “it would be great” and the coders followed the genocide.</p>
+</section>
+<section id="the-same-models-on-last-issues-tweets" class="level3">
+<h3 class="anchored" data-anchor-id="the-same-models-on-last-issues-tweets">The same models on last issue’s tweets</h3>
+<p>We also gave the models the 100 tweets about Donald Trump from the prompt stability paper, with the paper’s original prompt. GPT-3.5 Turbo matched the human label on 75 of them. Gemma 4 E4B matched 78, Gemma 4 12B 80 and Ministral 80. The gaps are too small to rank the models, but on this task the free ones did no worse than the model that was shut down.</p>
+<p><strong>Limits.</strong> This is a small test: 100 sentences and one simple question. The intervals in the chart overlap, so it does not show which model is best. ParlaSent picked its sentences partly by words with a positive or negative meaning, so the shares say nothing about the real tone of the Czech parliament. The dataset has been public since 2023, and we cannot rule out that the models saw it in training. We could not test Qwen4: our version of llama.cpp could not read it yet, and its compressed files take up 35 GB, more than twice the memory of our machine.</p>
+</section>
+</section>
+<section id="what-a-benchmark-says" class="level2">
+<h2 class="anchored" data-anchor-id="what-a-benchmark-says">What a benchmark says</h2>
+<p>Sentiment in one sentence is a narrow task. For broader ones, look at <a href="https://aclanthology.org/2025.tacl-1.50/">BenCzechMark</a> (Fajcik et al.&nbsp;2025), a set of tasks in Czech, most of them originally written in Czech. Its overall score “is the average across all category scores”, where each task counts how many head-to-head comparisons a model wins (<a href="https://huggingface.co/spaces/CZLC/BenCzechMark">leaderboard notes</a>).</p>
+<figure class="wk figure">
+<p class="wk-title">On a broad Czech benchmark, the small models fall far behind</p>
+<div class="wk-bars">
+<div class="wk-lab">DeepSeek V4 Flash 0731</div><div class="wk-barrow"><i class="wk-bar" style="width:69.7%"></i><b>81</b></div>
+<div class="wk-lab">Gemma 4 31B</div><div class="wk-barrow"><i class="wk-bar" style="width:61.7%"></i><b>72</b></div>
+<div class="wk-lab">Qwen3.6 27B</div><div class="wk-barrow"><i class="wk-bar" style="width:60.0%"></i><b>70</b></div>
+<div class="wk-lab">Qwen3.6 35B-A3B</div><div class="wk-barrow"><i class="wk-bar" style="width:56.7%"></i><b>66</b></div>
+<div class="wk-lab">Gemma 4 26B A4B</div><div class="wk-barrow"><i class="wk-bar" style="width:52.5%"></i><b>61</b></div>
+<div class="wk-lab">Gemma 4 E4B</div><div class="wk-barrow"><i class="wk-bar wk-accentbar" style="width:37.9%"></i><b>44</b></div>
+<div class="wk-lab">Apertus 8B</div><div class="wk-barrow"><i class="wk-bar" style="width:34.9%"></i><b>41</b></div>
+<div class="wk-lab">Gemma 4 E2B</div><div class="wk-barrow"><i class="wk-bar" style="width:26.3%"></i><b>31</b></div>
+</div>
+<figcaption>BenCzechMark overall Duel Win Score: the average share of pairwise comparisons a model wins. Selected models. Leaderboard scores as republished by <a href="https://www.benchmarkalmanac.com/benchmarks/benczechmark/">Benchmark Almanac</a>, 26 December 2026. The highlighted model matched 77 of 100 labels in our test. Chart: this blog.</figcaption>
+</figure>
+<p>The Gemma 4 E4B that did well on our sentences scores 44 here, against 72 for its 31B sibling. The two tests measure different things, but the gap is a warning: a small model can be fine for a simple label and still be a poor choice for anything that needs deeper Czech. The leaderboard does not yet list Qwen4, Ministral 3, or any current GPT, Claude or Gemini model.</p>
+</section>
+<section id="what-it-costs-to-rent-instead" class="level2">
+<h2 class="anchored" data-anchor-id="what-it-costs-to-rent-instead">What it costs to rent instead</h2>
+<p>Prices at the cheap end fell sharply this autumn. OpenAI announced its September models as “reducing API prices for Sol and Luna by 50%” (<a href="https://openai.com/index/introducing-gpt-6-sol-and-luna/">OpenAI</a>). Claude Haiku 5.5, out on 7 October, costs $0.10 per million input tokens, a tenth of <a href="https://thenewstack.io/anthropic-claude-haiku-5-5/">the $1 that Haiku 4.5 cost</a>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1">sentences  <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1_000_000</span></span>
+<span id="cb4-2">tokens_in  <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">101</span>      <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># average in our test, prompt included</span></span>
+<span id="cb4-3">tokens_out <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span></span>
+<span id="cb4-4">price_in, price_out <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.05</span>, <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.25</span>   <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># dollars per million tokens, Haiku 5.5 or GPT-6 Luna, batch</span></span>
+<span id="cb4-5"></span>
+<span id="cb4-6"><span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">print</span>(<span class="ss" style="color: #20794D;
+background-color: null;
+font-style: inherit;">f"$</span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">{</span>sentences <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> (tokens_in <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> price_in <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> tokens_out <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> price_out) <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1e6</span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:.2f}</span><span class="ss" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"</span>)</span></code></pre></div></div>
+<pre><code>$5.55</code></pre>
+<figure class="wk figure">
+<p class="wk-title">Labelling a million short sentences costs from about $6 to about $440</p>
+<div class="wk-bars">
+<div class="wk-lab">Claude Haiku 5.5<small>Anthropic</small></div><div class="wk-barrow"><i class="wk-bar wk-accentbar" style="width:1.0%"></i><b>$6</b></div>
+<div class="wk-lab">GPT-6 Luna<small>OpenAI</small></div><div class="wk-barrow"><i class="wk-bar wk-accentbar" style="width:1.0%"></i><b>$6</b></div>
+<div class="wk-lab">Gemini 3.1 Flash-Lite<small>Google</small></div><div class="wk-barrow"><i class="wk-bar" style="width:2.5%"></i><b>$14</b></div>
+<div class="wk-lab">GPT-6.2 Sol<small>OpenAI</small></div><div class="wk-barrow"><i class="wk-bar" style="width:19.5%"></i><b>$111</b></div>
+<div class="wk-lab">Claude Sonnet 5.6<small>Anthropic</small></div><div class="wk-barrow"><i class="wk-bar" style="width:19.5%"></i><b>$111</b></div>
+<div class="wk-lab">Gemini 4 Neon<small>Google</small></div><div class="wk-barrow"><i class="wk-bar" style="width:29.2%"></i><b>$166</b></div>
+<div class="wk-lab">Claude Opus 5.6<small>Anthropic</small></div><div class="wk-barrow"><i class="wk-bar" style="width:39.0%"></i><b>$222</b></div>
+<div class="wk-lab">Gemini 4 Carbon<small>Google</small></div><div class="wk-barrow"><i class="wk-bar" style="width:39.0%"></i><b>$222</b></div>
+<div class="wk-lab">GPT-6.3 Astra<small>OpenAI</small></div><div class="wk-barrow"><i class="wk-bar" style="width:78.0%"></i><b>$444</b></div>
+<div class="wk-lab">Claude Fable 5.2<small>Anthropic</small></div><div class="wk-barrow"><i class="wk-bar" style="width:78.0%"></i><b>$444</b></div>
+</div>
+<figcaption>Batch prices on 28 December 2026 from the <a href="https://developers.openai.com/api/docs/pricing">OpenAI</a>, <a href="https://platform.claude.com/docs/en/about-claude/pricing">Anthropic</a> and <a href="https://cloud.google.com/vertex-ai/generative-ai/pricing">Google</a> price pages, times 101 input and 2 output tokens per sentence, as measured in our test with Gemma 4. Each company counts tokens in its own way, and models that reason before they answer bill for that text too, so real bills can be much higher. Calculation: this blog.</figcaption>
+</figure>
+<p>For short texts, then, price is rarely the reason to run your own model any more. Control over the version is, and so is privacy.</p>
+</section>
+<section id="which-model-for-which-job" class="level2">
+<h2 class="anchored" data-anchor-id="which-model-for-which-job">Which model for which job</h2>
+<p><strong>Rented models</strong></p>
+<ul>
+<li><strong>Claude Haiku 5.5 and GPT-6 Luna: large, simple labelling jobs.</strong> Both cost the same. OpenAI’s <a href="https://developers.openai.com/api/docs/models/gpt-6-luna">page for Luna</a> lists a single model name and no dated snapshot, so write down the date of every run.</li>
+<li><strong>Claude Opus 5.6 and Sonnet 5.6, GPT-6.2 Sol and GPT-6.3 Astra, Gemini 4: long documents and difficult codebooks.</strong> The Claude pair is one week old (<a href="https://claude.com/changelog/claude-opus-5-6-and-sonnet-5-6">21 December</a>). Check the terms before sending interviews or other personal data: “Claude Opus 5.6 requires 30-day data retention unless your organization is eligible to use it with zero data retention” (<a href="https://platform.claude.com/docs/en/models/opus-5-6/migration-guide">Anthropic, migration guide</a>).</li>
+</ul>
+<p><strong>Open models you can download</strong></p>
+<ul>
+<li><strong><a href="https://huggingface.co/google/gemma-4-E4B-it">Gemma 4</a> (Google): the easiest start.</strong> Five sizes, from phone to workstation, under the Apache 2.0 licence. The card promises “[o]ut-of-the-box support for 35+ languages, pre-trained on 140+ languages”.</li>
+<li><strong><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Qwen4-35B-A3B</a> (Alibaba, December): more capable, still Apache 2.0.</strong> It activates only 3 of its 35 billion parameters at a time, which keeps it fast. The card does not list languages or describe the training data.</li>
+<li><strong><a href="https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview">Mistral 5 Nano Preview</a> (Mistral, 17 December): the one to watch for Central Europe.</strong> Its card lists Czech, Slovak, Polish and Hungarian among roughly 50 languages, and says it “gives researchers a frontier-class model they can run and fine-tune locally”. “Locally” here means a data-centre graphics card, an H100 or H200. Its licence asks companies with revenue above one billion dollars, and those that resell access to the model, for a separate contract. The card also warns that it “can be sensitive to prompt formatting”.</li>
+<li><strong><a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214">DeepSeek-V4.1-Flash-1214</a> (DeepSeek, 14 December): open, but not for your own machine.</strong> It has about 763 billion parameters under the MIT licence. The dated name is good practice: you can cite exactly what you used.</li>
+</ul>
+<p><strong>Open data too</strong></p>
+<p>Most “open” models share the finished file and say little about what they were trained on. Two European projects go further, which matters if you need to know whether your texts were in the training data:</p>
+<ul>
+<li><strong><a href="https://arxiv.org/abs/2610.15542">Apertus 1.5</a> (Swiss AI Initiative)</strong> aims at “open weights, open data, open code, open recipes, and open values” (Section 1). Downloading it means sharing your e-mail address and username with the authors.</li>
+<li><strong><a href="https://arxiv.org/abs/2602.05879">EuroLLM-22B</a></strong> covers “the 24 official EU languages”, Czech among them, and its authors also released their web training data and code.</li>
+</ul>
+</section>
+<section id="try-it-this-week" class="level2">
+<h2 class="anchored" data-anchor-id="try-it-this-week">Try it this week</h2>
+<p>Take 100 texts that you have already coded by hand. Install <a href="https://ollama.com/">Ollama</a> or <a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a>, download Gemma 4, and run <a href="label.py">label.py</a> with your own prompt and texts. If the match is close to what your human coders reach with each other, you have a model that nobody can switch off. Keep the model file, or at least its exact name and checksum, with your replication data.</p>
+</section>
+<section id="bibliographic-notes" class="level2">
+<h2 class="anchored" data-anchor-id="bibliographic-notes">Bibliographic notes</h2>
+<ul>
+<li><strong>ParlaSent.</strong> Mochtak, M., Rupnik, P., &amp; Ljubešić, N. (2023). <em>The ParlaSent multilingual training dataset for sentiment identification in parliamentary proceedings.</em> <a href="https://arxiv.org/abs/2309.09783">arXiv:2309.09783</a>. Data: <a href="https://huggingface.co/datasets/classla/ParlaSent">Hugging Face</a>, CC BY-SA 4.0. Paper read in part; Czech data relabelled here.</li>
+<li><strong>BenCzechMark.</strong> Fajcik, M., Docekal, M., Dolezal, J., et al.&nbsp;(2025). <em>BenCzechMark: A Czech-Centric Multitask and Multimetric Benchmark for Large Language Models with Duel Scoring Mechanism.</em> TACL, 13, 1068–1095. DOI <a href="https://doi.org/10.1162/tacl.a.32">10.1162/tacl.a.32</a>. Abstract and leaderboard notes only.</li>
+<li><strong>Apertus 1.5.</strong> Project Apertus, Xu, Y., Turki, Y., et al.&nbsp;(2026). <em>Apertus 1.5: From Open Text Models to Open Multimodal Reasoners.</em> <a href="https://arxiv.org/abs/2610.15542">arXiv:2610.15542</a>. Read in part.</li>
+<li><strong>EuroLLM-22B.</strong> Ramos, M. M., Alves, D. M., Gisserot-Boukhlef, H., et al.&nbsp;(2026). <em>EuroLLM-22B: Technical Report.</em> <a href="https://arxiv.org/abs/2602.05879">arXiv:2602.05879</a>. Read in part.</li>
+<li><strong>Prompt stability data.</strong> Barrie, C., Palaiologou, E., &amp; Törnberg, P. (2026). DOI <a href="https://doi.org/10.1017/psrm.2026.10159">10.1017/psrm.2026.10159</a>. Data and code: <a href="https://github.com/cjbarrie/promptstability_analysis">GitHub</a>.</li>
+<li><strong>Model cards, prices and shutdown dates</strong> come from the pages linked in the text, read on 28 December 2026. They change often.</li>
+</ul>
+<p><strong>Reproduce the test.</strong> <a href="label.py">label.py</a> labels the sentences with a local model, <a href="analysis.py">analysis.py</a> computes the scores, and <a href="charts.py">charts.py</a> draws the charts. The labels are in <a href="data/czech_labels.csv">czech_labels.csv</a>, by row number in the original file; the sentences themselves stay in ParlaSent.</p>
+
+
+</section>
+
+ ]]></description>
+  <category>Weekly</category>
+  <category>Models</category>
+  <category>LLMs</category>
+  <category>Text Annotation</category>
+  <guid>https://jakubstauber.com/blog/posts/2026-12-28-weekly-new-models-czech-test/</guid>
+  <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+  <media:content url="https://jakubstauber.com/blog/posts/2026-12-28-weekly-new-models-czech-test/cover.png" medium="image" type="image/png" height="90" width="144"/>
+</item>
 <item>
   <title>Is Your Prompt Part of Your Finding? New LLM Papers in the Journals</title>
   <dc:creator>Jakub Stauber</dc:creator>

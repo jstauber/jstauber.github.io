@@ -1,0 +1,1496 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Jakub Stauber">
+<meta name="dcterms.date" content="2026-12-28">
+<meta name="description" content="GPT-3.5 is gone and GPT-4o closes in January. Which new models could replace them, what they cost, and how three open ones do on Czech parliamentary speech.">
+
+<title>Your model has an expiry date: new LLMs for political research – Jakub Stauber</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../../">
+<link href="../../../assets/favicon.svg" rel="icon" type="image/svg+xml">
+<script src="../../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-dark-76fa0636f8f0471db87466b1bb44c0ae.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../../site_libs/bootstrap/bootstrap-eda6d349c1577040fd99b649042f7ccb.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-dark-9e64b39255f63df88307ea218a11abe6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../../site_libs/bootstrap/bootstrap-eda6d349c1577040fd99b649042f7ccb.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&amp;display=swap" rel="stylesheet">
+<meta name="author" content="Mgr. Jakub Stauber, Ph.D.">
+<meta name="keywords" content="Jakub Stauber, Political Science, Charles University, FSV UK, Political Parties, Quantitative Methods, Natural Language Processing, European Security, GLOWIN, SYRI, AuthLIB, Czech Politics">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://jakubstauber.com/#person",
+  "name": "Jakub Stauber",
+  "honorificPrefix": "Mgr.",
+  "honorificSuffix": "Ph.D.",
+  "jobTitle": "Assistant Professor of Political Science",
+  "url": "https://jakubstauber.com/",
+  "image": "https://jakubstauber.com/assets/profile.jpg",
+  "email": "mailto:jakub.stauber@fsv.cuni.cz",
+  "worksFor": {
+    "@type": "CollegeOrUniversity",
+    "name": "Charles University, Faculty of Social Sciences, Institute of Political Studies",
+    "url": "https://ips.fsv.cuni.cz/"
+  },
+  "knowsAbout": [
+    "Political Parties and Party Systems",
+    "Quantitative Methods in Political Science",
+    "Natural Language Processing and Political Text Analysis",
+    "Large Language Models in Social Science",
+    "European Security and Defense Spending",
+    "Central and Eastern European Politics"
+  ],
+  "award": [
+    "Annual Best Paper Prize (2025), ECPR Standing Group on Central and East European Politics"
+  ],
+  "knowsLanguage": ["cs", "en", "fr", "de"],
+  "sameAs": [
+    "https://orcid.org/0000-0002-5548-5178",
+    "https://scholar.google.com/citations?user=RZ_TSfwAAAAJ&hl=en",
+    "https://github.com/jstauber",
+    "https://www.researchgate.net/profile/Jakub-Stauber",
+    "https://www.linkedin.com/in/jakub-stauber-51124750/",
+    "https://science.fsv.cuni.cz/lide/mgr-jakub-stauber-ph-d/",
+    "https://cs.wikipedia.org/wiki/Jakub_Stauber",
+    "https://www.wikidata.org/wiki/Q138018421",
+    "https://x.com/jstauber01"
+  ]
+}
+</script>
+<!-- Umami Cloud Analytics (Hobby Plan — Cookieless, GDPR-Compliant) -->
+<script defer="" src="https://cloud.umami.is/script.js" data-website-id="bc446604-0b1a-4065-b5ef-5770be96f341" data-domains="jakubstauber.com,www.jakubstauber.com,jstauber.github.io" data-exclude-search="true" data-exclude-hash="true"></script>
+
+
+<link rel="stylesheet" href="../../../assets/site.css">
+<meta property="og:title" content="Your model has an expiry date: new LLMs for political research – Jakub Stauber">
+<meta property="og:description" content="GPT-3.5 is gone and GPT-4o closes in January. Which new models could replace them, what they cost, and how three open ones do on Czech parliamentary speech.">
+<meta property="og:image" content="https://jakubstauber.com/blog/posts/2026-12-28-weekly-new-models-czech-test/cover.png">
+<meta property="og:site_name" content="Jakub Stauber, Ph.D.&nbsp;| Charles University">
+<meta property="og:locale" content="en_US">
+<meta property="og:image:height" content="800">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:alt" content="Dot chart: how often three open models match human sentiment labels on 100 Czech parliamentary sentences">
+<meta name="twitter:title" content="Your model has an expiry date: new LLMs for political research – Jakub Stauber">
+<meta name="twitter:description" content="GPT-3.5 is gone and GPT-4o closes in January. Which new models could replace them, what they cost, and how three open ones do on Czech parliamentary speech.">
+<meta name="twitter:image" content="https://jakubstauber.com/blog/posts/2026-12-28-weekly-new-models-czech-test/cover.png">
+<meta name="twitter:creator" content="@jstauber01">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image:alt" content="Dot chart: how often three open models match human sentiment labels on 100 Czech parliamentary sentences">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../../index.html">
+    <span class="navbar-title">Jakub Stauber</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../../research.html"> 
+<span class="menu-text">Research</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../publications.html"> 
+<span class="menu-text">Publications</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../teaching.html"> 
+<span class="menu-text">Teaching</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../media.html"> 
+<span class="menu-text">Media</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../blog/index.html"> 
+<span class="menu-text">Notes</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../cv.html"> 
+<span class="menu-text">CV</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../about.html"> 
+<span class="menu-text">Contact</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#the-model-in-your-paper-may-no-longer-exist" id="toc-the-model-in-your-paper-may-no-longer-exist" class="nav-link active" data-scroll-target="#the-model-in-your-paper-may-no-longer-exist">The model in your paper may no longer exist</a></li>
+  <li><a href="#test-can-a-free-model-read-the-czech-parliament" id="toc-test-can-a-free-model-read-the-czech-parliament" class="nav-link" data-scroll-target="#test-can-a-free-model-read-the-czech-parliament">Test: can a free model read the Czech parliament?</a>
+  <ul class="collapse">
+  <li><a href="#where-the-models-go-wrong" id="toc-where-the-models-go-wrong" class="nav-link" data-scroll-target="#where-the-models-go-wrong">Where the models go wrong</a></li>
+  <li><a href="#the-same-models-on-last-issues-tweets" id="toc-the-same-models-on-last-issues-tweets" class="nav-link" data-scroll-target="#the-same-models-on-last-issues-tweets">The same models on last issue’s tweets</a></li>
+  </ul></li>
+  <li><a href="#what-a-benchmark-says" id="toc-what-a-benchmark-says" class="nav-link" data-scroll-target="#what-a-benchmark-says">What a benchmark says</a></li>
+  <li><a href="#what-it-costs-to-rent-instead" id="toc-what-it-costs-to-rent-instead" class="nav-link" data-scroll-target="#what-it-costs-to-rent-instead">What it costs to rent instead</a></li>
+  <li><a href="#which-model-for-which-job" id="toc-which-model-for-which-job" class="nav-link" data-scroll-target="#which-model-for-which-job">Which model for which job</a></li>
+  <li><a href="#try-it-this-week" id="toc-try-it-this-week" class="nav-link" data-scroll-target="#try-it-this-week">Try it this week</a></li>
+  <li><a href="#bibliographic-notes" id="toc-bibliographic-notes" class="nav-link" data-scroll-target="#bibliographic-notes">Bibliographic notes</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Your model has an expiry date: new LLMs for political research</h1>
+  <div class="quarto-categories">
+    <div class="quarto-category">Weekly</div>
+    <div class="quarto-category">Models</div>
+    <div class="quarto-category">LLMs</div>
+    <div class="quarto-category">Text Annotation</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    GPT-3.5 is gone and GPT-4o closes in January. Which new models could replace them, what they cost, and how three open ones do on Czech parliamentary speech.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Jakub Stauber </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 28, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<style>
+.wk{margin:var(--space-4) 0;padding:var(--space-3) 0;border-top:1px solid var(--color-border-strong);border-bottom:1px solid var(--color-border)}
+.wk p{max-width:none}
+.wk .wk-title{font-family:var(--font-display);font-weight:700;font-size:1.125rem;line-height:1.3;color:var(--color-ink);margin:0 0 var(--space-2)}
+.wk figcaption{font-size:.8125rem;line-height:1.5;color:var(--color-ink-muted);margin-top:var(--space-2);text-align:left}
+.wk .wk-legend{display:flex;flex-wrap:wrap;gap:4px var(--space-3);font-size:.8125rem;color:var(--color-ink-muted);margin:0 0 var(--space-2)}
+.wk-legend span{display:inline-flex;align-items:center;gap:var(--space-1)}
+.wk-key{width:12px;height:12px;border-radius:50%;display:inline-block}
+.wk-key-line{width:24px;height:2px;background:var(--color-ink-subtle);display:inline-block}
+.wk-open{background:var(--color-bg);border:2px solid var(--color-ink)}
+.wk-accent{background:var(--color-accent)}
+.wk-dumb,.wk-bars{display:grid;grid-template-columns:minmax(120px,250px) 1fr;column-gap:var(--space-3);align-items:center}
+.wk-lab{font-size:.875rem;line-height:1.3;color:var(--color-ink);padding:4px 0}
+.wk-lab small{display:block;color:var(--color-ink-muted);font-size:.8125rem}
+.wk-track{position:relative;height:28px;margin-right:12px;border-bottom:1px solid var(--color-border)}
+.wk-track i{position:absolute;display:block}
+.wk-ref{top:0;bottom:0;width:1px;background:var(--color-ink-subtle)}
+.wk-range{top:13px;height:2px;background:var(--color-ink-subtle)}
+.wk-dot{top:8px;width:12px;height:12px;margin-left:-6px;border-radius:50%}
+.wk-axis{position:relative;height:24px;font-family:var(--font-mono);font-size:.75rem;color:var(--color-ink-muted)}
+.wk-dumb .wk-axis{margin-right:12px}
+.wk-axis span{position:absolute;top:6px;transform:translateX(-50%)}
+.wk-swarm .wk-axis{border-top:1px solid var(--color-border)}
+.wk-swarm .wk-axis span:first-child{transform:none}
+.wk-swarm .wk-axis span:last-child{transform:translateX(-100%)}
+.wk svg{display:block;width:100%;height:auto;overflow:visible}
+.wk .wk-lane{font-size:.875rem;line-height:1.4;color:var(--color-ink-muted);margin:var(--space-2) 0 var(--space-1)}
+.wk .wk-lane strong{color:var(--color-ink);margin-right:var(--space-1)}
+.wk-fill-accent{fill:var(--color-accent)}
+.wk-fill-ink{fill:var(--color-ink-subtle)}
+.wk-fill-empty{fill:var(--color-border)}
+.wk circle:hover{stroke:var(--color-ink);stroke-width:4}
+.wk-human{stroke:var(--color-ink);stroke-width:2;stroke-dasharray:8 6}
+.wk-barrow{display:flex;align-items:center;gap:var(--space-1);min-height:36px}
+.wk-bar{display:block;height:16px;background:var(--color-ink-subtle);border-radius:0 4px 4px 0;flex:none}
+.wk-accentbar{background:var(--color-accent)}
+.wk-barrow b{font-family:var(--font-mono);font-weight:500;font-size:.8125rem;color:var(--color-ink);white-space:nowrap}
+@media (max-width:600px){.wk-time .wk-axis .wk-opt{display:none}}
+.wk-hollow{background:var(--color-bg);border:2px solid var(--color-accent)}
+.wk-muted{background:var(--color-ink-subtle)}
+#quarto-appendix.default{background:transparent}
+@media (max-width:600px){.wk-bars{grid-template-columns:1fr}.wk-dumb{grid-template-columns:120px 1fr;column-gap:var(--space-2)}.wk-lab{font-size:.8125rem}}
+</style>
+<p><em>This is the new models issue of a weekly series on LLMs and tools for political data analysis. The other weeks cover preprints, tools, and journals.</em></p>
+<section id="the-model-in-your-paper-may-no-longer-exist" class="level2">
+<h2 class="anchored" data-anchor-id="the-model-in-your-paper-may-no-longer-exist">The model in your paper may no longer exist</h2>
+<p><a href="../../../blog/posts/2026-12-27-weekly-journals-prompt-stability/index.html">The lead paper of the previous issue</a> measured prompt stability with GPT-3.5 Turbo. Nobody can repeat that measurement through OpenAI’s API today: the model was <a href="https://developers.openai.com/api/docs/deprecations">shut down on 23 October 2026</a>, together with GPT-4. OpenAI defines the state plainly:</p>
+<blockquote class="blockquote">
+<p>The model no longer accepts requests through the standard API. <em>(OpenAI, Deprecations)</em></p>
+</blockquote>
+<p>GPT-4o and GPT-4o mini follow on 14 January 2027. If a paper of yours under review depends on them, run any checks a reviewer might ask for before then.</p>
+<figure class="wk figure">
+<p class="wk-title">GPT-3.5 and GPT-4 are gone, and GPT-4o is next</p>
+<p class="wk-legend"><span><i class="wk-key wk-accent"></i>shut down</span><span><i class="wk-key wk-hollow"></i>shutdown date announced</span><span><i class="wk-key wk-muted"></i>earliest possible retirement</span></p>
+<div class="wk-dumb wk-time">
+<div class="wk-lab">GPT-3.5 Turbo<small>23 Oct 2026</small></div><div class="wk-track" role="img" aria-label="GPT-3.5 Turbo: shut down 23 Oct 2026" title="GPT-3.5 Turbo: shut down 23 Oct 2026"><i class="wk-ref" style="left:19.3%"></i><i class="wk-dot wk-accent" style="left:4.8%"></i></div>
+<div class="wk-lab">GPT-4<small>23 Oct 2026</small></div><div class="wk-track" role="img" aria-label="GPT-4: shut down 23 Oct 2026" title="GPT-4: shut down 23 Oct 2026"><i class="wk-ref" style="left:19.3%"></i><i class="wk-dot wk-accent" style="left:4.8%"></i></div>
+<div class="wk-lab">Claude Sonnet 4.5<small>30 Nov 2026</small></div><div class="wk-track" role="img" aria-label="Claude Sonnet 4.5: shut down 30 Nov 2026" title="Claude Sonnet 4.5: shut down 30 Nov 2026"><i class="wk-ref" style="left:19.3%"></i><i class="wk-dot wk-accent" style="left:13.1%"></i></div>
+<div class="wk-lab">GPT-4o and 4o mini<small>14 Jan 2027</small></div><div class="wk-track" role="img" aria-label="GPT-4o and 4o mini: shutdown announced for 14 Jan 2027" title="GPT-4o and 4o mini: shutdown announced for 14 Jan 2027"><i class="wk-ref" style="left:19.3%"></i><i class="wk-dot wk-hollow" style="left:23.0%"></i></div>
+<div class="wk-lab">Claude Opus 4.5<small>22 Jan 2027</small></div><div class="wk-track" role="img" aria-label="Claude Opus 4.5: shutdown announced for 22 Jan 2027" title="Claude Opus 4.5: shutdown announced for 22 Jan 2027"><i class="wk-ref" style="left:19.3%"></i><i class="wk-dot wk-hollow" style="left:24.7%"></i></div>
+<div class="wk-lab">Claude Haiku 5.5<small>7 Oct 2027</small></div><div class="wk-track" role="img" aria-label="Claude Haiku 5.5: will not retire before 7 Oct 2027" title="Claude Haiku 5.5: will not retire before 7 Oct 2027"><i class="wk-ref" style="left:19.3%"></i><i class="wk-dot wk-muted" style="left:81.2%"></i></div>
+<div class="wk-lab">Claude Sonnet 5.6<small>21 Dec 2027</small></div><div class="wk-track" role="img" aria-label="Claude Sonnet 5.6: will not retire before 21 Dec 2027" title="Claude Sonnet 5.6: will not retire before 21 Dec 2027"><i class="wk-ref" style="left:19.3%"></i><i class="wk-dot wk-muted" style="left:97.6%"></i></div>
+<div></div><div class="wk-axis"><span class="" style="left:20.1%">Jan 2027</span><span class="wk-opt" style="left:39.8%">Apr</span><span class="" style="left:59.7%">Jul</span><span class="wk-opt" style="left:79.9%">Oct</span><span class="" style="left:97.4%">Dec</span></div></div>
+<figcaption>The vertical line is the date of this post. Dates from the <a href="https://developers.openai.com/api/docs/deprecations">OpenAI</a> and <a href="https://platform.claude.com/docs/en/about-claude/model-deprecations">Anthropic</a> deprecation pages, read on 28 December 2026. They cover the companies’ own APIs; cloud resellers can keep other dates. Chart: this blog.</figcaption>
+</figure>
+<p>Anthropic promises that “[f]or publicly released models, Anthropic gives at least 60 days’ notice before retirement”, and names the cost to people like us:</p>
+<blockquote class="blockquote">
+<p>Researchers lose access to models for ongoing and comparative studies. <em>(Anthropic, Model deprecations)</em></p>
+</blockquote>
+<p>Two quieter changes matter as much for replication:</p>
+<ul>
+<li><strong>The name can stay while the model changes.</strong> DeepSeek still accepts its old model names, “but the corresponding models have been retired, their requests are served by the DeepSeek-V4.1-Flash-1214 model” (<a href="https://api-docs.deepseek.com/quick_start/pricing">DeepSeek, Models &amp; Pricing</a>). A script from the summer still runs, but it now measures something else.</li>
+<li><strong>“Temperature 0” is going away.</strong> In Anthropic’s newest API version, “a request that sends <code>temperature</code>, <code>top_p</code>, or <code>top_k</code> returns a 400 error, even at the parameter’s default value” (<a href="https://platform.claude.com/docs/en/api/migration-2026-10-21#sampling-parameters">Anthropic, API migration</a>).</li>
+</ul>
+<p>An open model avoids all three problems, because the file on your disk does not change. So the practical question is whether the new open models are good enough.</p>
+</section>
+<section id="test-can-a-free-model-read-the-czech-parliament" class="level2">
+<h2 class="anchored" data-anchor-id="test-can-a-free-model-read-the-czech-parliament">Test: can a free model read the Czech parliament?</h2>
+<p>Model announcements report scores for coding, maths and long tasks for agents. They rarely say anything about political text in a smaller language, so we ran a small test of our own.</p>
+<p><strong>The texts.</strong> <a href="https://huggingface.co/datasets/classla/ParlaSent">ParlaSent</a> (Mochtak, Rupnik &amp; Ljubešić 2023) holds sentences from several parliaments, labelled for sentiment by people. We took the first 100 Czech sentences. “Each seed-based dataset was annotated by two annotators, both being native speakers” (Section 3.5), who then discussed the cases where they differed.</p>
+<p><strong>The models.</strong> Three open models, compressed to 4 bits, on an ordinary cloud machine with four processor cores, 15 GB of memory and no graphics card. Reasoning was switched off, and the models could only answer <em>negative</em>, <em>neutral</em> or <em>positive</em>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>PROMPT <span class="op">=</span> (<span class="st">"The text below is one sentence from a debate in the Czech parliament. "</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>          <span class="st">"Classify the sentiment it expresses as negative, neutral or positive. "</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>          <span class="st">"Mixed sentences take the side they lean towards. "</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>          <span class="st">"Statements without any sentiment are neutral. "</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>          <span class="st">"Respond with one word: negative, neutral or positive."</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>body <span class="op">=</span> {</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">"messages"</span>: [{<span class="st">"role"</span>: <span class="st">"system"</span>, <span class="st">"content"</span>: PROMPT},</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>                 {<span class="st">"role"</span>: <span class="st">"user"</span>, <span class="st">"content"</span>: sentence}],</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">"temperature"</span>: <span class="dv">0</span>, <span class="st">"seed"</span>: <span class="dv">1</span>, <span class="st">"max_tokens"</span>: <span class="dv">8</span>,</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    <span class="st">"grammar"</span>: <span class="st">'root ::= "negative" | "neutral" | "positive"'</span>,</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    <span class="st">"chat_template_kwargs"</span>: {<span class="st">"enable_thinking"</span>: <span class="va">False</span>},</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<figure class="wk figure">
+<p class="wk-title">Sentences out of 100 where the model matches the human label</p>
+<div class="wk-dumb">
+<div class="wk-lab">Gemma 4 E4B<small>5 GB file</small></div><div class="wk-track" role="img" aria-label="Gemma 4 E4B: 77 of 100 match the human label, 95% interval 68 to 84" title="Gemma 4 E4B: 77 of 100 match the human label, 95% interval 68 to 84"><i class="wk-ref" style="left:75%"></i><i class="wk-range" style="left:67.8%;width:16.4%"></i><i class="wk-dot wk-accent" style="left:77.0%"></i></div>
+<div class="wk-lab">Gemma 4 E4B<small>prompt in Czech</small></div><div class="wk-track" role="img" aria-label="Gemma 4 E4B: 75 of 100 match the human label, 95% interval 66 to 82" title="Gemma 4 E4B: 75 of 100 match the human label, 95% interval 66 to 82"><i class="wk-ref" style="left:75%"></i><i class="wk-range" style="left:65.7%;width:16.8%"></i><i class="wk-dot wk-accent" style="left:75.0%"></i></div>
+<div class="wk-lab">Gemma 4 12B<small>7 GB file</small></div><div class="wk-track" role="img" aria-label="Gemma 4 12B: 77 of 100 match the human label, 95% interval 68 to 84" title="Gemma 4 12B: 77 of 100 match the human label, 95% interval 68 to 84"><i class="wk-ref" style="left:75%"></i><i class="wk-range" style="left:67.8%;width:16.4%"></i><i class="wk-dot wk-accent" style="left:77.0%"></i></div>
+<div class="wk-lab">Ministral 3 8B<small>5 GB file</small></div><div class="wk-track" role="img" aria-label="Ministral 3 8B: 70 of 100 match the human label, 95% interval 60 to 78" title="Ministral 3 8B: 70 of 100 match the human label, 95% interval 60 to 78"><i class="wk-ref" style="left:75%"></i><i class="wk-range" style="left:60.4%;width:17.7%"></i><i class="wk-dot wk-accent" style="left:70.0%"></i></div>
+<div class="wk-lab">Ministral 3 8B<small>prompt in Czech</small></div><div class="wk-track" role="img" aria-label="Ministral 3 8B: 71 of 100 match the human label, 95% interval 62 to 79" title="Ministral 3 8B: 71 of 100 match the human label, 95% interval 62 to 79"><i class="wk-ref" style="left:75%"></i><i class="wk-range" style="left:61.5%;width:17.5%"></i><i class="wk-dot wk-accent" style="left:71.0%"></i></div>
+<div class="wk-lab">Always “negative”<small>no model at all</small></div><div class="wk-track" role="img" aria-label="Always “negative”: 54 of 100 match the human label, 95% interval 44 to 63" title="Always “negative”: 54 of 100 match the human label, 95% interval 44 to 63"><i class="wk-ref" style="left:75%"></i><i class="wk-range" style="left:44.3%;width:19.1%"></i><i class="wk-dot wk-muted" style="left:54.0%"></i></div>
+<div></div><div class="wk-axis"><span style="left:0%">0</span><span style="left:20%">20</span><span style="left:40%">40</span><span style="left:60%">60</span><span style="left:80%">80</span><span style="left:100%">100</span></div></div>
+<figcaption>100 sentences from the Czech parliament; labels are negative, neutral or positive. Bars are 95% Wilson intervals. The vertical line marks 75: how often the two human coders agreed with each other on these sentences before they talked it over. Human labels: <a href="https://huggingface.co/datasets/classla/ParlaSent">ParlaSent</a>. Model labels and chart: this blog.</figcaption>
+</figure>
+<p><strong>The small Gemma model matched the human label on 77 sentences out of 100.</strong> Before the two human coders talked over their differences, they agreed with each other on 75. The two numbers measure different things, but they show the size of the problem: many of these sentences are hard to label for anyone. Where the two coders agreed from the start, the small Gemma matched the human label on 65 of 75 sentences. Where they did not, it matched 12 of 25. The coders’ own paper says that agreement “has not reached high values” because “sentiment perception is a highly subjective matter” (Section 3.5).</p>
+<p>The full comparison uses the same agreement score as the previous issue:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> polars <span class="im">as</span> pl</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>labels <span class="op">=</span> pl.read_csv(<span class="st">"data/czech_labels.csv"</span>)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>match  <span class="op">=</span> <span class="kw">lambda</span> a, b: (labels[a] <span class="op">==</span> labels[b]).<span class="bu">sum</span>()</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> alpha(a, b):</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Krippendorff's alpha for two raters: 1 = full agreement, 0 = chance."""</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    n <span class="op">=</span> <span class="bu">len</span>(labels) <span class="op">*</span> <span class="dv">2</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    disagree <span class="op">=</span> (labels[a] <span class="op">!=</span> labels[b]).<span class="bu">sum</span>() <span class="op">*</span> <span class="dv">2</span> <span class="op">/</span> n</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    totals <span class="op">=</span> pl.concat([labels[a], labels[b].alias(a)]).value_counts()[<span class="st">"count"</span>]</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>    expected <span class="op">=</span> <span class="dv">1</span> <span class="op">-</span> (totals <span class="op">*</span> (totals <span class="op">-</span> <span class="dv">1</span>)).<span class="bu">sum</span>() <span class="op">/</span> (n <span class="op">*</span> (n <span class="op">-</span> <span class="dv">1</span>))</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">1</span> <span class="op">-</span> disagree <span class="op">/</span> expected</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>models <span class="op">=</span> [<span class="st">"gemma4_e4b"</span>, <span class="st">"gemma4_e4b_czech_prompt"</span>, <span class="st">"gemma4_12b"</span>,</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>          <span class="st">"ministral3_8b"</span>, <span class="st">"ministral3_8b_czech_prompt"</span>]</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>recall <span class="op">=</span> <span class="kw">lambda</span> m, v: (labels.<span class="bu">filter</span>(pl.col(<span class="st">"human"</span>) <span class="op">==</span> v)[m] <span class="op">==</span> v).mean()</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"coder 1 vs coder 2:"</span>, match(<span class="st">"coder1"</span>, <span class="st">"coder2"</span>),</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>      <span class="st">"of 100, alpha"</span>, <span class="bu">round</span>(alpha(<span class="st">"coder1"</span>, <span class="st">"coder2"</span>), <span class="dv">2</span>))</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pl.DataFrame([{</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>    <span class="st">"model"</span>: m, <span class="st">"match"</span>: match(m, <span class="st">"human"</span>), <span class="st">"alpha"</span>: <span class="bu">round</span>(alpha(m, <span class="st">"human"</span>), <span class="dv">2</span>),</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>    <span class="op">**</span>{v: <span class="bu">round</span>(recall(m, v), <span class="dv">2</span>) <span class="cf">for</span> v <span class="kw">in</span> (<span class="st">"negative"</span>, <span class="st">"neutral"</span>, <span class="st">"positive"</span>)},</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>} <span class="cf">for</span> m <span class="kw">in</span> models]))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>coder 1 vs coder 2: 75 of 100, alpha 0.56
+
+(table borders removed)
+model                       match  alpha  negative  neutral  positive
+gemma4_e4b                     77   0.61      0.83     0.69      0.73
+gemma4_e4b_czech_prompt        75   0.59      0.78     0.71      0.73
+gemma4_12b                     77   0.60      0.76     0.89      0.45
+ministral3_8b                  70   0.46      0.81     0.66      0.27
+ministral3_8b_czech_prompt     71   0.49      0.80     0.71      0.27</code></pre>
+<p>The last three columns show how many of the sentences with each human label the model also gave that label. Only 11 sentences were positive, so read the last column with care.</p>
+<p>Four things stand out:</p>
+<ul>
+<li><strong>Bigger was not better here.</strong> Gemma 4 12B also matched 77 sentences, though not the same ones. It was better at spotting neutral sentences and worse at positive ones.</li>
+<li><strong>The language of the prompt made little difference.</strong> With the instructions in Czech, the small Gemma gave the same label for 95 of the 100 sentences, and Ministral for 91.</li>
+<li><strong>Repeating the run changed nothing.</strong> The small Gemma and Ministral each gave 100 identical answers the second time.</li>
+<li><strong>It was slow but free.</strong> The small Gemma took between 0.6 and 1.3 seconds per sentence, depending on the run. A million sentences would keep this machine busy for one to two weeks.</li>
+</ul>
+<section id="where-the-models-go-wrong" class="level3">
+<h3 class="anchored" data-anchor-id="where-the-models-go-wrong">Where the models go wrong</h3>
+<p>Irony is one trap. Gemma 4 E4B and Ministral read this sentence as positive:</p>
+<blockquote class="blockquote">
+<p>Jsem fascinována tím, co tady teď zaznělo od paní ministryně Marksové.</p>
+<p><em>(“I am fascinated by what we have just heard from Minister Marksová.”)</em></p>
+</blockquote>
+<p>The human label is negative, and only the larger Gemma saw it. One of the two coders missed it at first too. The next sentence fooled all three models:</p>
+<blockquote class="blockquote">
+<p>V té souvislosti by bylo skvělé, kdyby Parlament a Poslanecká sněmovna mohly přijmout usnesení, že se jednalo o zločin proti lidskosti a genocidu.</p>
+<p><em>(“In that connection it would be great if Parliament and the Chamber of Deputies could adopt a resolution that this was a crime against humanity and genocide.”)</em></p>
+</blockquote>
+<p>Both coders called it negative. Our guess is that the models followed “it would be great” and the coders followed the genocide.</p>
+</section>
+<section id="the-same-models-on-last-issues-tweets" class="level3">
+<h3 class="anchored" data-anchor-id="the-same-models-on-last-issues-tweets">The same models on last issue’s tweets</h3>
+<p>We also gave the models the 100 tweets about Donald Trump from the prompt stability paper, with the paper’s original prompt. GPT-3.5 Turbo matched the human label on 75 of them. Gemma 4 E4B matched 78, Gemma 4 12B 80 and Ministral 80. The gaps are too small to rank the models, but on this task the free ones did no worse than the model that was shut down.</p>
+<p><strong>Limits.</strong> This is a small test: 100 sentences and one simple question. The intervals in the chart overlap, so it does not show which model is best. ParlaSent picked its sentences partly by words with a positive or negative meaning, so the shares say nothing about the real tone of the Czech parliament. The dataset has been public since 2023, and we cannot rule out that the models saw it in training. We could not test Qwen4: our version of llama.cpp could not read it yet, and its compressed files take up 35 GB, more than twice the memory of our machine.</p>
+</section>
+</section>
+<section id="what-a-benchmark-says" class="level2">
+<h2 class="anchored" data-anchor-id="what-a-benchmark-says">What a benchmark says</h2>
+<p>Sentiment in one sentence is a narrow task. For broader ones, look at <a href="https://aclanthology.org/2025.tacl-1.50/">BenCzechMark</a> (Fajcik et al.&nbsp;2025), a set of tasks in Czech, most of them originally written in Czech. Its overall score “is the average across all category scores”, where each task counts how many head-to-head comparisons a model wins (<a href="https://huggingface.co/spaces/CZLC/BenCzechMark">leaderboard notes</a>).</p>
+<figure class="wk figure">
+<p class="wk-title">On a broad Czech benchmark, the small models fall far behind</p>
+<div class="wk-bars">
+<div class="wk-lab">DeepSeek V4 Flash 0731</div><div class="wk-barrow"><i class="wk-bar" style="width:69.7%"></i><b>81</b></div>
+<div class="wk-lab">Gemma 4 31B</div><div class="wk-barrow"><i class="wk-bar" style="width:61.7%"></i><b>72</b></div>
+<div class="wk-lab">Qwen3.6 27B</div><div class="wk-barrow"><i class="wk-bar" style="width:60.0%"></i><b>70</b></div>
+<div class="wk-lab">Qwen3.6 35B-A3B</div><div class="wk-barrow"><i class="wk-bar" style="width:56.7%"></i><b>66</b></div>
+<div class="wk-lab">Gemma 4 26B A4B</div><div class="wk-barrow"><i class="wk-bar" style="width:52.5%"></i><b>61</b></div>
+<div class="wk-lab">Gemma 4 E4B</div><div class="wk-barrow"><i class="wk-bar wk-accentbar" style="width:37.9%"></i><b>44</b></div>
+<div class="wk-lab">Apertus 8B</div><div class="wk-barrow"><i class="wk-bar" style="width:34.9%"></i><b>41</b></div>
+<div class="wk-lab">Gemma 4 E2B</div><div class="wk-barrow"><i class="wk-bar" style="width:26.3%"></i><b>31</b></div>
+</div>
+<figcaption>BenCzechMark overall Duel Win Score: the average share of pairwise comparisons a model wins. Selected models. Leaderboard scores as republished by <a href="https://www.benchmarkalmanac.com/benchmarks/benczechmark/">Benchmark Almanac</a>, 26 December 2026. The highlighted model matched 77 of 100 labels in our test. Chart: this blog.</figcaption>
+</figure>
+<p>The Gemma 4 E4B that did well on our sentences scores 44 here, against 72 for its 31B sibling. The two tests measure different things, but the gap is a warning: a small model can be fine for a simple label and still be a poor choice for anything that needs deeper Czech. The leaderboard does not yet list Qwen4, Ministral 3, or any current GPT, Claude or Gemini model.</p>
+</section>
+<section id="what-it-costs-to-rent-instead" class="level2">
+<h2 class="anchored" data-anchor-id="what-it-costs-to-rent-instead">What it costs to rent instead</h2>
+<p>Prices at the cheap end fell sharply this autumn. OpenAI announced its September models as “reducing API prices for Sol and Luna by 50%” (<a href="https://openai.com/index/introducing-gpt-6-sol-and-luna/">OpenAI</a>). Claude Haiku 5.5, out on 7 October, costs $0.10 per million input tokens, a tenth of <a href="https://thenewstack.io/anthropic-claude-haiku-5-5/">the $1 that Haiku 4.5 cost</a>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>sentences  <span class="op">=</span> <span class="dv">1_000_000</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>tokens_in  <span class="op">=</span> <span class="dv">101</span>      <span class="co"># average in our test, prompt included</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>tokens_out <span class="op">=</span> <span class="dv">2</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>price_in, price_out <span class="op">=</span> <span class="fl">0.05</span>, <span class="fl">0.25</span>   <span class="co"># dollars per million tokens, Haiku 5.5 or GPT-6 Luna, batch</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"$</span><span class="sc">{</span>sentences <span class="op">*</span> (tokens_in <span class="op">*</span> price_in <span class="op">+</span> tokens_out <span class="op">*</span> price_out) <span class="op">/</span> <span class="fl">1e6</span><span class="sc">:.2f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>$5.55</code></pre>
+<figure class="wk figure">
+<p class="wk-title">Labelling a million short sentences costs from about $6 to about $440</p>
+<div class="wk-bars">
+<div class="wk-lab">Claude Haiku 5.5<small>Anthropic</small></div><div class="wk-barrow"><i class="wk-bar wk-accentbar" style="width:1.0%"></i><b>$6</b></div>
+<div class="wk-lab">GPT-6 Luna<small>OpenAI</small></div><div class="wk-barrow"><i class="wk-bar wk-accentbar" style="width:1.0%"></i><b>$6</b></div>
+<div class="wk-lab">Gemini 3.1 Flash-Lite<small>Google</small></div><div class="wk-barrow"><i class="wk-bar" style="width:2.5%"></i><b>$14</b></div>
+<div class="wk-lab">GPT-6.2 Sol<small>OpenAI</small></div><div class="wk-barrow"><i class="wk-bar" style="width:19.5%"></i><b>$111</b></div>
+<div class="wk-lab">Claude Sonnet 5.6<small>Anthropic</small></div><div class="wk-barrow"><i class="wk-bar" style="width:19.5%"></i><b>$111</b></div>
+<div class="wk-lab">Gemini 4 Neon<small>Google</small></div><div class="wk-barrow"><i class="wk-bar" style="width:29.2%"></i><b>$166</b></div>
+<div class="wk-lab">Claude Opus 5.6<small>Anthropic</small></div><div class="wk-barrow"><i class="wk-bar" style="width:39.0%"></i><b>$222</b></div>
+<div class="wk-lab">Gemini 4 Carbon<small>Google</small></div><div class="wk-barrow"><i class="wk-bar" style="width:39.0%"></i><b>$222</b></div>
+<div class="wk-lab">GPT-6.3 Astra<small>OpenAI</small></div><div class="wk-barrow"><i class="wk-bar" style="width:78.0%"></i><b>$444</b></div>
+<div class="wk-lab">Claude Fable 5.2<small>Anthropic</small></div><div class="wk-barrow"><i class="wk-bar" style="width:78.0%"></i><b>$444</b></div>
+</div>
+<figcaption>Batch prices on 28 December 2026 from the <a href="https://developers.openai.com/api/docs/pricing">OpenAI</a>, <a href="https://platform.claude.com/docs/en/about-claude/pricing">Anthropic</a> and <a href="https://cloud.google.com/vertex-ai/generative-ai/pricing">Google</a> price pages, times 101 input and 2 output tokens per sentence, as measured in our test with Gemma 4. Each company counts tokens in its own way, and models that reason before they answer bill for that text too, so real bills can be much higher. Calculation: this blog.</figcaption>
+</figure>
+<p>For short texts, then, price is rarely the reason to run your own model any more. Control over the version is, and so is privacy.</p>
+</section>
+<section id="which-model-for-which-job" class="level2">
+<h2 class="anchored" data-anchor-id="which-model-for-which-job">Which model for which job</h2>
+<p><strong>Rented models</strong></p>
+<ul>
+<li><strong>Claude Haiku 5.5 and GPT-6 Luna: large, simple labelling jobs.</strong> Both cost the same. OpenAI’s <a href="https://developers.openai.com/api/docs/models/gpt-6-luna">page for Luna</a> lists a single model name and no dated snapshot, so write down the date of every run.</li>
+<li><strong>Claude Opus 5.6 and Sonnet 5.6, GPT-6.2 Sol and GPT-6.3 Astra, Gemini 4: long documents and difficult codebooks.</strong> The Claude pair is one week old (<a href="https://claude.com/changelog/claude-opus-5-6-and-sonnet-5-6">21 December</a>). Check the terms before sending interviews or other personal data: “Claude Opus 5.6 requires 30-day data retention unless your organization is eligible to use it with zero data retention” (<a href="https://platform.claude.com/docs/en/models/opus-5-6/migration-guide">Anthropic, migration guide</a>).</li>
+</ul>
+<p><strong>Open models you can download</strong></p>
+<ul>
+<li><strong><a href="https://huggingface.co/google/gemma-4-E4B-it">Gemma 4</a> (Google): the easiest start.</strong> Five sizes, from phone to workstation, under the Apache 2.0 licence. The card promises “[o]ut-of-the-box support for 35+ languages, pre-trained on 140+ languages”.</li>
+<li><strong><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Qwen4-35B-A3B</a> (Alibaba, December): more capable, still Apache 2.0.</strong> It activates only 3 of its 35 billion parameters at a time, which keeps it fast. The card does not list languages or describe the training data.</li>
+<li><strong><a href="https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview">Mistral 5 Nano Preview</a> (Mistral, 17 December): the one to watch for Central Europe.</strong> Its card lists Czech, Slovak, Polish and Hungarian among roughly 50 languages, and says it “gives researchers a frontier-class model they can run and fine-tune locally”. “Locally” here means a data-centre graphics card, an H100 or H200. Its licence asks companies with revenue above one billion dollars, and those that resell access to the model, for a separate contract. The card also warns that it “can be sensitive to prompt formatting”.</li>
+<li><strong><a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214">DeepSeek-V4.1-Flash-1214</a> (DeepSeek, 14 December): open, but not for your own machine.</strong> It has about 763 billion parameters under the MIT licence. The dated name is good practice: you can cite exactly what you used.</li>
+</ul>
+<p><strong>Open data too</strong></p>
+<p>Most “open” models share the finished file and say little about what they were trained on. Two European projects go further, which matters if you need to know whether your texts were in the training data:</p>
+<ul>
+<li><strong><a href="https://arxiv.org/abs/2610.15542">Apertus 1.5</a> (Swiss AI Initiative)</strong> aims at “open weights, open data, open code, open recipes, and open values” (Section 1). Downloading it means sharing your e-mail address and username with the authors.</li>
+<li><strong><a href="https://arxiv.org/abs/2602.05879">EuroLLM-22B</a></strong> covers “the 24 official EU languages”, Czech among them, and its authors also released their web training data and code.</li>
+</ul>
+</section>
+<section id="try-it-this-week" class="level2">
+<h2 class="anchored" data-anchor-id="try-it-this-week">Try it this week</h2>
+<p>Take 100 texts that you have already coded by hand. Install <a href="https://ollama.com/">Ollama</a> or <a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a>, download Gemma 4, and run <a href="label.py">label.py</a> with your own prompt and texts. If the match is close to what your human coders reach with each other, you have a model that nobody can switch off. Keep the model file, or at least its exact name and checksum, with your replication data.</p>
+</section>
+<section id="bibliographic-notes" class="level2">
+<h2 class="anchored" data-anchor-id="bibliographic-notes">Bibliographic notes</h2>
+<ul>
+<li><strong>ParlaSent.</strong> Mochtak, M., Rupnik, P., &amp; Ljubešić, N. (2023). <em>The ParlaSent multilingual training dataset for sentiment identification in parliamentary proceedings.</em> <a href="https://arxiv.org/abs/2309.09783">arXiv:2309.09783</a>. Data: <a href="https://huggingface.co/datasets/classla/ParlaSent">Hugging Face</a>, CC BY-SA 4.0. Paper read in part; Czech data relabelled here.</li>
+<li><strong>BenCzechMark.</strong> Fajcik, M., Docekal, M., Dolezal, J., et al.&nbsp;(2025). <em>BenCzechMark: A Czech-Centric Multitask and Multimetric Benchmark for Large Language Models with Duel Scoring Mechanism.</em> TACL, 13, 1068–1095. DOI <a href="https://doi.org/10.1162/tacl.a.32">10.1162/tacl.a.32</a>. Abstract and leaderboard notes only.</li>
+<li><strong>Apertus 1.5.</strong> Project Apertus, Xu, Y., Turki, Y., et al.&nbsp;(2026). <em>Apertus 1.5: From Open Text Models to Open Multimodal Reasoners.</em> <a href="https://arxiv.org/abs/2610.15542">arXiv:2610.15542</a>. Read in part.</li>
+<li><strong>EuroLLM-22B.</strong> Ramos, M. M., Alves, D. M., Gisserot-Boukhlef, H., et al.&nbsp;(2026). <em>EuroLLM-22B: Technical Report.</em> <a href="https://arxiv.org/abs/2602.05879">arXiv:2602.05879</a>. Read in part.</li>
+<li><strong>Prompt stability data.</strong> Barrie, C., Palaiologou, E., &amp; Törnberg, P. (2026). DOI <a href="https://doi.org/10.1017/psrm.2026.10159">10.1017/psrm.2026.10159</a>. Data and code: <a href="https://github.com/cjbarrie/promptstability_analysis">GitHub</a>.</li>
+<li><strong>Model cards, prices and shutdown dates</strong> come from the pages linked in the text, read on 28 December 2026. They change often.</li>
+</ul>
+<p><strong>Reproduce the test.</strong> <a href="label.py">label.py</a> labels the sentences with a local model, <a href="analysis.py">analysis.py</a> computes the scores, and <a href="charts.py">charts.py</a> draws the charts. The labels are in <a href="data/czech_labels.csv">czech_labels.csv</a>, by row number in the original file; the sentences themselves stay in ParlaSent.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  // Umami: event names only, because event properties count against the free quota
+  function track(name) {
+    if (window.umami && typeof window.umami.track === "function") window.umami.track(name);
+  }
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; });
+  }
+
+  document.addEventListener("click", function (e) {
+    const link = e.target.closest("a[href]");
+    if (!link) return;
+    const href = link.getAttribute("href").toLowerCase();
+    if (href.includes("references.bib")) track("bibtex-download");
+    else if (href.includes("osf.io") || href.includes("figshare") || href.includes("v4dashboard")) track("replication-data-click");
+    else if (href.includes("doi.org")) track("doi-article-click");
+    else if (link.closest(".media-list")) track("media-appearance-click");
+  });
+
+  // Homepage charts, drawn from the JSON written by scripts/build_empirical_viz_data.py
+  const plot = document.getElementById("plot");
+  const labData = document.getElementById("empirical-lab-data");
+  if (plot && labData) {
+    const datasets = JSON.parse(labData.textContent).datasets;
+    const tabs = document.querySelectorAll("[data-chart]");
+    const headline = document.getElementById("chart-headline");
+    const source = document.getElementById("chart-source");
+    let mode = "biddle";
+    let selected = datasets[mode].default_id;
+
+    function drawBars(ds) {
+      const top = Math.max.apply(null, ds.items.map(function (i) { return i.value; }));
+      plot.className = "plot bars";
+      plot.innerHTML = ds.items.map(function (i) {
+        return '<button type="button" data-id="' + esc(i.id) + '" class="' + (i.id === selected ? "on" : "") + '"><span>' +
+          esc(i.label) + '</span><i style="--v:' + (i.value / top) * 100 + '%">' + i.value.toFixed(1) + "%</i></button>";
+      }).join("");
+    }
+
+    function drawLines(ds) {
+      plot.className = "plot";
+      plot.innerHTML = '<svg role="img"></svg><div class="keys"></div>';
+      const svg = plot.firstChild;
+      const keys = plot.lastChild;
+      const phone = window.matchMedia("(max-width: 760px)").matches;
+      const W = svg.clientWidth, H = svg.clientHeight, left = 40, top = 10, bottom = 30, right = 6;
+      const xs = ds.x, x0 = xs[0], x1 = xs[xs.length - 1];
+      const X = function (v) { return left + ((v - x0) / (x1 - x0)) * (W - left - right); };
+      const Y = function (v) { return top + (1 - v / ds.max_y) * (H - top - bottom); };
+      const last = function (i) { return i.values[i.values.length - 1]; };
+      const show = function (v) { return ds.unit_suffix ? Math.round(v) + ds.unit_suffix : v.toFixed(1); };
+      const rank = function (i) { return i.id === selected ? 2 : i.id === ds.reference_id ? 1 : 0; };
+      const colors = ["--color-line", "--color-ink", "--color-accent"], widths = [1.25, 2.25, 3.5];
+      let out = "";
+
+      ds.y_ticks.forEach(function (t) {
+        out += '<line x1="' + left + '" x2="' + (W - right) + '" y1="' + Y(t) + '" y2="' + Y(t) + '" stroke="var(--color-border)"/>' +
+          '<text x="' + (left - 8) + '" y="' + (Y(t) + 5) + '" text-anchor="end">' + t + (ds.unit_suffix || "") + "</text>";
+      });
+      ds.x_ticks.forEach(function (t) {
+        out += '<text x="' + X(t) + '" y="' + (H - 6) + '" text-anchor="' + (t === x0 ? "start" : t === x1 ? "end" : "middle") + '">' +
+          (t === x0 && ds.x_prefix ? ds.x_prefix + " " : "") + t + "</text>";
+      });
+      ds.items.slice().sort(function (a, b) { return rank(a) - rank(b); }).forEach(function (i) {
+        const r = rank(i), col = "var(" + colors[r] + ")";
+        out += '<polyline fill="none" stroke="' + col + '" stroke-width="' + widths[r] + '" stroke-linejoin="round" points="' +
+          i.values.map(function (v, j) { return X(xs[j]) + "," + Y(v); }).join(" ") + '"/>';
+        if (r) out += '<circle cx="' + X(x1) + '" cy="' + Y(last(i)) + '" r="5" fill="' + col + '"/>';
+      });
+      svg.setAttribute("aria-label", ds.headline);
+      svg.innerHTML = out;
+
+      // Labels sit beside the line ends, pushed apart where they would overlap
+      const items = ds.items.slice().sort(function (a, b) { return last(b) - last(a); });
+      const gap = Math.min(44, (H - 20) / items.length);
+      let ys = items.map(function (i) { return Y(last(i)); });
+      for (let n = 0; n < 60; n++) {
+        for (let j = 1; j < ys.length; j++) {
+          const d = gap - (ys[j] - ys[j - 1]);
+          if (d > 0) { ys[j] += d / 2; ys[j - 1] -= d / 2; }
+        }
+      }
+      const over = Math.max(0, ys[ys.length - 1] - (H - 16));
+      keys.innerHTML = items.map(function (i, j) {
+        return '<button type="button" data-id="' + esc(i.id) + '" class="' + ["", "ref", "on"][rank(i)] + '"' +
+          (phone ? "" : ' style="top:' + (ys[j] - over) + 'px"') + "><b>" + show(last(i)) + "</b><span>" + esc(i.label) + "</span></button>";
+      }).join("");
+    }
+
+    function draw() {
+      const ds = datasets[mode];
+      tabs.forEach(function (t) {
+        t.classList.toggle("active", t.dataset.chart === mode);
+        t.setAttribute("aria-selected", t.dataset.chart === mode);
+      });
+      headline.textContent = ds.headline;
+      source.innerHTML = ds.caption + ' <a href="' + esc(ds.source_url) + '">Data and code on OSF</a>';
+      if (ds.chart_type === "bar") drawBars(ds); else drawLines(ds);
+    }
+
+    plot.addEventListener("click", function (e) {
+      const b = e.target.closest("[data-id]");
+      if (!b) return;
+      selected = b.dataset.id;
+      draw();
+      plot.querySelector('[data-id="' + selected + '"]').focus({ preventScroll: true });
+    });
+    tabs.forEach(function (t) {
+      t.addEventListener("click", function () {
+        mode = t.dataset.chart;
+        selected = datasets[mode].default_id;
+        draw();
+      });
+    });
+    let width = window.innerWidth;
+    window.addEventListener("resize", function () {
+      if (window.innerWidth === width) return;
+      width = window.innerWidth;
+      draw();
+    });
+    draw();
+  }
+
+  // Abstract and BibTeX under each publication
+  document.addEventListener("click", function (e) {
+    const toggle = e.target.closest("[data-drawer]");
+    if (toggle) {
+      const drawer = document.getElementById(toggle.dataset.drawer);
+      drawer.hidden = !drawer.hidden;
+      toggle.setAttribute("aria-expanded", String(!drawer.hidden));
+      return;
+    }
+    const copy = e.target.closest("[data-copy]");
+    if (copy && navigator.clipboard) {
+      navigator.clipboard.writeText(document.getElementById(copy.dataset.copy).innerText).then(function () {
+        track("bibtex-copy");
+        copy.textContent = "Copied";
+        setTimeout(function () { copy.textContent = "Copy BibTeX"; }, 1600);
+      });
+    }
+  });
+
+  // Search, type and year filters for the publications and media lists
+  const list = document.querySelector("[data-filter-list]");
+  if (list) {
+    const items = Array.from(list.querySelectorAll("[data-search]"));
+    const groups = Array.from(list.querySelectorAll(".year"));
+    const input = document.getElementById("filter-input");
+    const count = document.getElementById("filter-count");
+    const empty = document.getElementById("filter-empty");
+    const bars = document.getElementById("year-bars");
+    const types = document.querySelectorAll("[data-type-filter]");
+    const noun = list.dataset.filterList;
+    let type = "all", year = null;
+
+    function apply() {
+      const q = input.value.trim().toLowerCase();
+      let shown = 0;
+      items.forEach(function (el) {
+        const typeOk = type === "all" || (type === "data" ? el.dataset.hasData === "true" : el.dataset.type === type);
+        el.hidden = !(typeOk && (!year || el.dataset.year === year) && el.dataset.search.includes(q));
+        if (!el.hidden) shown++;
+      });
+      groups.forEach(function (g) { g.hidden = !g.querySelector("[data-search]:not([hidden])"); });
+      count.textContent = shown === items.length ? shown + " " + noun : shown + " of " + items.length + " " + noun;
+      empty.hidden = shown > 0;
+    }
+
+    if (bars) {
+      const counts = {};
+      items.forEach(function (el) { counts[el.dataset.year] = (counts[el.dataset.year] || 0) + 1; });
+      Object.keys(counts).filter(function (y) { return /^\d{4}$/.test(y); }).sort().forEach(function (y) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.setAttribute("aria-label", y + ": " + counts[y] + (counts[y] === 1 ? " publication" : " publications"));
+        b.setAttribute("aria-pressed", "false");
+        b.innerHTML = '<i style="height:' + counts[y] * 13 + 'px"></i>' + y;
+        b.addEventListener("click", function () {
+          year = year === y ? null : y;
+          Array.from(bars.children).forEach(function (x) {
+            x.classList.toggle("active", x === b && year !== null);
+            x.setAttribute("aria-pressed", String(x === b && year !== null));
+          });
+          apply();
+        });
+        bars.appendChild(b);
+      });
+    }
+
+    types.forEach(function (t) {
+      t.addEventListener("click", function () {
+        type = t.dataset.typeFilter;
+        types.forEach(function (x) {
+          x.classList.toggle("active", x === t);
+          x.setAttribute("aria-pressed", String(x === t));
+        });
+        apply();
+      });
+    });
+    input.addEventListener("input", apply);
+  }
+});
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/jakubstauber\.com");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Jakub Stauber, Charles University</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item">
+    <a class="nav-link" href="https://orcid.org/0000-0002-5548-5178">
+<p>ORCID</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="https://scholar.google.com/citations?user=RZ_TSfwAAAAJ&amp;hl=en">
+<p>Google Scholar</p>
+</a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="../../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>
