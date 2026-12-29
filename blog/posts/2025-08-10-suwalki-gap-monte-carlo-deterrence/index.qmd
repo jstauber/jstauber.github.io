@@ -3,13 +3,21 @@ title: "Don’t Count on the U.S.: Monte Carlo Modeling of Conventional Deterren
 description: "Interactive replication note for our European Security article (with Jan Kofroň): 500,000 Monte Carlo runs of Stephen Biddle’s formal force-employment model across Russian contract vs. conscript scenarios in northeastern Poland."
 author: "Jakub Stauber"
 date: "2025-08-10"
-image: cover.jpg
+image: thumb.webp
+image-alt: "NATO Enhanced Forward Presence troops servicing an armored tank barrel in a Baltic forest"
+open-graph:
+  image: cover.jpg
+twitter-card:
+  image: cover.jpg
 categories: [European Security, NATO, Monte Carlo Simulation, Open Data]
 ---
 
 ```{=html}
 <figure class="cover">
-  <img src="cover.jpg" alt="NATO Enhanced Forward Presence troops servicing an armored tank barrel in a Baltic forest" width="1280" height="709">
+  <picture>
+    <source srcset="cover.webp" type="image/webp">
+    <img src="cover.jpg" alt="NATO Enhanced Forward Presence troops servicing an armored tank barrel in a Baltic forest" width="1280" height="709">
+  </picture>
   <figcaption>NATO Enhanced Forward Presence exercise in the Baltic region. Photo: LCpl Craig Williams, UK MOD, OGL v1.0</figcaption>
 </figure>
 ```

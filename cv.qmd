@@ -218,7 +218,7 @@ page-layout: full
         <div class="when">Profiles</div>
         <div class="about">
           ORCID: <a href="https://orcid.org/0000-0002-5548-5178" target="_blank" rel="noopener">0000-0002-5548-5178</a>,
-          Google Scholar: <a href="https://scholar.google.com/citations?user=RZ_TSfwAAAAJ&hl=en" target="_blank" rel="noopener">RZ_TSfwAAAAJ</a>,
+          Google Scholar: <a href="https://scholar.google.com/citations?user=vny-okEAAAAJ&hl=en" target="_blank" rel="noopener">vny-okEAAAAJ</a>,
           ResearchGate: <a href="https://www.researchgate.net/profile/Jakub-Stauber" target="_blank" rel="noopener">Jakub-Stauber</a>,
           GitHub: <a href="https://github.com/jstauber" target="_blank" rel="noopener">@jstauber</a>,
           LinkedIn: <a href="https://www.linkedin.com/in/jakub-stauber-51124750/" target="_blank" rel="noopener">jakub-stauber</a>,
