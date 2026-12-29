@@ -27,6 +27,7 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
 </style>
 
 
@@ -142,7 +143,7 @@ ul.task-list li input[type="checkbox"] {
   "knowsLanguage": ["cs", "en", "fr", "de"],
   "sameAs": [
     "https://orcid.org/0000-0002-5548-5178",
-    "https://scholar.google.com/citations?user=RZ_TSfwAAAAJ&hl=en",
+    "https://scholar.google.com/citations?user=vny-okEAAAAJ&hl=en",
     "https://github.com/jstauber",
     "https://www.researchgate.net/profile/Jakub-Stauber",
     "https://www.linkedin.com/in/jakub-stauber-51124750/",
@@ -156,35 +157,6 @@ ul.task-list li input[type="checkbox"] {
 <!-- Umami Cloud Analytics (Hobby Plan — Cookieless, GDPR-Compliant) -->
 <script defer="" src="https://cloud.umami.is/script.js" data-website-id="bc446604-0b1a-4065-b5ef-5770be96f341" data-domains="jakubstauber.com,www.jakubstauber.com,jstauber.github.io" data-exclude-search="true" data-exclude-hash="true"></script>
 
-  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
-
-<script type="text/javascript">
-const typesetMath = (el) => {
-  if (window.MathJax) {
-    // MathJax Typeset
-    window.MathJax.typeset([el]);
-  } else if (window.katex) {
-    // KaTeX Render
-    var mathElements = el.getElementsByClassName("math");
-    var macros = [];
-    for (var i = 0; i < mathElements.length; i++) {
-      var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
-        window.katex.render(texText.data, mathElements[i], {
-          displayMode: mathElements[i].classList.contains('display'),
-          throwOnError: false,
-          macros: macros,
-          fleqn: false
-        });
-      }
-    }
-  }
-}
-window.Quarto = {
-  typesetMath
-};
-</script>
 
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="alternate" type="application/rss+xml" title="Jakub Stauber" href="index.xml" data-external="1"><meta property="og:title" content="Notes">
@@ -465,7 +437,7 @@ window.Quarto = {
 
 <div class="quarto-listing quarto-listing-container-default" id="listing-listing">
 <div class="list quarto-listing-default">
-<div class="quarto-post image-right" data-index="0" data-categories="V2Vla2x5JTJDTW9kZWxzJTJDTExNcyUyQ1RleHQlMjBBbm5vdGF0aW9u" data-listing-date-sort="1798416000000" data-listing-file-modified-sort="1798474456843" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="12" data-listing-word-count-sort="2365">
+<div class="quarto-post image-right" data-index="0" data-categories="V2Vla2x5JTJDTW9kZWxzJTJDTExNcyUyQ1RleHQlMjBBbm5vdGF0aW9u" data-listing-date-sort="1798416000000" data-listing-file-modified-sort="1798579574743" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="12" data-listing-word-count-sort="2365">
 <div class="thumbnail"><a href="../blog/posts/2026-12-28-weekly-new-models-czech-test/index.html" class="no-external-icon">
 
 <img loading="lazy" src="../blog/posts/2026-12-28-weekly-new-models-czech-test/cover.png" class="thumbnail-image" style="height: 144px;" alt="Dot chart: how often three open models match human sentiment labels on 100 Czech parliamentary sentences">
@@ -501,7 +473,7 @@ Dec 28, 2026
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="1" data-categories="V2Vla2x5JTJDSm91cm5hbHMlMkNMTE1zJTJDVGV4dCUyMEFubm90YXRpb24=" data-listing-date-sort="1798329600000" data-listing-file-modified-sort="1798474456842" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="11" data-listing-word-count-sort="2088">
+<div class="quarto-post image-right" data-index="1" data-categories="V2Vla2x5JTJDSm91cm5hbHMlMkNMTE1zJTJDVGV4dCUyMEFubm90YXRpb24=" data-listing-date-sort="1798329600000" data-listing-file-modified-sort="1798579574742" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="11" data-listing-word-count-sort="2088">
 <div class="thumbnail"><a href="../blog/posts/2026-12-27-weekly-journals-prompt-stability/index.html" class="no-external-icon">
 
 <img loading="lazy" src="../blog/posts/2026-12-27-weekly-journals-prompt-stability/cover.png" class="thumbnail-image" style="height: 144px;" alt="Dot chart: 72 wordings of one prompt give very different shares of pro-Trump labels for the same 100 tweets">
@@ -537,10 +509,10 @@ Dec 27, 2026
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="2" data-categories="UG9saXRpY2FsJTIwUGFydGllcyUyQ1BvbGFyaXphdGlvbiUyQ1BhbmVsJTIwU3VydmV5JTJDQ3plY2hpYSUyQ1NZUkk=" data-listing-date-sort="1793491200000" data-listing-file-modified-sort="1798474456841" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="534">
+<div class="quarto-post image-right" data-index="2" data-categories="UG9saXRpY2FsJTIwUGFydGllcyUyQ1BvbGFyaXphdGlvbiUyQ1BhbmVsJTIwU3VydmV5JTJDQ3plY2hpYSUyQ1NZUkk=" data-listing-date-sort="1793491200000" data-listing-file-modified-sort="1798579574742" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="546">
 <div class="thumbnail"><a href="../blog/posts/2026-11-15-covid-polarization-party-preferences/index.html" class="no-external-icon">
 
-<img loading="lazy" src="../blog/posts/2026-11-15-covid-polarization-party-preferences/cover.jpg" class="thumbnail-image" style="height: 144px;">
+<img loading="lazy" src="../blog/posts/2026-11-15-covid-polarization-party-preferences/thumb.webp" class="thumbnail-image" style="height: 144px;" alt="Plenary hall of the Chamber of Deputies of the Parliament of the Czech Republic in Prague">
 
 </a></div>
 <div class="body">
@@ -575,10 +547,10 @@ Nov 1, 2026
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="3" data-categories="T3BlbiUyMERhdGElMkNOTFAlMkNJbnRlcm5hdGlvbmFsJTIwUmVsYXRpb25zJTJDUg==" data-listing-date-sort="1786320000000" data-listing-file-modified-sort="1798474456841" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="429">
+<div class="quarto-post image-right" data-index="3" data-categories="T3BlbiUyMERhdGElMkNOTFAlMkNJbnRlcm5hdGlvbmFsJTIwUmVsYXRpb25zJTJDUg==" data-listing-date-sort="1786320000000" data-listing-file-modified-sort="1798579574741" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="441">
 <div class="thumbnail"><a href="../blog/posts/2026-08-10-open-datasets-glowin-unga/index.html" class="no-external-icon">
 
-<img loading="lazy" src="../blog/posts/2026-08-10-open-datasets-glowin-unga/cover.jpg" class="thumbnail-image" style="height: 144px;">
+<img loading="lazy" src="../blog/posts/2026-08-10-open-datasets-glowin-unga/thumb.webp" class="thumbnail-image" style="height: 144px;" alt="United Nations General Assembly Hall during a plenary session in New York">
 
 </a></div>
 <div class="body">
@@ -611,10 +583,10 @@ Aug 10, 2026
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="4" data-categories="RXVyb3BlYW4lMjBTZWN1cml0eSUyQ05BVE8lMkNNb250ZSUyMENhcmxvJTIwU2ltdWxhdGlvbiUyQ09wZW4lMjBEYXRh" data-listing-date-sort="1754784000000" data-listing-file-modified-sort="1798474456840" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="780">
+<div class="quarto-post image-right" data-index="4" data-categories="RXVyb3BlYW4lMjBTZWN1cml0eSUyQ05BVE8lMkNNb250ZSUyMENhcmxvJTIwU2ltdWxhdGlvbiUyQ09wZW4lMjBEYXRh" data-listing-date-sort="1754784000000" data-listing-file-modified-sort="1798579574740" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="4" data-listing-word-count-sort="792">
 <div class="thumbnail"><a href="../blog/posts/2025-08-10-suwalki-gap-monte-carlo-deterrence/index.html" class="no-external-icon">
 
-<img loading="lazy" src="../blog/posts/2025-08-10-suwalki-gap-monte-carlo-deterrence/cover.jpg" class="thumbnail-image" style="height: 144px;">
+<img loading="lazy" src="../blog/posts/2025-08-10-suwalki-gap-monte-carlo-deterrence/thumb.webp" class="thumbnail-image" style="height: 144px;" alt="NATO Enhanced Forward Presence troops servicing an armored tank barrel in a Baltic forest">
 
 </a></div>
 <div class="body">
@@ -1396,7 +1368,7 @@ document.addEventListener("DOMContentLoaded", function () {
 </a>
   </li>  
     <li class="nav-item">
-    <a class="nav-link" href="https://scholar.google.com/citations?user=RZ_TSfwAAAAJ&amp;hl=en">
+    <a class="nav-link" href="https://scholar.google.com/citations?user=vny-okEAAAAJ&amp;hl=en">
 <p>Google Scholar</p>
 </a>
   </li>  

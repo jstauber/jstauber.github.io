@@ -1233,7 +1233,10 @@ font-style: inherit;"> precision"</span>)</span></code></pre></div></div>
 
 
 <figure class="cover figure">
-  <img src="https://jakubstauber.com/blog/posts/2026-11-15-covid-polarization-party-preferences/cover.jpg" alt="Plenary hall of the Chamber of Deputies of the Parliament of the Czech Republic in Prague" width="920" height="575" class="figure-img">
+  <picture>
+    <source srcset="cover.webp" type="image/webp">
+    <img src="https://jakubstauber.com/blog/posts/2026-11-15-covid-polarization-party-preferences/cover.jpg" alt="Plenary hall of the Chamber of Deputies of the Parliament of the Czech Republic in Prague" width="920" height="575" class="figure-img">
+  </picture>
   <figcaption>Chamber of Deputies of the Czech Parliament, Prague. Photo: Ervinpospisil, CC BY-SA 3.0</figcaption>
 </figure>
 <p>Our article <strong><a href="https://doi.org/10.1177/14789299251410829">“Party Preferences as a Polarizing Factor During the COVID-19 crisis? The Evidence From Panel Survey”</a></strong>—co-authored with <strong>Tomáš Cirhan</strong> (Charles University)—is now published in the print issue of <strong><em>Political Studies Review</em></strong> (<strong>Vol. 24, Issue 4, pp.&nbsp;663–684</strong>, November 2026; published online first February 1, 2026; Open Access under <strong>CC BY-NC 4.0</strong>). The research was supported by the Ministry of Education, Youth and Sports (MŠMT) through the <strong>SYRI — National Institute for Research on Socioeconomic Impacts of Diseases and Systemic Risks</strong> (<code>LX22NPO5101</code>, NextGenerationEU).</p>
@@ -1311,7 +1314,7 @@ font-style: inherit;">url</span> = {https://doi.org/10.1177/14789299251410829},<
   <category>SYRI</category>
   <guid>https://jakubstauber.com/blog/posts/2026-11-15-covid-polarization-party-preferences/</guid>
   <pubDate>Sun, 01 Nov 2026 00:00:00 GMT</pubDate>
-  <media:content url="https://jakubstauber.com/blog/posts/2026-11-15-covid-polarization-party-preferences/cover.jpg" medium="image" type="image/jpeg" height="90" width="144"/>
+  <media:content url="https://jakubstauber.com/blog/posts/2026-11-15-covid-polarization-party-preferences/thumb.webp" medium="image" type="image/webp"/>
 </item>
 <item>
   <title>Open Datasets on Global News Visibility (GLOWIN) and UN General Assembly Voting Alignment (2004–2025)</title>
@@ -1324,7 +1327,10 @@ font-style: inherit;">url</span> = {https://doi.org/10.1177/14789299251410829},<
 
 
 <figure class="cover figure">
-  <img src="https://jakubstauber.com/blog/posts/2026-08-10-open-datasets-glowin-unga/cover.jpg" alt="United Nations General Assembly Hall during a plenary session in New York" width="1280" height="800" class="figure-img">
+  <picture>
+    <source srcset="cover.webp" type="image/webp">
+    <img src="https://jakubstauber.com/blog/posts/2026-08-10-open-datasets-glowin-unga/cover.jpg" alt="United Nations General Assembly Hall during a plenary session in New York" width="1280" height="800" class="figure-img">
+  </picture>
   <figcaption>United Nations General Assembly Hall, New York. Photo: Basil D Soufi, CC BY-SA 3.0</figcaption>
 </figure>
 <p>Two open-access empirical datasets and replication packages are available on the <strong>Open Science Framework (OSF)</strong> for researchers working on international news flows and foreign-policy alignment.</p>
@@ -1371,7 +1377,7 @@ font-style: inherit;">url</span> = {https://doi.org/10.1177/14789299251410829},<
   <category>R</category>
   <guid>https://jakubstauber.com/blog/posts/2026-08-10-open-datasets-glowin-unga/</guid>
   <pubDate>Mon, 10 Aug 2026 00:00:00 GMT</pubDate>
-  <media:content url="https://jakubstauber.com/blog/posts/2026-08-10-open-datasets-glowin-unga/cover.jpg" medium="image" type="image/jpeg" height="96" width="144"/>
+  <media:content url="https://jakubstauber.com/blog/posts/2026-08-10-open-datasets-glowin-unga/thumb.webp" medium="image" type="image/webp"/>
 </item>
 <item>
   <title>Don’t Count on the U.S.: Monte Carlo Modeling of Conventional Deterrence in the Suwałki Gap</title>
@@ -1384,7 +1390,10 @@ font-style: inherit;">url</span> = {https://doi.org/10.1177/14789299251410829},<
 
 
 <figure class="cover figure">
-  <img src="https://jakubstauber.com/blog/posts/2025-08-10-suwalki-gap-monte-carlo-deterrence/cover.jpg" alt="NATO Enhanced Forward Presence troops servicing an armored tank barrel in a Baltic forest" width="1280" height="709" class="figure-img">
+  <picture>
+    <source srcset="cover.webp" type="image/webp">
+    <img src="https://jakubstauber.com/blog/posts/2025-08-10-suwalki-gap-monte-carlo-deterrence/cover.jpg" alt="NATO Enhanced Forward Presence troops servicing an armored tank barrel in a Baltic forest" width="1280" height="709" class="figure-img">
+  </picture>
   <figcaption>NATO Enhanced Forward Presence exercise in the Baltic region. Photo: LCpl Craig Williams, UK MOD, OGL v1.0</figcaption>
 </figure>
 <p>What happens to European conventional deterrence if the United States is temporarily unable or unwilling to commit substantial ground reinforcements to Europe? In <strong><a href="https://doi.org/10.1080/09662839.2025.2523031">“Don’t count on the U.S.: can Russia achieve a rapid breakthrough in central Europe?”</a></strong> (<em>European Security</em>, 35(1): 23–48, co-authored with <strong>Jan Kofroň</strong>; replication archive <strong><a href="https://osf.io/bj5m8/">OSF: <code>10.17605/OSF.IO/BJ5M8</code></a></strong>), we model the probability of a Russian breakthrough in <strong>northeastern Poland (the Suwałki Gap)</strong> by pairing <strong>Stephen Biddle’s (2004) formal model of force employment</strong> with a <strong>250,000-draw Monte Carlo simulation</strong> per scenario.</p>
@@ -1596,7 +1605,7 @@ document.addEventListener("DOMContentLoaded", function () {
   <category>Open Data</category>
   <guid>https://jakubstauber.com/blog/posts/2025-08-10-suwalki-gap-monte-carlo-deterrence/</guid>
   <pubDate>Sun, 10 Aug 2025 00:00:00 GMT</pubDate>
-  <media:content url="https://jakubstauber.com/blog/posts/2025-08-10-suwalki-gap-monte-carlo-deterrence/cover.jpg" medium="image" type="image/jpeg" height="80" width="144"/>
+  <media:content url="https://jakubstauber.com/blog/posts/2025-08-10-suwalki-gap-monte-carlo-deterrence/thumb.webp" medium="image" type="image/webp"/>
 </item>
 </channel>
 </rss>
