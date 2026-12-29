@@ -12,6 +12,9 @@ listing:
   image-height: 144px
   fields: [image, date, title, description, categories, reading-time]
 page-layout: full
+format:
+  html:
+    html-math-method: plain
 toc: false
 ---
 

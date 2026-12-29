@@ -3,6 +3,9 @@ pagetitle: "Assistant Professor of Political Science, Charles University"
 description: "Jakub Stauber studies political parties and European security with statistics and language models. Assistant professor at the Institute of Political Studies, Charles University, Prague."
 toc: false
 page-layout: full
+format:
+  html:
+    html-math-method: plain
 listing:
   id: latest-notes
   contents: blog/posts
@@ -89,7 +92,10 @@ listing:
   </section>
 
   <figure class="place">
-    <img src="assets/art/fsv-uk-plate.jpg" alt="The Faculty of Social Sciences building in Jinonice, Prague" width="1280" height="520" loading="lazy">
+    <picture>
+      <source srcset="assets/art/fsv-uk-plate.webp" type="image/webp">
+      <img src="assets/art/fsv-uk-plate.jpg" alt="The Faculty of Social Sciences building in Jinonice, Prague" width="1280" height="520" loading="lazy">
+    </picture>
     <figcaption>Faculty of Social Sciences, Jinonice. Photo: Mojmír Churavý, CC BY-SA 4.0</figcaption>
   </figure>
   <section class="reach">

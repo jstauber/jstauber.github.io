@@ -3,13 +3,21 @@ title: "Party Preferences and Crisis Polarization: Evidence from the Czech COVID
 description: "Research note on our newly published Political Studies Review (Vol. 24, Issue 4, pp. 663–684) article with Tomáš Cirhan examining partisan polarization and anti-pandemic measures in Czechia."
 author: "Jakub Stauber"
 date: "2026-11-01"
-image: cover.jpg
+image: thumb.webp
+image-alt: "Plenary hall of the Chamber of Deputies of the Parliament of the Czech Republic in Prague"
+open-graph:
+  image: cover.jpg
+twitter-card:
+  image: cover.jpg
 categories: [Political Parties, Polarization, Panel Survey, Czechia, SYRI]
 ---
 
 ```{=html}
 <figure class="cover">
-  <img src="cover.jpg" alt="Plenary hall of the Chamber of Deputies of the Parliament of the Czech Republic in Prague" width="920" height="575">
+  <picture>
+    <source srcset="cover.webp" type="image/webp">
+    <img src="cover.jpg" alt="Plenary hall of the Chamber of Deputies of the Parliament of the Czech Republic in Prague" width="920" height="575">
+  </picture>
   <figcaption>Chamber of Deputies of the Czech Parliament, Prague. Photo: Ervinpospisil, CC BY-SA 3.0</figcaption>
 </figure>
 ```

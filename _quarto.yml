@@ -15,6 +15,9 @@ project:
     - assets/profile.jpg
     - assets/jakub-stauber-portrait.jpg
     - assets/art/fsv-uk-plate.jpg
+    - assets/art/fsv-uk-plate.webp
+    - "blog/posts/*/cover.webp"
+    - "blog/posts/*/cover.jpg"
     - assets/art/note-polarization.jpg
     - assets/art/note-suwalki.jpg
     - assets/art/note-glowin-unga.jpg
@@ -57,7 +60,7 @@ website:
       - text: "ORCID"
         href: https://orcid.org/0000-0002-5548-5178
       - text: "Google Scholar"
-        href: https://scholar.google.com/citations?user=RZ_TSfwAAAAJ&hl=en
+        href: https://scholar.google.com/citations?user=vny-okEAAAAJ&hl=en
 
 format:
   html:

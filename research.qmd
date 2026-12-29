@@ -125,7 +125,7 @@ page-layout: full
         <h3>VITRI: Center for the Transdisciplinary Research of Violence, Trauma and Justice</h3>
         <p class="soft">Charles University. Led by Hana Kubátová</p>
         <p>A centre for the study of collective violence, reconciliation and transitional justice.</p>
-        <div class="act"><a href="https://www.vitriresearchcenter.org/">Centre website</a></div>
+        <div class="act"><a href="https://science.fsv.cuni.cz/en/project/the-center-for-the-transdisciplinary-research-of-violence-trauma-and-justice-vitri">Project page</a></div>
       </div>
     </article>
   </section>

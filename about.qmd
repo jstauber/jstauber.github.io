@@ -23,7 +23,7 @@ page-layout: full
       <dt>Profiles</dt>
       <dd class="inline-links">
         <a href="https://orcid.org/0000-0002-5548-5178">ORCID</a>
-        <a href="https://scholar.google.com/citations?user=RZ_TSfwAAAAJ&hl=en">Google Scholar</a>
+        <a href="https://scholar.google.com/citations?user=vny-okEAAAAJ&hl=en">Google Scholar</a>
         <a href="https://www.researchgate.net/profile/Jakub-Stauber">ResearchGate</a>
         <a href="https://github.com/jstauber">GitHub</a>
         <a href="https://www.linkedin.com/in/jakub-stauber-51124750/">LinkedIn</a>
