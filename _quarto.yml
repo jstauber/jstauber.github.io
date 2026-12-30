@@ -11,6 +11,7 @@ project:
     - robots.txt
     - assets/og-card.png
     - assets/favicon.svg
+    - assets/brand/*
     - assets/profile.webp
     - assets/profile.jpg
     - assets/jakub-stauber-portrait.jpg
@@ -32,10 +33,12 @@ website:
     locale: en_US
     site-name: "Jakub Stauber, Ph.D. | Charles University"
     image: assets/og-card.png
+    image-alt: "Data-driven political science. Jakub Stauber, Institute of Political Studies, Charles University"
   twitter-card:
     creator: "@jstauber01"
     card-style: summary_large_image
     image: assets/og-card.png
+    image-alt: "Data-driven political science. Jakub Stauber, Institute of Political Studies, Charles University"
   navbar:
     title: "Jakub Stauber"
     pinned: true
