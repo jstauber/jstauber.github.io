@@ -24,6 +24,7 @@ listing:
       <img class="portrait" src="assets/profile.jpg" alt="Portrait of Jakub Stauber" width="720" height="960" fetchpriority="high">
     </picture>
     <h1>Jakub Stauber</h1>
+    <p class="tagline">Data-driven political science</p>
     <div class="rest">
       <p class="lead">I study political parties and European security, and I use statistics and language models to do it. I’m an assistant professor at the Institute of Political Studies, Charles University, in Prague.</p>
       <p class="soft">Tomáš Cirhan and I won the <a href="https://ecpr.eu/Group/central-east-european-politics">2025 Best Paper Prize</a> of the ECPR Standing Group on Central and East European Politics.</p>

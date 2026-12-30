@@ -6,10 +6,18 @@ The site should read as one researcher's own page: a person, a finding, a list o
 
 - White background, black text. Dark mode swaps the same tokens.
 - One typeface, Literata, for headings, text and chart labels. A real monospace font is used only for code.
-- Red (`--color-accent`) marks data: the series or value a chart is about. It is never used for links, buttons, headings or decoration.
+- Red (`--color-accent`) marks data: the series or value a chart is about. It is never used for links, buttons, headings or decoration. The one exception is the outlier in the boxplot mark.
 - Links are underlined text. There are no button boxes, cards, shadows, gradients, badges or rounded corners.
 - A thin line separates list items. A black line starts a new block, such as a chart or a year.
 - Text lines stay under about 75 characters.
+
+## Brand
+
+- The mark is three outlined boxplots with one red outlier, the same as on social media. It shows no real data and never gets numbers or labels.
+- Its proportions are fixed. Below about 60 px use `mark-small.svg`, which has heavier lines. Each drawing has a `-dark` version.
+- It stands small next to the name in the header, in the browser tab and on the link preview. Large, it appears only on a page without a chart or photo, such as "Page not found".
+- The line is "Data-driven political science". It stands under the name on the homepage and on the link preview.
+- The link preview (`assets/og-card.png`, 1200 by 630 px) follows the landscape social card. Notes with their own cover keep it.
 
 ## Writing
 
@@ -43,6 +51,7 @@ Post charts use the CSS variables from `assets/site.css`. Keep the names `--colo
 | --- | --- |
 | `assets/site.css` | All styles and tokens |
 | `assets/site-ui.html` | Homepage charts, list filters, abstracts, BibTeX copy, analytics events |
+| `assets/brand/` | The boxplot mark and the phone home-screen icon |
 | `assets/seo-head.html` | Font link and metadata |
 | `assets/latest-notes.ejs` | "Latest notes" list on the homepage |
 | `scripts/sync_publications.py` | Publication lists, summary sentence, CV citation row |

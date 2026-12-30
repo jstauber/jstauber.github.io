@@ -6,8 +6,11 @@ page-layout: full
 ---
 
 ```{=html}
-<div class="wrap">
+<div class="wrap lost">
+  <div>
   <p class="lead">This page doesn’t exist, or it has moved. Search from the menu, or start from one of these pages:</p>
   <p class="inline-links"><a href="/index.html">Home</a><a href="/publications.html">Publications</a><a href="/research.html">Research</a><a href="/blog/index.html">Notes</a></p>
+  </div>
+  <div class="boxplots" aria-hidden="true"></div>
 </div>
 ```
