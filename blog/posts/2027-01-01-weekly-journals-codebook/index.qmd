@@ -1,0 +1,128 @@
+---
+title: "Don’t skip the codebook: when LLMs turn vague concepts into biased estimates"
+description: "An LLM will happily label “protests” without ever asking what a protest is. Two 2026 papers by Halterman and Keith show why that is a measurement problem, not a prompting problem."
+author: "Jakub Stauber"
+date: "2027-01-01"
+image: cover.png
+image-alt: "Bar chart: in a simulation with no real difference between regions, LLM labels based on a vague concept show a gap of 9 to 10 percentage points"
+categories: [Weekly, Journals, LLMs, Text Annotation]
+---
+
+{{< include _styles.html >}}
+
+## The problem upstream of the prompt
+
+[My last journals issue](/blog/posts/2026-12-27-weekly-journals-prompt-stability/) asked whether your prompt is part of your finding. This one moves one step earlier: **what happens before you write the prompt at all?**
+
+Say you want to measure "protest" in news reports. Andrew Halterman and Katherine Keith, whose two recent papers are the subject of this issue, point out that human annotators would soon stop you with questions such as "Do labor strikes count?" and "How many people must be present?" (ACL paper, Section 3.3). A large language model does not ask:
+
+> LLMs, in contrast, can "fail silently": they can generate plausible labels, even in the absence of well-defined classes. *(ACL paper, Section 1)*
+
+The question about strikes is not a pedantic one. The authors compare four codebooks used in real research, and each treats strikes differently:
+
+| Codebook | Is a labour strike a protest? |
+|:--|:--|
+| ACE | Yes, included |
+| ACLED | No, unless a demonstration accompanies it |
+| CAMEO | Yes, as a subclass of protest |
+| Crowd Counting Consortium | Not coded, for lack of resources |
+
+: Summary of Figure 2 and Appendix B in the ACL paper.
+
+An LLM asked only for "protest" will settle on some answer to this question, and it will not tell you which. The two papers are complementary, so I read them together.
+
+## Paper 1: a framework and benchmark for codebook-LLMs
+
+**Halterman, A., & Keith, K. A. (2026).** [Codebook LLMs: Evaluating LLMs as Measurement Tools for Political Science Concepts](https://doi.org/10.1017/pan.2025.10017). *Political Analysis*, 34(2), 188–204.
+
+What they contribute:
+
+- **A five-stage evaluation framework**: codebook preparation (Stage 0), label-free behavioural tests (1), zero-shot evaluation with labels (2), zero-shot error analysis (3), and supervised fine-tuning (4).
+- **Seven behavioural tests for codebooks.** Four need no labels: does the model return only legal labels, recognize the codebook's own definitions and examples, and give the same answer when the categories are reordered? Three need labelled data.
+- **Three real codebooks with hand-labelled texts**: protest events in the US (Crowd Counting Consortium, CCC), political violence in Pakistan (BFRS) and party manifestos, with 8, 12 and 142 classes.
+
+They ran the label-free tests on four open-weight models with 7 to 12 billion parameters, and took two of them, Mistral-7B and Llama-8B, through the later stages.
+
+{{< include _fig-f1.html >}}
+
+**Without training examples, the results are weak.** The best zero-shot scores were 0.65 on CCC, 0.57 on BFRS and 0.21 on manifestos, which the authors call "very poor" (Section 7.1). The manifesto score comes from Llama-8B with the original codebook; with the restructured version in the chart it reached 0.19.
+
+**Often the model does not follow the codebook at all.** The authors read a sample of Mistral-7B's answers by hand. On manifestos, "45% of the sampled LLM outputs were non-compliant" (Section 8.6), for example because they gave several labels or invented one. The sample was small, 62 outputs. Replacing or swapping the label names also hurt performance, which suggests that:
+
+> the LLMs are indeed relying on the semantic content of the labels themselves *(Section 8.2)*
+
+In other words, the models lean on what "protest" usually means, and not only on your definition of it.
+
+**Fine-tuning helps, but not equally.** The best case is a 55% relative improvement, for Mistral-7B on BFRS (F1 from 0.53 to 0.82). On CCC, the fine-tuned models reached 0.68 and 0.72, "only slightly better than the baseline of the majority class" (Section 9.2), which is 0.51.
+
+::: {.callout-warning}
+These are 2024-era open models, and the authors expect that their results "will quickly be surpassed" (Section 4.3). Do not read the chart as "LLMs cannot code manifestos". Read it as "here is a test harness you can rerun on today's model".
+:::
+
+## Paper 2: the conceptualization problem, with simulations
+
+**Halterman, A., & Keith, K. A. (2026).** [What is a protest anyway? Codebook conceptualization is still a first-order concern in LLM-era classification](https://aclanthology.org/2026.acl-long.92/). *Proceedings of ACL 2026* (Long Papers), 2043–2059.
+
+The second paper looks at the steps before and after prompting: defining the categories, and using the labels in a statistical analysis. It separates two kinds of error. *Operationalization* errors happen when an annotator or a model applies a definition wrongly. *Conceptualization* errors happen when the definition itself is incomplete.
+
+Better models and bias-correction methods help with the first kind. To see what they do about the second, the authors simulate a codebook that does not say whether violent events count as protests. They then combine LLM labels with 1,000 expert labels, using a correction method called design-based supervised learning (DSL). With a complete codebook, the corrected estimates are unbiased. With the incomplete one, they are not:
+
+> both the LLM and expert labels are systematically biased because the violence aspect is not included in the codebook *(Section 5)*
+
+A more accurate LLM does not fix this either. The caption of their Figure 3 sums it up: "use of an incomplete codebook always results in biased estimates".
+
+## A toy illustration (my own, not from the paper)
+
+To make the point tangible, here is a deliberately simple simulation. Two regions have the *same* true protest rate, but region B has more labour strikes. My codebook excludes strikes. A hypothetical LLM works with a vague concept that also counts strikes as protests, and it is 90%, 98% or 100% accurate *with respect to that concept*.
+
+```r
+set.seed(2026)
+n <- 20000
+region <- rbinom(n, 1, 0.5)                       # 0 = A, 1 = B
+event_type <- sample(c("protest", "strike", "other"), n, TRUE, c(.20, .15, .65))
+# Region B has more labour strikes, but the SAME rate of protests as A
+event_type[region == 1 & event_type == "other" & runif(n) < .15] <- "strike"
+
+truth <- event_type == "protest"                       # what the codebook says
+llm_concept <- event_type %in% c("protest", "strike")  # what the LLM "understands"
+noise <- runif(n)
+
+# Gap between regions (B minus A), in percentage points
+gap <- function(x) round(100 * diff(as.vector(tapply(x, region, mean))), 1)
+label <- function(accuracy) ifelse(noise < accuracy, llm_concept, !llm_concept)
+
+result <- c(codebook = gap(truth), llm_90 = gap(label(.90)),
+            llm_98 = gap(label(.98)), llm_100 = gap(label(1)))
+print(result)
+```
+
+```
+codebook   llm_90   llm_98  llm_100 
+     0.6      8.8      9.8     10.2 
+```
+
+{{< include _fig-gap.html >}}
+
+With the codebook definition, the two regions differ by 0.6 percentage points. With the labels of the 98% accurate LLM, they differ by 9.8 points: a manufactured "finding". A better model does not help, because the error is in the concept and not in the classifier. Here the gap even grows slightly with accuracy, because the noise had been hiding part of it.
+
+My example is simpler than the authors' simulation. It compares raw shares, while theirs estimates the effect of protests on an outcome and applies a bias correction first.
+
+## What to do about it
+
+1. **Write the codebook first.** Include inclusion and exclusion rules, borderline examples and negative examples. Halterman and Keith write that "this stage cannot be bypassed or automated" (*Political Analysis*, Section 5).
+2. **Check that the codebook is complete.** One of their tests is that "two expert annotators, working independently with only the codebook" should agree almost perfectly (ACL paper, Section 3.5).
+3. **Run label-free tests early** (legal labels, definition recall, category order) before spending money on labelling.
+4. **Validate against a hand-coded sample** of your own, ideally with extra boundary cases (the "strikes"). This only works if the codebook has already settled those cases. Coders who share the LLM's vague concept will share its bias.
+5. **Check the downstream estimate, not just F1.** Ask whether the *errors* are correlated with the variable you are going to compare.
+6. **Consider fine-tuning** a small open-weight model when zero-shot results are poor, but budget for it. A hand-coded example "can be used either for SFT or for post-hoc bias correction, but not both" (ACL paper, Section 4.2; SFT is supervised fine-tuning).
+
+## Try it this week
+
+Take one concept you code with an LLM and write down, before the prompt, which borderline cases count and which do not. Then run the label-free tests (legal labels, definition recall, category order) on a small sample.
+
+## Bibliographic notes
+
+- **Halterman & Keith, *Political Analysis*.** DOI [10.1017/pan.2025.10017](https://doi.org/10.1017/pan.2025.10017), online 19 September 2025. Open access (CC BY 4.0), also as a [preprint](https://arxiv.org/abs/2407.10747). Data and code: [Dataverse](https://doi.org/10.7910/DVN/NUWHQP), not reanalyzed here.
+- **Halterman & Keith, ACL 2026.** [ACL Anthology](https://aclanthology.org/2026.acl-long.92/), open access, also as a [preprint](https://arxiv.org/abs/2510.03541). No replication data found.
+
+**Reproduce the charts.** The simulation is [simulation.R](simulation.R) and the charts are drawn by [charts.py](charts.py). The numbers are in [f1.csv](data/f1.csv) (copied from Tables 3 and 6 of the *Political Analysis* paper) and [gap.csv](data/gap.csv) (my simulation).
