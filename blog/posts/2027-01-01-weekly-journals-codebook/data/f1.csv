@@ -1,0 +1,7 @@
+dataset,model,zero_shot,fine_tuned,majority
+BFRS,Llama-8B,0.57,0.81,0.16
+BFRS,Mistral-7B,0.53,0.82,0.16
+CCC,Llama-8B,0.61,0.68,0.51
+CCC,Mistral-7B,0.65,0.72,0.51
+Manifestos,Llama-8B,0.19,,0.03
+Manifestos,Mistral-7B,0.15,0.38,0.03
