@@ -24,6 +24,7 @@
   --color-border-strong: #000;
   --color-line: #a3a3a3;   /* secondary chart series, link underlines */
   --color-accent: #c8102e; /* data only */
+  --color-base: #0e0f11;   /* the black base under every page, as on the social cards */
 
   --col: 184px; /* date column in lists of work */
 
@@ -56,6 +57,7 @@ body.quarto-dark {
   --color-border-strong: #f2f2f0;
   --color-line: #77787a;
   --color-accent: #ff6b70;
+  --color-base: #000;
 }
 
 [hidden] { display: none !important; }
@@ -205,21 +207,22 @@ code.sourceCode span:is(.kw, .cf, .fu) { font-weight: 600; }
 body.quarto-light .navbar-toggler-icon { filter: invert(1) brightness(0); }
 .quarto-title-breadcrumbs { display: none; }
 
+/* The base: the page ends on the same black band as the social cards. */
+footer.footer { background: var(--color-base); color: #fff; }
 .nav-footer {
-  background: var(--color-bg);
-  border-top: 1px solid var(--color-border);
-  color: var(--color-ink-muted);
-  font-size: 15px;
-  padding: 22px 0 32px;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px 28px;
+  max-width: 1128px; min-height: 124px; margin: 0 auto; padding: 32px 0;
+  background: none; border: 0; color: #b4b4b0; font-size: 15px;
 }
-
-.nav-footer > .nav-footer-left,
-.nav-footer > .nav-footer-right { color: inherit; }
-.nav-footer { display: flex; justify-content: flex-start; gap: 4px 28px; max-width: 1128px; margin: 0 auto; }
-.nav-footer .nav-footer-left, .nav-footer .nav-footer-right { flex: none; padding: 0; font-size: inherit; text-align: left; }
+.nav-footer .nav-footer-left, .nav-footer .nav-footer-right { flex: 0 1 auto; min-width: 0; padding: 0; font-size: inherit; text-align: left; color: inherit; }
+.nav-footer .nav-footer-left { display: flex; align-items: center; gap: 11px; font-size: 19px; font-weight: 600; color: #fff; }
+.nav-footer .nav-footer-left::before { content: ""; flex: none; width: 30px; height: 30px; background: url(brand/mark-small-dark.svg) center / contain no-repeat; }
+.nav-footer .nav-footer-left p { margin: 0; }
 .nav-footer .nav-footer-center { display: none; }
-.nav-footer .footer-items { display: flex; flex-wrap: wrap; gap: 4px 28px; padding: 0; }
-.nav-footer .nav-link { font-size: inherit; line-height: inherit; padding: 0; color: inherit; text-decoration: underline; text-decoration-color: var(--color-line); text-underline-offset: .2em; }
+.nav-footer .footer-items { display: flex; flex-wrap: wrap; gap: 8px 28px; padding: 0; }
+.nav-footer .nav-link { font-size: inherit; line-height: inherit; padding: 0; color: inherit; text-decoration: underline; text-decoration-color: #77787a; text-underline-offset: .2em; }
+.nav-footer .nav-link:hover { color: #fff; text-decoration-color: currentColor; }
+footer.footer :focus-visible { outline-color: #fff; }
 
 /* Page frame. Pages built from raw HTML sit in .wrap; the Quarto title lines up with it. */
 .wrap,
@@ -366,10 +369,10 @@ main:has(.wrap) #title-block-header { padding-top: 24px; }
   min-height: 2.28em;
 }
 
-#plot:empty { min-height: 400px; margin-top: 32px; }
+#plot:empty { min-height: 450px; margin-top: 32px; }
 #chart-source { min-height: 3.2em; }
-.plot { display: grid; grid-template-columns: minmax(0, 1fr) 330px; margin-top: 32px; height: 400px; }
-.plot svg { display: block; width: 100%; height: 400px; overflow: visible; }
+.plot { display: grid; grid-template-columns: minmax(0, 1fr) 330px; margin-top: 32px; height: 450px; }
+.plot svg { display: block; width: 100%; height: 450px; overflow: visible; }
 .plot .rule { stroke: var(--color-ink-muted); }
 .plot .at { fill: var(--color-ink); font-weight: 600; }
 .plot svg { touch-action: pan-y; }
@@ -437,7 +440,7 @@ main:has(.wrap) #title-block-header { padding-top: 24px; }
 .topics > div { display: grid; grid-template-columns: var(--col) minmax(0, 1fr); gap: 4px 24px; padding: 18px 0; border-top: 1px solid var(--color-border); }
 
 .place { margin: 0; }
-.place img { display: block; width: 100%; height: clamp(200px, 32vw, 390px); object-fit: cover; object-position: center 70%; }
+.place img { display: block; width: 100%; height: auto; aspect-ratio: 1280 / 520; object-fit: cover; }
 
 figcaption, .place figcaption { font-size: 14px; color: var(--color-ink-muted); padding-top: 8px; margin: 0; }
 
@@ -449,7 +452,7 @@ figcaption, .place figcaption { font-size: 14px; color: var(--color-ink-muted); 
 .act [aria-expanded="true"] { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
 .pub > p { margin-top: 5px; font-size: 16px; color: var(--color-ink-muted); }
 
-.pub > .topic { margin-top: 2px; max-width: 70ch; }
+.pub > .topic { margin-top: 6px; max-width: 62ch; color: var(--color-ink); }
 
 .drawer { border-left: 2px solid var(--color-border); padding: 2px 0 2px 20px; margin: 12px 0 8px; font-size: 16px; }
 .drawer pre { margin: 0 0 8px; padding: 0; background: none; border: 0; color: inherit; font-size: 13px; white-space: pre-wrap; overflow-wrap: anywhere; }
@@ -500,7 +503,7 @@ figcaption, .place figcaption { font-size: 14px; color: var(--color-ink-muted); 
 .data-figure .ref { fill: var(--color-ink); font-weight: 600; }
 
 /* Search and filters */
-.year-bars { display: flex; align-items: flex-end; gap: 10px; margin: 32px 0 24px; }
+.year-bars { display: flex; align-items: flex-end; gap: 10px; max-width: 760px; margin: 32px 0; }
 
 .year-bars button {
   flex: 1;
@@ -518,13 +521,13 @@ figcaption, .place figcaption { font-size: 14px; color: var(--color-ink-muted); 
 }
 
 .year-bars b { font-weight: 400; }
-.year-bars i { width: 100%; background: var(--color-line); border-bottom: 1px solid var(--color-line); }
+.year-bars i { width: 100%; max-width: 32px; background: var(--color-line); border-bottom: 1px solid var(--color-line); }
 .year-bars button:disabled { color: var(--color-ink-subtle); }
 .year-bars button.active { color: var(--color-accent); font-weight: 600; }
 .year-bars button.active b { font-weight: 600; }
 .year-bars button.active i { background: var(--color-accent); border-color: var(--color-accent); }
 
-#year-bars:empty { min-height: 111px; }
+#year-bars:empty { min-height: 126px; }
 .filter-bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 28px; align-items: center; }
 
 .filter-bar input {
@@ -675,6 +678,14 @@ pre.bibtex > code.sourceCode > span { display: inline-block; padding-left: 4ch; 
 /* One rule is enough where a listing or a table is followed by a chart or a section rule */
 .sourceCode:has(+ .wk), :has(+ .wk) > div.sourceCode { border-bottom: 0; margin-bottom: 0; }
 
+/* A chart in a note leads: it takes the page's full width, under its own headline. The contents list steps aside (site-ui.html). */
+@media (min-width: 992px) {
+  #quarto-content:has(> #quarto-margin-sidebar > #TOC) main :is(.wk, .explorer) { position: relative; z-index: 1; width: min(100vw - 67px, 1128px); margin-top: 56px; margin-bottom: 56px; background: var(--color-bg); }
+}
+main .wk .wk-title { font-size: clamp(21px, 2.1vw, 28px); line-height: 1.22; letter-spacing: -.012em; font-weight: 600; font-variation-settings: "opsz" 72; max-width: 30em; margin-bottom: 20px; text-wrap: balance; }
+main .wk figcaption { font-size: 15px; max-width: 72ch; }
+#quarto-margin-sidebar.list-hidden { visibility: hidden; }
+
 /* Charts inside notes use the same bars as the rest of the site */
 .wk .wk-bar { border-radius: 0; }
 .wk .wk-bar:not(.wk-accentbar) { background: var(--color-line); }
@@ -799,7 +810,8 @@ footer.footer .nav-footer > div { padding: 0; }
 .stacked .keys button { position: static; transform: none; width: 100%; min-height: 50px; padding: 7px 0; line-height: 1.3; align-items: center; border-top: 1px solid var(--color-border); font-size: 16px; }
 
 @media (max-width: 760px) {
-  footer.footer .nav-footer { flex-wrap: wrap; margin-left: 26px; margin-right: 26px; }
+  footer.footer .nav-footer { margin-left: 26px; margin-right: 26px; }
+  .nav-footer .nav-footer-left { width: 100%; }
 
   .intro { grid-template-columns: minmax(0, 1fr) 112px; grid-template-rows: 1fr auto auto; gap: 0 20px; padding: 8px 0 40px; }
   .intro h1 { align-self: end; }
@@ -820,7 +832,9 @@ footer.footer .nav-footer > div { padding: 0; }
   .lost .boxplots { width: 168px; justify-self: end; }
   .split, .reach, .contact, .filter-bar { grid-template-columns: minmax(0, 1fr); }
   .split { margin-bottom: 64px; }
-  .contact .portrait { width: 180px; }
+  .contact { position: relative; }
+  .contact > .portrait { position: absolute; right: 0; top: -84px; width: 112px; }
+  .contact > div > .big { margin-top: 72px; }
 
   .year, .row-item, .row-item:has(.data-figure), .topics > div, .explorer .choice { grid-template-columns: minmax(0, 1fr); }
   .year > h2 { font-size: 24px; padding: 14px 0 6px; }
@@ -849,7 +863,6 @@ footer.footer .nav-footer > div { padding: 0; }
   .page-columns main#quarto-document-content:has(.quarto-listing-default),
   .page-columns:has(.quarto-listing-default) > #quarto-margin-sidebar { width: auto; margin: 17px 26px 0; }
   .page-columns:has(.quarto-listing-default) > #quarto-margin-sidebar { margin-bottom: 48px; }
-  .quarto-post .thumbnail:has(.chart-note) { display: none; } /* chart labels are too small to read here */
   main:has(.quarto-listing-default) #title-block-header.quarto-title-block { padding-top: 25px; }
   .quarto-listing-default .quarto-post,
   .quarto-listing-default .quarto-post:first-child { grid-template: "image" auto "date" auto "body" auto / minmax(0, 1fr); padding: 20px 0 28px; }
@@ -895,7 +908,7 @@ footer.footer .nav-footer > div { padding: 0; }
     --color-line: #a3a3a3;
     --color-accent: #c8102e;
   }
-  #quarto-header, .nav-footer, .no-print, .more-notes, #TOC, #quarto-margin-sidebar, .filter-bar, [data-type-filter], .year-bars, .act button { display: none !important; }
+  #quarto-header, footer.footer, .no-print, .more-notes, #TOC, #quarto-margin-sidebar, .filter-bar, [data-type-filter], .year-bars, .act button { display: none !important; }
   /* Dots and bars are data: print them even when the browser leaves backgrounds out */
   .wk *, .bars i::before { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .wk, .explorer, .row-item, .pub, blockquote, table, .author { break-inside: avoid; }

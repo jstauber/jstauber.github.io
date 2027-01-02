@@ -22,13 +22,13 @@ categories: [Open Data, NLP, International Relations, R]
 </figure>
 ```
 
-Two open-access empirical datasets and replication packages are available on the **Open Science Framework (OSF)** for researchers working on international news flows and foreign-policy alignment.
+Two open-access empirical datasets and replication packages are available on the Open Science Framework (OSF) for researchers working on international news flows and foreign-policy alignment.
 
 ## The Global Media Visibility of States Dataset V1 (OSF: 2x9r3)
 
-Released with **Michal Parízek** within the [GLOWIN project](https://glowin.cuni.cz/) at Charles University (**[DOI: 10.17605/OSF.IO/2X9R3](https://osf.io/2x9r3/)**), `Global Media Visibility of States Dataset V1 - GLOWIN.csv` is a **cross-sectional dataset** providing aggregate online news media visibility estimates for **147 states** over the period **2018–2021**.
+Released with Michal Parízek within the [GLOWIN project](https://glowin.cuni.cz/) at Charles University ([DOI: 10.17605/OSF.IO/2X9R3](https://osf.io/2x9r3/)), `Global Media Visibility of States Dataset V1 - GLOWIN.csv` is a cross-sectional dataset providing aggregate online news media visibility estimates for 147 states over the period 2018–2021.
 
-- **Underlying Corpus & Estimation:** Derived from a multilingual dataset of more than **3.4 million unique articles** spanning more than **2,200 media outlets** and **63 languages** (with non-English content machine-translated into English). References to individual states in foreign outlets were counted primarily via dictionary techniques, with ambiguous cases estimated using supervised machine learning and generative AI.
+- **Underlying Corpus & Estimation:** Derived from a multilingual dataset of more than 3.4 million unique articles spanning more than 2,200 media outlets and 63 languages (with non-English content machine-translated into English). References to individual states in foreign outlets were counted primarily via dictionary techniques, with ambiguous cases estimated using supervised machine learning and generative AI.
 - **Variables (N = 147 states):**
   - `iso3`: ISO 3166-1 alpha-3 state code.
   - `VisibilityRank`: Global visibility rank (1 to 147).
@@ -37,7 +37,7 @@ Released with **Michal Parízek** within the [GLOWIN project](https://glowin.cun
 
 ## UN General Assembly Voting Alignment with the United States, 2004–2025 (OSF: 6j9ts)
 
-In **[United Nations General Assembly Voting Alignment with the United States, 2004–2025](https://osf.io/6j9ts/)** (**DOI: `10.17605/OSF.IO/6J9TS`**), the repository provides both the R estimation script (`ideal_UNGA_251022.R`) and the resulting **4,238 country-year observations** (`ideal_UNGA_2004_2025.csv`).
+In [United Nations General Assembly Voting Alignment with the United States, 2004–2025](https://osf.io/6j9ts/) (DOI: `10.17605/OSF.IO/6J9TS`), the repository provides both the R estimation script (`ideal_UNGA_251022.R`) and the resulting 4,238 country-year observations (`ideal_UNGA_2004_2025.csv`).
 
 - **Estimation Procedure:** For each year between 2004 and 2025, a one-dimensional ideal-point model (`D1`) is estimated from UNGA roll-call votes (`Yea = "Y"`, `Nay = "N"`, missing/abstain = `c("X", "A")`) using Bayesian Item Response Theory (`pscl::ideal(..., normalize = TRUE)` with 20,000 MCMC iterations, 4,000 burn-in, thinning 50).
 - **Variables (N = 4,238 country-years):**

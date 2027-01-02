@@ -60,8 +60,10 @@ website:
       - href: about.qmd
         text: Contact
   page-footer:
-    left: "Jakub Stauber, Charles University"
+    left: "Jakub Stauber"
     right:
+      - text: "Institute of Political Studies, Charles University"
+        href: https://ips.fsv.cuni.cz/
       - text: "ORCID"
         href: https://orcid.org/0000-0002-5548-5178
       - text: "Google Scholar"

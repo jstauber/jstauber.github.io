@@ -22,11 +22,11 @@ categories: [European Security, NATO, Monte Carlo Simulation, Open Data]
 </figure>
 ```
 
-What happens to European conventional deterrence if the United States is temporarily unable or unwilling to commit substantial ground reinforcements to Europe? In **[“Don’t count on the U.S.: can Russia achieve a rapid breakthrough in central Europe?”](https://doi.org/10.1080/09662839.2025.2523031)** (*European Security*, 35(1): 23–48, co-authored with **Jan Kofroň**; replication archive **[OSF: `10.17605/OSF.IO/BJ5M8`](https://osf.io/bj5m8/)**), we model the probability of a Russian breakthrough in **northeastern Poland (the Suwałki Gap)** by pairing **Stephen Biddle’s (2004) formal model of force employment** with a **250,000-draw Monte Carlo simulation** per scenario.
+What happens to European conventional deterrence if the United States is temporarily unable or unwilling to commit substantial ground reinforcements to Europe? In [“Don’t count on the U.S.: can Russia achieve a rapid breakthrough in central Europe?”](https://doi.org/10.1080/09662839.2025.2523031) (*European Security*, 35(1): 23–48, co-authored with Jan Kofroň; replication archive [OSF: `10.17605/OSF.IO/BJ5M8`](https://osf.io/bj5m8/)), we model the probability of a Russian breakthrough in northeastern Poland (the Suwałki Gap) by pairing Stephen Biddle’s (2004) formal model of force employment with a 250,000-draw Monte Carlo simulation per scenario.
 
 ## Try the simulation (Figures 2 and 5)
 
-Use the controls below—computed directly from `pol_invasion_war_simulation_biddle.r` (`nsim = 250,000` per scenario, `seed = 2024`) and *The Military Balance 2024* equipment table—to inspect how **NATO defender troop strength ($B$)**, **defender force exposure ($f_e$)**, **forward defense depth ($d$)**, and **Russian conscript mobilization ($R$)** interact at **14** and **28 days**:
+Use the controls below—computed directly from `pol_invasion_war_simulation_biddle.r` (`nsim = 250,000` per scenario, `seed = 2024`) and *The Military Balance 2024* equipment table—to inspect how NATO defender troop strength ($B$), defender force exposure ($f_e$), forward defense depth ($d$), and Russian conscript mobilization ($R$) interact at 14 and 28 days:
 
 {{< include ../../../_generated/biddle_note_widget.html >}}
 
@@ -34,7 +34,7 @@ Use the controls below—computed directly from `pol_invasion_war_simulation_bid
 
 ## Formal Model & Monte Carlo Parameterization
 
-Following Biddle (*Military Power*, 2004: 209–215) and our replication script `pol_invasion_war_simulation_biddle.r`, a campaign over theater frontage $w_{th} = 330\text{ km}$ and assault frontage $w_a \sim \text{Uniform}(3, 10)\text{ km}$ results in an operational **breakthrough** when the attacker’s territorial gain $G = \min(t, t^\star) \cdot V_a$ exceeds the depth of the defender’s prepared forward positions $d \in \{10, 15, 20, 25, 30\}\text{ km}$:
+Following Biddle (*Military Power*, 2004: 209–215) and our replication script `pol_invasion_war_simulation_biddle.r`, a campaign over theater frontage $w_{th} = 330\text{ km}$ and assault frontage $w_a \sim \text{Uniform}(3, 10)\text{ km}$ results in an operational breakthrough when the attacker’s territorial gain $G = \min(t, t^\star) \cdot V_a$ exceeds the depth of the defender’s prepared forward positions $d \in \{10, 15, 20, 25, 30\}\text{ km}$:
 
 $$
 t^\star = \begin{cases}
@@ -66,6 +66,6 @@ Together with our NATO panel study on within-budget trade-offs ([*European Secur
 
 ---
 
-Replication R scripts (`pol_invasion_war_simulation_biddle.r`, `pol_invasion_war_simulation_analysis.r`) and *The Military Balance 2024* equipment spreadsheet are permanently archived at **[https://doi.org/10.17605/OSF.IO/BJ5M8](https://osf.io/bj5m8/)**. For related public commentary, see our March 2022 essay on ECPR’s **The Loop** ([“Why Russia’s invasion of Ukraine has struggled to achieve breakthrough”](https://theloop.ecpr.eu/why-russian-invasion-of-ukraine-has-struggled-to-achieve-breakthrough/)) and our 104-minute Czech-language podcast discussion on **Podcast 10:35** ([“Evropa v osamění: Ubráníme Suvalský koridor bez USA?”](https://www.youtube.com/watch?v=14vv4h56sWA), September 2025).
+Replication R scripts (`pol_invasion_war_simulation_biddle.r`, `pol_invasion_war_simulation_analysis.r`) and *The Military Balance 2024* equipment spreadsheet are permanently archived at [https://doi.org/10.17605/OSF.IO/BJ5M8](https://osf.io/bj5m8/). For related public commentary, see our March 2022 essay on ECPR’s The Loop ([“Why Russia’s invasion of Ukraine has struggled to achieve breakthrough”](https://theloop.ecpr.eu/why-russian-invasion-of-ukraine-has-struggled-to-achieve-breakthrough/)) and our 104-minute Czech-language podcast discussion on Podcast 10:35 ([“Evropa v osamění: Ubráníme Suvalský koridor bez USA?”](https://www.youtube.com/watch?v=14vv4h56sWA), September 2025).
 
 {{< include ../../../_generated/author_colophon.html >}}

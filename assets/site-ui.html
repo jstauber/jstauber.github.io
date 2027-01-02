@@ -111,10 +111,12 @@
         const labels = Array.from(keys.children);
         const heights = labels.map(function (b) { return b.offsetHeight; });
         const ys = items.map(function (i) { return Y(last(i)); });
-        for (let n = 0; n < 60; n++) {
+        // The large numbers keep to their line ends; the small ones give way
+        const give = items.map(function (i) { return rank(i) ? .04 : 1; });
+        for (let n = 0; n < 200; n++) {
           for (let j = 1; j < ys.length; j++) {
-            const d = (heights[j - 1] + heights[j]) / 2 + 7 - (ys[j] - ys[j - 1]);
-            if (d > 0) { ys[j] += d / 2; ys[j - 1] -= d / 2; }
+            const d = (heights[j - 1] + heights[j]) / 2 + 7 - (ys[j] - ys[j - 1]), a = give[j - 1], b = give[j];
+            if (d > 0) { ys[j] += d * b / (a + b); ys[j - 1] -= d * a / (a + b); }
           }
         }
         const over = Math.max(0, ys[ys.length - 1] + heights[ys.length - 1] / 2 - H);
@@ -329,6 +331,23 @@
     }).catch(function () {}); // the note is complete without this list
   }
 
+  // The contents list steps aside while a full-width chart passes it
+  const side = document.getElementById("quarto-margin-sidebar"), wide = document.querySelectorAll("main .wk, main .explorer");
+  if (side && wide.length) {
+    const check = function () {
+      const list = side.querySelector("#TOC");
+      if (!list) return;
+      const a = list.getBoundingClientRect();
+      side.classList.toggle("list-hidden", Array.from(wide).some(function (w) {
+        const b = w.getBoundingClientRect();
+        return b.right > a.left && b.top < a.bottom + 16 && b.bottom > a.top - 16;
+      }));
+    };
+    addEventListener("scroll", check, { passive: true });
+    addEventListener("resize", check);
+    check();
+  }
+
   // Abstract and BibTeX under each publication
   document.addEventListener("click", function (e) {
     const toggle = e.target.closest("[data-drawer]");
@@ -386,7 +405,7 @@
         b.setAttribute("aria-label", y + ": " + c + (c === 1 ? " publication" : " publications"));
         b.setAttribute("aria-pressed", "false");
         b.disabled = !c;
-        b.innerHTML = "<b>" + (c || "") + '</b><i style="height:' + c * 13 + 'px"></i><span><span class="century">' + y.slice(0, 2) + "</span>" + y.slice(2) + "</span>";
+        b.innerHTML = "<b>" + (c || "") + '</b><i style="height:' + c * 16 + 'px"></i><span><span class="century">' + y.slice(0, 2) + "</span>" + y.slice(2) + "</span>";
         b.addEventListener("click", function () {
           year = year === y ? null : y;
           Array.from(bars.children).forEach(function (x) {

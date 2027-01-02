@@ -174,7 +174,7 @@ The authors coded public posts by candidates, parties, journalists and influence
 
 The abstract reports that LLMs found the true cases, but "their precision on rare categories was poor". For incitement and ethnic appeals, it adds that even finding the true cases depended on a sample enriched with them on purpose.
 
-Simple arithmetic shows why rarity is so hard. The numbers below are **invented for illustration**, apart from the 0.2% share. Suppose a model finds 95% of the real cases and wrongly flags only 1% of the rest:
+Simple arithmetic shows why rarity is so hard. The numbers below are invented for illustration, apart from the 0.2% share. Suppose a model finds 95% of the real cases and wrongly flags only 1% of the rest:
 
 ```python
 posts, share, recall, false_alarm = 100_000, 0.002, 0.95, 0.01

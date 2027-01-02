@@ -21,6 +21,8 @@ The site should read as one researcher's own page: a person, a finding, a list o
 - The line is "Data-driven political science". It stands under the name on the homepage and on the link preview.
 - Link previews are 1200 by 630 px, white with a black base that carries the small mark, the name and the address, as on the social cards. The site uses `assets/og-card.png`; each note has its own `card.png` with its main finding, set under `open-graph` and `twitter-card`.
 
+- Every page ends on a full-width black band (`--color-base`) with the small mark, the name and the profile links: the same base as on the social cards. It is the only dark surface in light mode.
+
 ## Writing
 
 - First person: "I study political parties", not "His research focuses on" or "Researching".
@@ -40,7 +42,7 @@ The site should read as one researcher's own page: a person, a finding, a list o
 
 - One series in red, one in black where a comparison needs it, the rest in `--color-line`.
 - Where a dataset covers every state, show every state: 193 thin lines behind the UN chart, 147 circles beside the news bars. They come from `assets/all-states.json`, which the same script writes, and load after the page. The charts must read well without them.
-- In the homepage charts the red and black series carry large numbers at the line ends; the rest stay small.
+- In the homepage charts the red and black series carry large numbers at the line ends; the rest stay small. The large numbers stand exactly at their line ends; the small labels move.
 - Label lines directly instead of using a legend where space allows.
 - No chart number is typed by hand. `scripts/build_empirical_viz_data.py` writes the data and the sentences with numbers.
 - Charts must work at 390 px wide, in dark mode and with a keyboard.
@@ -55,6 +57,8 @@ Post charts use the CSS variables from `assets/site.css`. Keep the names `--colo
 - A note opens with title, standfirst, then date and topics on one line. Text stands on the left edge of the page, the contents list on the right edge. "More notes" at the end is added by `assets/site-ui.html`.
 - Use `###` headings for parts of a section, not a line of bold text.
 - Monospace is for code, file names and variable names, not for numbers.
+- Charts (`.wk`, `.explorer`) take the full page width from 992 px up, under a headline of up to 28 px; the text beside them keeps its narrow column. The contents list hides while a chart passes it.
+- Bold inside a note is for the words that open a paragraph or list item, not for names, journals or numbers within it.
 - Code stands between two thin rules, in black and grey. On phones code and output scroll, with a shade at the edge that has more; references in BibTeX wrap. Long formulas get smaller and scroll inside their own line.
 - Tables and Quarto callouts are styled in `assets/site.css`: no boxes, colours or icons.
 
