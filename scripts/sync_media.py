@@ -274,6 +274,7 @@ def render_html_includes(catalog: dict[str, Any]) -> None:
     items = catalog["appearances"]
 
     def render_row(it: dict[str, Any]) -> str:
+        """One appearance. The year stands beside the group, so the date here has none."""
         fmt = it.get("format", "online")
         kind = fmt if fmt in ("tv", "podcast") else "online"
         topic = html.escape(it.get("topic", ""))
@@ -286,17 +287,21 @@ def render_html_includes(catalog: dict[str, Any]) -> None:
             )
         search = html.escape(f"{it.get('title', '')} {it.get('outlet', '')} {it.get('topic', '')} {it.get('date', '')}".lower())
         return f"""
-<article class="row-item" data-type="{kind}" data-search="{search}">
-  <div class="when">{display_date(it.get("date", ""))}</div>
-  <div>
-    <h3><a href="{url}">{display_title(it)}</a></h3>
-    <p class="soft">{display_outlet(it)}. {topic}</p>
-    {alt}
-  </div>
+<article class="pub" data-type="{kind}" data-search="{search}">
+  <h3><a href="{url}">{display_title(it)}</a></h3>
+  <p>{display_outlet(it)}, {display_date(it.get("date", "")).rsplit(" ", 1)[0]}</p>
+  <p class="topic">{topic}</p>
+  {alt}
 </article>
 """.strip()
 
-    rows = "\n".join(render_row(it) for it in items)
+    years: dict[str, list[str]] = {}
+    for it in items:
+        years.setdefault(str(it.get("date", ""))[:4], []).append(render_row(it))
+    rows = "\n".join(
+        f'<section class="year"><h2>{year}</h2><div>\n' + "\n".join(group) + "\n</div></section>"
+        for year, group in years.items()
+    )
     media_html = f"""```{{=html}}
 <div class="filter-bar">
   <input type="search" id="filter-input" placeholder="Search topic, party or outlet" aria-label="Search media appearances">

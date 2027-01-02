@@ -83,10 +83,39 @@ document.addEventListener("DOMContentLoaded", function () {
         }
       }
       const over = Math.max(0, ys[ys.length - 1] - (H - 16));
+      if (!phone) {
+        // A thin line joins each label to the end of its series
+        svg.insertAdjacentHTML("beforeend", items.map(function (i, j) {
+          return '<path fill="none" stroke="var(--color-border)" d="M' + (X(x1) + 8) + "," + Y(last(i)) + "L" + (W + 7) + "," + (ys[j] - over) + '"/>';
+        }).join(""));
+      }
       keys.innerHTML = items.map(function (i, j) {
         return '<button type="button" data-id="' + esc(i.id) + '" class="' + ["", "ref", "on"][rank(i)] + '"' +
           (phone ? "" : ' style="top:' + (ys[j] - over) + 'px"') + "><b>" + show(last(i)) + "</b><span>" + esc(i.label) + "</span></button>";
       }).join("");
+
+      // Pointing at the chart shows the values for that day or year in the labels
+      svg.insertAdjacentHTML("beforeend", '<g hidden><line class="rule" y1="' + top + '" y2="' + (H - bottom) + '"/><text class="at" y="0" text-anchor="middle"></text></g>');
+      const marker = svg.lastChild;
+      const values = keys.querySelectorAll("b");
+      const read = function (n) {
+        items.forEach(function (i, j) { values[j].textContent = show(i.values[n]); });
+      };
+      svg.addEventListener("pointermove", function (e) {
+        const x = e.clientX - svg.getBoundingClientRect().left;
+        let n = 0;
+        xs.forEach(function (v, j) { if (Math.abs(X(v) - x) < Math.abs(X(xs[n]) - x)) n = j; });
+        marker.firstChild.setAttribute("x1", X(xs[n]));
+        marker.firstChild.setAttribute("x2", X(xs[n]));
+        marker.lastChild.setAttribute("x", Math.max(left + 20, Math.min(X(xs[n]), W - 20)));
+        marker.lastChild.textContent = (ds.x_prefix ? ds.x_prefix + " " : "") + xs[n];
+        marker.removeAttribute("hidden");
+        read(n);
+      });
+      svg.addEventListener("pointerleave", function () {
+        marker.setAttribute("hidden", "");
+        read(xs.length - 1);
+      });
     }
 
     function draw() {
@@ -187,6 +216,26 @@ document.addEventListener("DOMContentLoaded", function () {
     note.textContent = text.charAt(0).toUpperCase() + text.slice(1);
     img.closest(".thumbnail").appendChild(note);
   });
+
+  // "More notes" at the end of each note, read from the notes list
+  const post = location.pathname.match(/\/blog\/posts\/([^/]+)\//);
+  if (post) {
+    fetch("../../index.html").then(function (r) { return r.ok ? r.text() : Promise.reject(); }).then(function (html) {
+      const doc = new DOMParser().parseFromString(html, "text/html");
+      const others = Array.from(doc.querySelectorAll(".quarto-post")).map(function (p) {
+        const a = p.querySelector(".listing-title a");
+        return { href: a.getAttribute("href").replace("../blog/", "../../"), title: a.textContent.trim(), date: p.querySelector(".listing-date").textContent.trim() };
+      }).filter(function (n) { return !n.href.includes("/" + post[1] + "/"); }).slice(0, 3);
+      if (!others.length) return;
+      const nav = document.createElement("nav");
+      nav.className = "more-notes";
+      nav.setAttribute("aria-labelledby", "more-notes");
+      nav.innerHTML = '<h2 id="more-notes">More notes</h2><ul class="list">' + others.map(function (n) {
+        return '<li><a href="' + esc(n.href) + '">' + esc(n.title) + "</a><small>" + esc(n.date) + "</small></li>";
+      }).join("") + '</ul><a class="more" href="../../index.html">All notes</a>';
+      document.getElementById("quarto-document-content").appendChild(nav);
+    }).catch(function () {}); // the note is complete without this list
+  }
 
   // Abstract and BibTeX under each publication
   document.addEventListener("click", function (e) {

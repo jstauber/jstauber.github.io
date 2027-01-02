@@ -8,9 +8,11 @@ page-layout: full
 
 ```{=html}
 <div class="wrap">
-  <p class="lead print-only"><strong>Mgr. Jakub Stauber, Ph.D.</strong><br>jakub.stauber@fsv.cuni.cz, jakubstauber.com</p>
-  <p class="lead">Assistant professor at the Department of Political Science, Institute of Political Studies, Charles University. Jinonice Campus, Room C513, U&nbsp;Kříže&nbsp;8, 158 00 Prague 5.</p>
+  <p class="print-only cv-print-name">Mgr. Jakub Stauber, Ph.D.</p>
+  <p class="lead print-only">jakub.stauber@fsv.cuni.cz, jakubstauber.com</p>
+  <p class="lead">Assistant professor at the Department of Political Science, Institute of Political Studies, Charles University. Jinonice Campus, Room C513, U&nbsp;Kříže&nbsp;8, 158&nbsp;00 Prague 5.</p>
   <p class="no-print"><button type="button" class="text-button" data-umami-event="cv-print-pdf" onclick="window.print()">Print or save as PDF</button></p>
+  <nav class="jump no-print" aria-label="Sections of the CV"><a href="#cv-appointments">Positions</a><a href="#cv-education">Education</a><a href="#cv-awards">Awards</a><a href="#cv-fellowships">Fellowships and schools</a><a href="#cv-projects">Projects and grants</a><a href="#cv-teaching">Teaching</a><a href="#cv-methods">Research and methods</a></nav>
 
   <section class="section" aria-labelledby="cv-appointments">
     <h2 id="cv-appointments">Positions</h2>
@@ -218,11 +220,12 @@ page-layout: full
         <div class="when">Profiles</div>
         <div class="about">
           ORCID: <a href="https://orcid.org/0000-0002-5548-5178" target="_blank" rel="noopener">0000-0002-5548-5178</a>,
-          Google Scholar: <a href="https://scholar.google.com/citations?user=vny-okEAAAAJ&hl=en" target="_blank" rel="noopener">vny-okEAAAAJ</a>,
-          ResearchGate: <a href="https://www.researchgate.net/profile/Jakub-Stauber" target="_blank" rel="noopener">Jakub-Stauber</a>,
-          GitHub: <a href="https://github.com/jstauber" target="_blank" rel="noopener">@jstauber</a>,
-          LinkedIn: <a href="https://www.linkedin.com/in/jakub-stauber-51124750/" target="_blank" rel="noopener">jakub-stauber</a>,
-          Wikipedia: <a href="https://cs.wikipedia.org/wiki/Jakub_Stauber" target="_blank" rel="noopener">cs:Jakub Stauber</a> (<a href="https://www.wikidata.org/wiki/Q138018421" target="_blank" rel="noopener">Q138018421</a>)
+          <a href="https://scholar.google.com/citations?user=vny-okEAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>,
+          <a href="https://www.researchgate.net/profile/Jakub-Stauber" target="_blank" rel="noopener">ResearchGate</a>,
+          <a href="https://github.com/jstauber" target="_blank" rel="noopener">GitHub</a>,
+          <a href="https://www.linkedin.com/in/jakub-stauber-51124750/" target="_blank" rel="noopener">LinkedIn</a>,
+          <a href="https://cs.wikipedia.org/wiki/Jakub_Stauber" target="_blank" rel="noopener">Wikipedia</a>,
+          <a href="https://www.wikidata.org/wiki/Q138018421" target="_blank" rel="noopener">Wikidata</a>
         </div>
       </div>
   </section>
