@@ -314,7 +314,16 @@
 
   // The notes list shows topics that at least two notes share; the rest stay on the notes themselves
   const topics = document.querySelectorAll(".quarto-listing-category .category");
-  topics.forEach(function (c) { if (/\(1\)\s*$/.test(c.textContent)) c.classList.add("single"); });
+  topics.forEach(function (c) {
+    if (/\(1\)\s*$/.test(c.textContent)) c.classList.add("single");
+    // Quarto makes them plain boxes; here they also work from the keyboard
+    c.tabIndex = 0;
+    c.setAttribute("role", "button");
+    const state = function () { c.setAttribute("aria-pressed", c.classList.contains("active")); };
+    state();
+    new MutationObserver(state).observe(c, { attributes: true, attributeFilter: ["class"] });
+    c.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); c.click(); } });
+  });
 
   // Titles before names, dates and short names of agencies stay on one line
   const keep = /\b(doc\.|prof\.|Mgr\.|PhDr\.|GA|R|Cited|\d{1,2}|\d+ times|January|February|March|April|May|June|July|August|September|October|November|December) (?=(?:UK|ČR|package|\d+ times|January|February|March|April|May|June|July|August|September|October|November|December|\d{4})\b|(?<=\. )[A-ZČŘŠŽ])/g;

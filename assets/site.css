@@ -155,8 +155,9 @@ code.sourceCode span:is(.kw, .cf, .fu) { font-weight: 600; }
 }
 
 #quarto-header > nav.navbar { padding-left: 26px; padding-right: 26px; }
-.navbar .navbar-brand-container { margin: 0; padding: 0; }
+.navbar .navbar-brand-container { margin: 0; padding: 0; flex-shrink: 0; }
 .navbar .navbar-container { padding: 0; }
+@media (min-width: 992px) { .navbar .navbar-collapse { min-width: 0; } .navbar .navbar-nav { flex-wrap: wrap; justify-content: flex-end; } } /* with larger text the links take a second line */
 
 .navbar .navbar-brand,
 .navbar .navbar-brand:hover {
@@ -879,6 +880,7 @@ footer.footer .nav-footer > div { padding: 0; }
   .quarto-listing-default .quarto-post:first-child { grid-template: "date" auto "body" auto "image" auto / minmax(0, 1fr); padding: 20px 0 32px; }
   .quarto-post .body { padding: 0; }
   .quarto-post .thumbnail { margin-top: 18px; }
+  .quarto-listing-default .quarto-post .thumbnail:has(.chart-note:not(.map-note)) { display: none; }
   .quarto-post .metadata { padding-bottom: 4px; }
   .quarto-post .metadata a { display: flex; gap: 20px; }
   .quarto-listing-default .quarto-post:first-child .listing-title { margin-top: 0; }
@@ -924,6 +926,8 @@ footer.footer .nav-footer > div { padding: 0; }
   /* Dots and bars are data: print them even when the browser leaves backgrounds out */
   .wk *, .bars i::before { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .wk, .explorer, .row-item, .pub, blockquote, table, .author { break-inside: avoid; }
+  main .wk.figure { zoom: .74; } /* so that a chart seldom needs a page of its own */
+  main .wk.figure figcaption { font-size: 12.5pt; }
   main pre > code.sourceCode { white-space: pre-wrap !important; overflow-wrap: anywhere; }
   main:not(:has(.wrap)) pre, main:not(:has(.wrap)) pre code { font-size: 8pt !important; }
   main p, main li, #title-block-header .description { orphans: 3; widows: 3; }
@@ -941,7 +945,7 @@ footer.footer .nav-footer > div { padding: 0; }
   .row-item p, .row-item .about { max-width: none; }
   .section { margin-top: 15pt; }
   .section > h2 { margin-bottom: 6pt; }
-  .row-item { break-inside: avoid; padding: 4.5pt 0; grid-template-columns: 118px minmax(0, 1fr); }
+  .row-item { break-inside: avoid; padding: 4.5pt 0; grid-template-columns: 138px minmax(0, 1fr); }
   .row-item h3 + p, .row-item h3 + .about { margin-top: 1pt; }
   .when { padding-right: 8px; white-space: nowrap; }
 }
