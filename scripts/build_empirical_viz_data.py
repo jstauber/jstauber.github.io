@@ -25,6 +25,7 @@ import csv
 import hashlib
 import html
 import json
+import math
 import random
 import statistics
 import urllib.request
@@ -224,7 +225,8 @@ def build_unga_panel() -> dict[str, Any]:
         }
     )
 
-    max_series_val = max(max(s["values"]) for s in series_list)
+    # Every state is drawn in the background, so the axis has to hold all of them
+    max_series_val = max(d["geodist"] for iso, ys in by_iso_year.items() for y, d in ys.items() if iso != "USA" and y in full_years)
     computed_max_y = round((int(max_series_val * 2) + 1) / 2.0, 1)
 
     cze_vals = series_list[0]["values"]
@@ -236,7 +238,7 @@ def build_unga_panel() -> dict[str, Any]:
     return {
         "chart_type": "line",
         "headline": headline,
-        "caption": f"Estimated distance from the US voting position, {full_years[0]}–{full_years[-1]}. Lower means closer.",
+        "caption": f"Estimated distance from the US voting position, {full_years[0]}–{full_years[-1]}. 0 is the US position, so lower means closer.",
         "source_file": "ideal_UNGA_2004_2025.csv",
         "source_url": "https://osf.io/6j9ts/",
         "sha256": sha256[:16],
@@ -247,6 +249,59 @@ def build_unga_panel() -> dict[str, Any]:
         "max_y": computed_max_y,
         "default_id": "CZE",
         "items": series_list,
+    }
+
+
+def pack_circles(radii: list[float]) -> list[tuple[float, float]]:
+    """Place circles, largest first, each as close to the centre as it fits without overlap."""
+    placed: list[tuple[float, float, float]] = []
+    for r in radii:
+        if not placed:
+            placed.append((0.0, 0.0, r))
+            continue
+        if len(placed) == 1:
+            placed.append((placed[0][2] + r, 0.0, r))
+            continue
+        spots = []
+        for i, (x1, y1, r1) in enumerate(placed):
+            for x2, y2, r2 in placed[i + 1 :]:
+                a, b, d = r1 + r, r2 + r, math.hypot(x2 - x1, y2 - y1)
+                if d > a + b or d < 1e-9:
+                    continue
+                u = (a * a - b * b + d * d) / (2 * d)
+                v = math.sqrt(max(a * a - u * u, 0.0))
+                ex, ey = (x2 - x1) / d, (y2 - y1) / d
+                spots += [(x1 + u * ex - s * v * ey, y1 + u * ey + s * v * ex) for s in (1, -1)]
+        spots.sort(key=lambda p: math.hypot(*p))
+        placed.append(
+            next((x, y, r) for x, y in spots if all(math.hypot(x - q[0], y - q[1]) >= r + q[2] - 1e-6 for q in placed))
+        )
+    return [(x, y) for x, y, _ in placed]
+
+
+def build_all_states() -> dict[str, Any]:
+    """Every state behind the homepage charts: one line each for UN votes, one circle each for world news."""
+    years = list(range(2004, 2025))
+    votes: dict[str, dict[int, float]] = {}
+    for r in csv.DictReader((RAW_DIR / "6j9ts" / "ideal_UNGA_2004_2025.csv").open(encoding="utf-8")):
+        if int(r["year"]) in years and r["iso3"].strip() != "USA":
+            votes.setdefault(r["iso3"].strip(), {})[int(r["year"])] = round(float(r["USA_geodist"]), 2)
+    names = json.loads((DATA_DIR / "state_names.json").read_text(encoding="utf-8"))
+    src = RAW_DIR / "2x9r3" / "Global Media Visibility of States Dataset V1 - GLOWIN.csv"
+    news = sorted(
+        ((r["iso3"].strip(), float(r["Visibility_GlobalShare"])) for r in csv.DictReader(src.open(encoding="utf-8"))),
+        key=lambda p: -p[1],
+    )
+    gap = 0.045
+    radii = [math.sqrt(v) + gap for _, v in news]  # the area shows the share
+    spots = pack_circles(radii)
+    edge = max(math.hypot(x, y) + r for (x, y), r in zip(spots, radii))
+    return {
+        "unga": [[v.get(y) for y in years] for v in votes.values()],
+        "glowin": [
+            [iso, names.get(iso, iso), round(v, 1 if v >= 0.05 else 3), round(x / edge, 4), round(y / edge, 4), round((r - gap) / edge, 4)]
+            for (iso, v), (x, y), r in zip(news, spots, radii)
+        ],
     }
 
 
@@ -425,7 +480,8 @@ def build_biddle_simulation() -> tuple[dict[str, Any], dict[str, Any]]:
     sha_xlsx = hashlib.sha256(xlsx_path.read_bytes()).hexdigest()[:16]
 
     print("[INFO] Running exact 250,000-draw Biddle Monte Carlo simulations (Scenarios 1 & 2, seed=2024)...")
-    sc1 = simulate_biddle_scenario(120000.0, 50000.0, 100000.0, 1984.0, 1998.0, nsim=250000, seed=2024)
+    b1 = (50000.0, 100000.0)  # NATO troops in the first scenario
+    sc1 = simulate_biddle_scenario(120000.0, *b1, 1984.0, 1998.0, nsim=250000, seed=2024)
     sc2 = simulate_biddle_scenario(200000.0, 50000.0, 150000.0, 1980.0, 1995.0, nsim=250000, seed=2024)
     equip_rows = parse_military_balance_xlsx(xlsx_path)
 
@@ -442,7 +498,7 @@ def build_biddle_simulation() -> tuple[dict[str, Any], dict[str, Any]]:
         },
         {
             "id": "SC1_ALL",
-            "label": "120,000 Russian troops, all runs",
+            "label": f"120,000 Russian troops, {b1[0]:,.0f}–\u2060{b1[1]:,.0f} NATO",
             "values": sc1["all_pct"],
             "latest": sc1["all_pct"][-1],
             "note": (
@@ -491,7 +547,7 @@ def build_biddle_simulation() -> tuple[dict[str, Any], dict[str, Any]]:
             f"they do in {sc1['ideal_strong_pct'][-1]:.0f}%."
         ),
         "caption": (
-            "Chance of a Russian breakthrough by day of the campaign. From "
+            "Chance of a Russian breakthrough by day of the campaign, without immediate US ground reinforcements. From "
             '<a href="https://doi.org/10.1080/09662839.2025.2523031">“Don’t count on the U.S.”</a>, '
             "with Jan Kofroň, <em>European Security</em>, 2026. "
             'You can <a href="blog/posts/2025-08-10-suwalki-gap-monte-carlo-deterrence/index.html">try the simulation yourself</a>.'
@@ -556,7 +612,7 @@ def build_biddle_note_widget_html(note_payload: dict[str, Any]) -> str:
 
 <div class="explorer">
   <div class="tabs" role="group" aria-label="Scenario">
-    <button type="button" class="active" data-bn="scenario" data-value="sc1">120,000 Russian troops</button>
+    <button type="button" class="active" data-bn="scenario" data-value="sc1">120,000 troops</button>
     <button type="button" data-bn="scenario" data-value="sc2">200,000 with conscripts</button>
   </div>
   <h3 id="bn-title"></h3>
@@ -599,11 +655,11 @@ document.addEventListener("DOMContentLoaded", function () {{
     const sc = payload.scenarios[state.scenario];
     const bins = sc.bin_centers_k;
     const curves = sc.curves[state.day][state.depth];
-    const W = Math.max(280, wrap.clientWidth), H = 320, left = 44, right = 66, top = 12, bottom = 52;
+    const W = Math.max(280, wrap.clientWidth), H = 320, left = 44, right = 98, top = 12, bottom = 52;
     const X = function (i) {{ return left + (i / (bins.length - 1)) * (W - left - right); }};
     const Y = function (v) {{ return top + (1 - v / 100) * (H - top - bottom); }};
     const end = function (vals) {{ return vals[vals.length - 1]; }};
-    let svg = '<svg width="' + W + '" height="' + H + '" role="img" aria-label="Chance of a breakthrough by number of NATO defenders">';
+    let svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="Chance of a breakthrough by number of NATO defenders">';
 
     [0, 10, 25, 50, 75, 100].forEach(function (v) {{
       const mark = v === 10 || v === 50;
@@ -622,6 +678,7 @@ document.addEventListener("DOMContentLoaded", function () {{
       const d = 18 - (ys[j] - ys[j - 1]);
       if (d > 0) {{ ys[j] += d / 2; ys[j - 1] -= d / 2; }}
     }}
+    svg += '<text x="' + (W - right + 8) + '" y="' + Math.max(14, Math.min.apply(null, ys) - 18) + '">Concealment</text>';
     series.forEach(function (s, j) {{
       const vals = curves[s[0]];
       svg += '<polyline fill="none" stroke="var(' + s[1] + ')" stroke-width="' + s[2] + '" stroke-linejoin="round" points="' +
@@ -694,6 +751,10 @@ def main() -> int:
         "pipeline": payload["pipeline"],
         "datasets": payload["datasets"],
     }
+    out_all = Path(__file__).resolve().parent.parent / "assets" / "all-states.json"
+    out_all.write_text(json.dumps(build_all_states(), ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    print(f"[OK] Wrote every state for the homepage charts to {out_all}")
+
     script_html = (
         "```{=html}\n"
         '<script id="empirical-lab-data" type="application/json">\n'

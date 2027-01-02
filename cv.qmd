@@ -8,9 +8,11 @@ page-layout: full
 
 ```{=html}
 <div class="wrap">
-  <p class="lead print-only"><strong>Mgr. Jakub Stauber, Ph.D.</strong><br>jakub.stauber@fsv.cuni.cz, jakubstauber.com</p>
-  <p class="lead">Assistant professor at the Department of Political Science, Institute of Political Studies, Charles University. Jinonice Campus, Room C513, U Kříže 8, 158 00 Prague 5.</p>
+  <p class="print-only cv-print-name">Mgr. Jakub Stauber, Ph.D.</p>
+  <p class="lead print-only">jakub.stauber@fsv.cuni.cz, jakubstauber.com</p>
+  <p class="lead">Assistant professor at the Department of Political Science, Institute of Political Studies, Charles University. Jinonice Campus, Room C513, U&nbsp;Kříže&nbsp;8, 158&nbsp;00 Prague 5.</p>
   <p class="no-print"><button type="button" class="text-button" data-umami-event="cv-print-pdf" onclick="window.print()">Print or save as PDF</button></p>
+  <nav class="jump no-print" aria-label="Sections of the CV"><a href="#cv-appointments">Positions</a><a href="#cv-education">Education</a><a href="#cv-awards">Awards</a><a href="#cv-fellowships">Fellowships and schools</a><a href="#cv-projects">Projects and grants</a><a href="#cv-teaching">Teaching</a><a href="#cv-methods">Research and methods</a></nav>
 
   <section class="section" aria-labelledby="cv-appointments">
     <h2 id="cv-appointments">Positions</h2>
@@ -18,14 +20,14 @@ page-layout: full
         <div class="when">Since Sept 2020</div>
         <div>
           <h3>Assistant Professor (Odborný asistent)</h3>
-          <div class="about">Department of Political Science, Institute of Political Studies, Faculty of Social Sciences, Charles University (FSV UK), Prague</div>
+          <div class="about">Department of Political Science, Institute of Political Studies, Faculty of Social Sciences, Charles University (FSV&nbsp;UK), Prague</div>
         </div>
       </div>
       <div class="row-item">
         <div class="when">2018–2020</div>
         <div>
           <h3>Assistant / Lecturer (Asistent)</h3>
-          <div class="about">Department of Political Science, Institute of Political Studies, Faculty of Social Sciences, Charles University (FSV UK), Prague</div>
+          <div class="about">Department of Political Science, Institute of Political Studies, Faculty of Social Sciences, Charles University (FSV&nbsp;UK), Prague</div>
         </div>
       </div>
   </section>
@@ -36,14 +38,14 @@ page-layout: full
         <div class="when">2014–2020</div>
         <div>
           <h3>Ph.D. in Political Science</h3>
-          <div class="about">Faculty of Social Sciences, Charles University (FSV UK), Prague. Dissertation: <em>Vzorce institucionalizace politických stran v České republice</em> (<em>Patterns of Institutionalization of Political Parties in the Czech Republic</em>; supervisor: PhDr. Michel Perottino, Ph.D.)</div>
+          <div class="about">Faculty of Social Sciences, Charles University (FSV&nbsp;UK), Prague. Dissertation: <em>Vzorce institucionalizace politických stran v České republice</em> (<em>Patterns of Institutionalization of Political Parties in the Czech Republic</em>; supervisor: PhDr. Michel Perottino, Ph.D.)</div>
         </div>
       </div>
       <div class="row-item">
         <div class="when">2012–2014</div>
         <div>
           <h3>Mgr. (M.A.) in Political Science</h3>
-          <div class="about">Faculty of Social Sciences, Charles University (FSV UK), Prague. Master's thesis: <em>Nové politické strany pohledem teorie institucionalizace: případ strany Věci veřejné</em></div>
+          <div class="about">Faculty of Social Sciences, Charles University (FSV&nbsp;UK), Prague. Master’s thesis: <em>Nové politické strany pohledem teorie institucionalizace: případ strany Věci veřejné</em></div>
         </div>
       </div>
       <div class="row-item">
@@ -104,7 +106,7 @@ page-layout: full
         <div class="when">2027–2029</div>
         <div>
           <h3>DISSOFT: Disruptive Actions and State Soft Power: Evidence from Global News–Large Language Models Analysis</h3>
-          <div class="about">Czech Science Foundation (GA ČR 27-26627S). Team member. Principal investigator: doc. Michal Parízek, Ph.D. (Charles University)</div>
+          <div class="about">Czech Science Foundation (<span class="nowrap">GA ČR 27-26627S</span>). Team member. Principal investigator: doc. Michal Parízek, Ph.D. (Charles University)</div>
         </div>
       </div>
       <div class="row-item">
@@ -118,7 +120,7 @@ page-layout: full
         <div class="when">Ongoing</div>
         <div>
           <h3>CAPS-Lab Prague: Computational &amp; AI Political Science Lab</h3>
-          <div class="about">Institute of Political Studies, Charles University. Lab member. <a href="https://caps-lab-prague.github.io/" target="_blank" rel="noopener">caps-lab-prague.github.io</a></div>
+          <div class="about">Institute of Political Studies, Charles University. Lab member. <a href="https://caps-lab-prague.github.io/" target="_blank" rel="noopener" class="nowrap">caps-lab-prague.github.io</a></div>
         </div>
       </div>
       <div class="row-item">
@@ -202,7 +204,7 @@ page-layout: full
         <div class="about">Political parties and party systems, party institutionalization and personalization, political polarization, Central and Eastern European politics, NATO and European military expenditures.</div>
       </div>
       <div class="row-item">
-        <div class="when">Methods &amp; Code</div>
+        <div class="when">Methods and code</div>
         <div class="about">Quantitative methods (panel regression, Bayesian IRT scaling via pscl, Monte Carlo simulation), natural language processing (NLP, machine learning, and Large Language Models on multilingual political/news corpora), R (tidyverse, Quarto), Git, OSF, and Figshare.</div>
       </div>
 ```
@@ -218,11 +220,12 @@ page-layout: full
         <div class="when">Profiles</div>
         <div class="about">
           ORCID: <a href="https://orcid.org/0000-0002-5548-5178" target="_blank" rel="noopener">0000-0002-5548-5178</a>,
-          Google Scholar: <a href="https://scholar.google.com/citations?user=vny-okEAAAAJ&hl=en" target="_blank" rel="noopener">vny-okEAAAAJ</a>,
-          ResearchGate: <a href="https://www.researchgate.net/profile/Jakub-Stauber" target="_blank" rel="noopener">Jakub-Stauber</a>,
-          GitHub: <a href="https://github.com/jstauber" target="_blank" rel="noopener">@jstauber</a>,
-          LinkedIn: <a href="https://www.linkedin.com/in/jakub-stauber-51124750/" target="_blank" rel="noopener">jakub-stauber</a>,
-          Wikipedia: <a href="https://cs.wikipedia.org/wiki/Jakub_Stauber" target="_blank" rel="noopener">cs:Jakub Stauber</a> (<a href="https://www.wikidata.org/wiki/Q138018421" target="_blank" rel="noopener">Q138018421</a>)
+          <a href="https://scholar.google.com/citations?user=vny-okEAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>,
+          <a href="https://www.researchgate.net/profile/Jakub-Stauber" target="_blank" rel="noopener">ResearchGate</a>,
+          <a href="https://github.com/jstauber" target="_blank" rel="noopener">GitHub</a>,
+          <a href="https://www.linkedin.com/in/jakub-stauber-51124750/" target="_blank" rel="noopener">LinkedIn</a>,
+          <a href="https://cs.wikipedia.org/wiki/Jakub_Stauber" target="_blank" rel="noopener">Wikipedia</a>,
+          <a href="https://www.wikidata.org/wiki/Q138018421" target="_blank" rel="noopener">Wikidata</a>
         </div>
       </div>
   </section>

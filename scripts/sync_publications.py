@@ -569,7 +569,7 @@ def merge_catalog() -> dict[str, Any]:
 
 
 def render_publication(pub: dict[str, Any], idx: int, compact: bool = False) -> str:
-    title = html.escape(pub.get("title", ""))
+    title = re.sub(r"\b(\d{4})-(\d{4})\b", r"\1–\2", html.escape(pub.get("title", "")))
     year = pub.get("year") or "Forthcoming"
     venue = html.escape(pub.get("venue") or "")
     vol = html.escape(str(pub.get("volume") or ""))
@@ -588,6 +588,9 @@ def render_publication(pub: dict[str, Any], idx: int, compact: bool = False) -> 
     title_html = f'<a href="{html.escape(link)}">{title}</a>' if link else title
 
     where = f"<em>{venue}</em>" if venue else ""
+    # In a book chapter only the book's title is italic, not the editors and the publisher
+    if book := re.match(r"(In: .*?\(eds?\)) (.+)\. ([^.:]+: .+)$", venue):
+        where = f"{book[1]} <em>{book[2]}</em>. {book[3]}"
     if vol:
         where += f" {vol}({issue})" if issue else f" {vol}"
     if pages:
@@ -655,7 +658,7 @@ def generate_html_fragments(catalog: dict[str, Any]) -> None:
     cv_html = f"""
 <div class="row-item">
   <div class="when">Citations</div>
-  <div class="about">OpenAlex: {summary['total_citations']} citations, h-index {summary['h_index']}. Google Scholar: 117+ citations, h-index 6. Web of Science: 32+ citations, h-index 4.</div>
+  <div class="about">OpenAlex: {summary['total_citations']} citations, <span class="nowrap">h-index {summary['h_index']}</span>. Google Scholar: 117+ citations, <span class="nowrap">h-index 6</span>. Web of Science: 32+ citations, <span class="nowrap">h-index 4</span>.</div>
 </div>
 """
     (GEN_DIR / "cv_bibliometrics.html").write_text(wrap_raw_html(cv_html), encoding="utf-8")

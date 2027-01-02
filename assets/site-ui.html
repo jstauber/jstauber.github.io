@@ -1,5 +1,8 @@
+<!-- Turns the white chart covers of notes into the dark palette: white becomes the page, black the text, #c8102e the dark-mode red -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="dark-chart" color-interpolation-filters="sRGB"><feColorMatrix values="0.223 -0.611 -0.475 0 0.949  -0.633 -0.067 -0.159 0 0.949  -0.595 -0.085 -0.168 0 0.941  0 0 0 1 0"/></filter></svg>
 <script>
-document.addEventListener("DOMContentLoaded", function () {
+// The content stands above this script, so it can be drawn before the first paint
+(function () {
   // Umami: event names only, because event properties count against the free quota
   function track(name) {
     if (window.umami && typeof window.umami.track === "function") window.umami.track(name);
@@ -29,30 +32,57 @@ document.addEventListener("DOMContentLoaded", function () {
     const source = document.getElementById("chart-source");
     let mode = "biddle";
     let selected = datasets[mode].default_id;
+    let all = null; // every state, loaded after the page
+
+    // Every state as a circle beside the bars; the area shows its share
+    function drawCircles() {
+      const small = Math.min(plot.clientWidth, window.matchMedia("(max-width: 760px)").matches ? 400 : 430) / 2.02; // px per unit: names below 11 px are left out
+      const label = function (s) { return s[1] + ", " + s[2] + "%"; };
+      const own = function () { return all.glowin.find(function (s) { return s[0] === selected; }); };
+      plot.insertAdjacentHTML("beforeend", '<figure><svg viewBox="-1.01 -1.01 2.02 2.02" role="img" aria-label="' + all.glowin.length +
+        ' states as circles, sized by their share of the news">' + all.glowin.map(function (s) {
+          const fit = function (n) { return Math.min(s[5] * .36, s[5] * 1.62 / (n * .56)); };
+          const words = s[1].split(" "), two = words.length === 2 && fit(s[1].length) * small <= 11; // a long name goes on two lines
+          const size = fit(two ? Math.max(words[0].length, words[1].length) : s[1].length);
+          return '<circle data-id="' + esc(s[0]) + '" class="' + (s[0] === selected ? "on" : "") + '" cx="' + s[3] + '" cy="' + s[4] + '" r="' + s[5] + '"/>' +
+            (size * small > 11 && s[0] !== selected ? '<text x="' + s[3] + '" y="' + (s[4] + size * (two ? -.2 : .34)) + '" style="font-size:' + size.toFixed(3) + 'px">' +
+              (two ? esc(words[0]) + '<tspan x="' + s[3] + '" dy="1.08em">' + esc(words[1]) + "</tspan>" : esc(s[1])) + "</text>" : "");
+        }).join("") + "</svg><figcaption>" + esc(label(own())) + "</figcaption></figure>");
+      const figure = plot.lastChild;
+      const say = function (e) {
+        const id = e.target.dataset && e.target.dataset.id;
+        const s = id && all.glowin.find(function (x) { return x[0] === id; });
+        figure.lastChild.textContent = label(s || own());
+      };
+      figure.firstChild.addEventListener("pointerover", say);
+      figure.firstChild.addEventListener("pointerleave", say);
+    }
 
     function drawBars(ds) {
       const top = Math.max.apply(null, ds.items.map(function (i) { return i.value; }));
       plot.className = "plot bars";
-      plot.innerHTML = ds.items.map(function (i) {
+      plot.innerHTML = "<div>" + ds.items.map(function (i) {
         return '<button type="button" data-id="' + esc(i.id) + '" class="' + (i.id === selected ? "on" : "") + '"><span>' +
           esc(i.label) + '</span><i style="--v:' + (i.value / top) * 100 + '%">' + i.value.toFixed(1) + "%</i></button>";
-      }).join("");
+      }).join("") + "</div>";
+      if (all) drawCircles();
     }
 
     function drawLines(ds) {
-      plot.className = "plot";
+      const phone = window.matchMedia("(max-width: 760px)").matches;
+      plot.className = phone ? "plot stacked" : "plot";
       plot.innerHTML = '<svg role="img"></svg><div class="keys"></div>';
       const svg = plot.firstChild;
       const keys = plot.lastChild;
-      const phone = window.matchMedia("(max-width: 760px)").matches;
-      const W = svg.clientWidth, H = svg.clientHeight, left = 40, top = 10, bottom = 30, right = 6;
+      const ends = phone && ds.items.length < 6;
+      const W = svg.clientWidth, H = svg.clientHeight, left = 40, top = 10, bottom = 30, right = ends ? 42 : 6;
       const xs = ds.x, x0 = xs[0], x1 = xs[xs.length - 1];
       const X = function (v) { return left + ((v - x0) / (x1 - x0)) * (W - left - right); };
       const Y = function (v) { return top + (1 - v / ds.max_y) * (H - top - bottom); };
       const last = function (i) { return i.values[i.values.length - 1]; };
       const show = function (v) { return ds.unit_suffix ? Math.round(v) + ds.unit_suffix : v.toFixed(1); };
       const rank = function (i) { return i.id === selected ? 2 : i.id === ds.reference_id ? 1 : 0; };
-      const colors = ["--color-line", "--color-ink", "--color-accent"], widths = [1.25, 2.25, 3.5];
+      const colors = [all && all[mode] ? "--color-ink-subtle" : "--color-line", "--color-ink", "--color-accent"], widths = [1.25, 2.25, 3.5];
       let out = "";
 
       ds.y_ticks.forEach(function (t) {
@@ -63,6 +93,9 @@ document.addEventListener("DOMContentLoaded", function () {
         out += '<text x="' + X(t) + '" y="' + (H - 6) + '" text-anchor="' + (t === x0 ? "start" : t === x1 ? "end" : "middle") + '">' +
           (t === x0 && ds.x_prefix ? ds.x_prefix + " " : "") + t + "</text>";
       });
+      if (all && all[mode]) {
+        out += statesPath(all[mode], xs, X, Y);
+      }
       ds.items.slice().sort(function (a, b) { return rank(a) - rank(b); }).forEach(function (i) {
         const r = rank(i), col = "var(" + colors[r] + ")";
         out += '<polyline fill="none" stroke="' + col + '" stroke-width="' + widths[r] + '" stroke-linejoin="round" points="' +
@@ -74,19 +107,67 @@ document.addEventListener("DOMContentLoaded", function () {
 
       // Labels sit beside the line ends, pushed apart where they would overlap
       const items = ds.items.slice().sort(function (a, b) { return last(b) - last(a); });
-      const gap = Math.min(44, (H - 20) / items.length);
-      let ys = items.map(function (i) { return Y(last(i)); });
-      for (let n = 0; n < 60; n++) {
-        for (let j = 1; j < ys.length; j++) {
-          const d = gap - (ys[j] - ys[j - 1]);
-          if (d > 0) { ys[j] += d / 2; ys[j - 1] -= d / 2; }
-        }
-      }
-      const over = Math.max(0, ys[ys.length - 1] - (H - 16));
-      keys.innerHTML = items.map(function (i, j) {
-        return '<button type="button" data-id="' + esc(i.id) + '" class="' + ["", "ref", "on"][rank(i)] + '"' +
-          (phone ? "" : ' style="top:' + (ys[j] - over) + 'px"') + "><b>" + show(last(i)) + "</b><span>" + esc(i.label) + "</span></button>";
+      keys.innerHTML = items.map(function (i) {
+        return '<button type="button" data-id="' + esc(i.id) + '" class="' + ["", "ref", "on"][rank(i)] + '"><b>' +
+          show(last(i)) + "</b><span>" + esc(i.label) + "</span></button>";
       }).join("");
+      if (!phone) {
+        const labels = Array.from(keys.children);
+        const heights = labels.map(function (b) { return b.offsetHeight; });
+        const ys = items.map(function (i) { return Y(last(i)); });
+        // The large numbers keep to their line ends; the small ones give way
+        const give = items.map(function (i) { return rank(i) ? .04 : 1; });
+        for (let n = 0; n < 200; n++) {
+          for (let j = 1; j < ys.length; j++) {
+            const d = (heights[j - 1] + heights[j]) / 2 + 7 - (ys[j] - ys[j - 1]), a = give[j - 1], b = give[j];
+            if (d > 0) { ys[j] += d * b / (a + b); ys[j - 1] -= d * a / (a + b); }
+          }
+        }
+        const over = Math.max(0, ys[ys.length - 1] + heights[ys.length - 1] / 2 - H);
+        labels.forEach(function (b, j) { b.style.top = ys[j] - over + "px"; });
+        // A thin line joins a label to its series where the label had to move
+        svg.insertAdjacentHTML("beforeend", items.map(function (i, j) {
+          if (Math.abs(ys[j] - over - Y(last(i))) < 3) return "";
+          return '<path fill="none" stroke="var(--color-line)" d="M' + (X(x1) + 8) + "," + Y(last(i)) + "L" + (W + 8) + "," + (ys[j] - over) + '"/>';
+        }).join(""));
+      }
+
+      // On phones the labels stand in a list below, so a few lines can carry their numbers at the end
+      if (ends) {
+        const ys = items.map(function (i) { return Y(last(i)); });
+        for (let n = 0; n < 60; n++) {
+          for (let j = 1; j < ys.length; j++) {
+            const d = 16 - (ys[j] - ys[j - 1]);
+            if (d > 0) { ys[j] += d / 2; ys[j - 1] -= d / 2; }
+          }
+        }
+        svg.insertAdjacentHTML("beforeend", items.map(function (i, j) {
+          return '<text class="end ' + ["", "ref", "on"][rank(i)] + '" x="' + (W - right + 10) + '" y="' + (ys[j] + 5) + '">' + show(last(i)) + "</text>";
+        }).join(""));
+      }
+
+      // Pointing at the chart shows the values for that day or year in the labels
+      svg.insertAdjacentHTML("beforeend", '<g hidden><line class="rule" y1="' + top + '" y2="' + (H - bottom) + '"/><text class="at" y="0" text-anchor="middle"></text></g>');
+      const marker = svg.lastChild;
+      const values = keys.querySelectorAll("b");
+      const read = function (n) {
+        items.forEach(function (i, j) { values[j].textContent = show(i.values[n]); });
+      };
+      svg.addEventListener("pointermove", function (e) {
+        const x = e.clientX - svg.getBoundingClientRect().left;
+        let n = 0;
+        xs.forEach(function (v, j) { if (Math.abs(X(v) - x) < Math.abs(X(xs[n]) - x)) n = j; });
+        marker.firstChild.setAttribute("x1", X(xs[n]));
+        marker.firstChild.setAttribute("x2", X(xs[n]));
+        marker.lastChild.setAttribute("x", Math.max(left + 20, Math.min(X(xs[n]), W - 20)));
+        marker.lastChild.textContent = (ds.x_prefix ? ds.x_prefix + " " : "") + xs[n];
+        marker.removeAttribute("hidden");
+        read(n);
+      });
+      svg.addEventListener("pointerleave", function () {
+        marker.setAttribute("hidden", "");
+        read(xs.length - 1);
+      });
     }
 
     function draw() {
@@ -105,7 +186,8 @@ document.addEventListener("DOMContentLoaded", function () {
       if (!b) return;
       selected = b.dataset.id;
       draw();
-      plot.querySelector('[data-id="' + selected + '"]').focus({ preventScroll: true });
+      const button = plot.querySelector('button[data-id="' + selected + '"]');
+      if (button) button.focus({ preventScroll: true });
     });
     tabs.forEach(function (t) {
       t.addEventListener("click", function () {
@@ -114,6 +196,13 @@ document.addEventListener("DOMContentLoaded", function () {
         draw();
       });
     });
+    // On paper the chart keeps its drawn size and is scaled to the page (A4 inside the margins is about 650 px)
+    window.addEventListener("beforeprint", function () {
+      const w = plot.offsetWidth;
+      plot.style.width = w + "px";
+      plot.style.zoom = Math.min(1, 640 / w);
+    });
+    window.addEventListener("afterprint", function () { plot.style.width = plot.style.zoom = ""; });
     let width = window.innerWidth;
     window.addEventListener("resize", function () {
       if (window.innerWidth === width) return;
@@ -121,6 +210,181 @@ document.addEventListener("DOMContentLoaded", function () {
       draw();
     });
     draw();
+    loadStates().then(function (data) {
+      all = data;
+      if (mode !== "biddle") draw();
+    }).catch(function () {}); // the charts are complete without the other states
+  }
+
+  // One thin line for every state; years without a value leave a gap
+  function statesPath(states, xs, X, Y) {
+    return '<path class="all" d="' + states.map(function (v) {
+      let pen = "M";
+      return v.map(function (y, j) {
+        if (y === null) { pen = "M"; return ""; }
+        const step = pen + X(xs[j]).toFixed(1) + "," + Y(y).toFixed(1);
+        pen = "L";
+        return step;
+      }).join("");
+    }).join("") + '"/>';
+  }
+
+  function loadStates() {
+    return fetch("assets/all-states.json").then(function (r) { return r.ok ? r.json() : Promise.reject(); });
+  }
+
+  // Small charts beside the open datasets on the Research page, from the same JSON
+  if (labData) {
+    const sets = JSON.parse(labData.textContent).datasets;
+    const captions = {
+      biddle: "Chance of a Russian breakthrough",
+      unga: "Distance from the US in UN votes, one line for each state; lower is closer",
+      glowin: "Share of global news visibility"
+    };
+    // Lines without room for a label are named in the caption
+    const legend = function (ds) {
+      if (!ds.reference_id) return "";
+      return [ds.reference_id, ds.default_id].map(function (id) {
+        const i = ds.items.find(function (x) { return x.id === id; });
+        return ". " + Math.round(i.values[i.values.length - 1]) + ds.unit_suffix + ": " + esc(i.label);
+      }).join("");
+    };
+    document.querySelectorAll("[data-figure]").forEach(function (el) {
+      const ds = sets[el.dataset.figure];
+      const suffix = ds.unit_suffix || "";
+      const colors = { on: "var(--color-accent)", ref: "var(--color-ink)", "": "var(--color-line)" };
+      const role = function (i) { return i.id === ds.default_id ? "on" : i.id === ds.reference_id ? "ref" : ""; };
+      let H, lineX, lineY, out = "";
+      if (ds.chart_type === "bar") {
+        const rows = ds.items.slice(0, 4).concat(ds.items.filter(function (i, n) { return n > 3 && i.id === ds.default_id; }));
+        H = rows.length * 26;
+        rows.forEach(function (i, n) {
+          const y = n * 26, w = (i.value / rows[0].value) * 104;
+          out += '<text x="0" y="' + (y + 15) + '" class="' + role(i) + '">' + esc(i.label) + "</text>" +
+            '<rect x="112" y="' + (y + 4) + '" width="' + w + '" height="14" fill="' + colors[role(i)] + '"/>' +
+            '<text x="' + (120 + w) + '" y="' + (y + 15) + '" class="' + role(i) + '">' + i.value.toFixed(1) + "%</text>";
+        });
+      } else {
+        H = 150;
+        const xs = ds.x, x0 = xs[0], x1 = xs[xs.length - 1], R = 210, B = 124;
+        const X = lineX = function (v) { return ((v - x0) / (x1 - x0)) * R; };
+        const Y = lineY = function (v) { return B - (v / ds.max_y) * (B - 8); };
+        out += '<line x1="0" x2="' + R + '" y1="' + B + '" y2="' + B + '" stroke="var(--color-border)"/>' +
+          '<text x="0" y="' + (H - 6) + '">' + (ds.x_prefix ? ds.x_prefix + " " : "") + x0 + "</text>" +
+          '<text x="' + R + '" y="' + (H - 6) + '" text-anchor="end">' + x1 + "</text>";
+        ["", "ref", "on"].forEach(function (r) {
+          ds.items.filter(function (i) { return role(i) === r; }).forEach(function (i) {
+            const end = i.values[i.values.length - 1];
+            out += '<polyline fill="none" stroke="' + colors[r] + '" stroke-width="' + (r ? 2.25 : 1.25) + '" stroke-linejoin="round" points="' +
+              i.values.map(function (v, j) { return X(xs[j]) + "," + Y(v); }).join(" ") + '"/>';
+            if (r) out += '<circle cx="' + R + '" cy="' + Y(end) + '" r="3.5" fill="' + colors[r] + '"/>' +
+              '<text class="' + r + '" x="' + (R + 9) + '" y="' + (Y(end) + 4) + '">' + (suffix ? Math.round(end) + suffix : esc(i.label)) + "</text>";
+          });
+        });
+      }
+      el.innerHTML = '<svg viewBox="0 0 272 ' + H + '" role="img" aria-label="' + esc(ds.headline) + '">' + out + "</svg>" +
+        "<figcaption>" + captions[el.dataset.figure] + legend(ds) + "</figcaption>";
+      if (el.dataset.figure === "unga") {
+        loadStates().then(function (data) {
+          el.querySelector("line").insertAdjacentHTML("afterend", statesPath(data.unga, ds.x, lineX, lineY));
+          el.querySelectorAll("polyline").forEach(function (l, n, lines) { if (n < lines.length - 1) l.remove(); }); // only Czechia is named here
+        }).catch(function () {}); // the chart is complete without the other states
+      }
+    });
+  }
+
+  // Titles in the notes list follow the page title directly, so screen readers get them as level 2
+  document.querySelectorAll(".quarto-post .listing-title").forEach(function (h) { h.setAttribute("aria-level", "2"); });
+
+  // A chart used as a cover says what it shows; photos need no caption
+  document.querySelectorAll(".quarto-post .thumbnail img").forEach(function (img) {
+    const text = (img.alt.match(/^[\w ]*(?:chart|map): (.+)$/i) || [])[1];
+    if (!text) return;
+    const note = document.createElement("p");
+    note.className = "chart-note" + (/^map/i.test(img.alt) ? " map-note" : "");
+    note.setAttribute("aria-hidden", "true");
+    note.textContent = text.charAt(0).toUpperCase() + text.slice(1);
+    img.closest(".thumbnail").appendChild(note);
+  });
+
+  // Line breaks: "COVID-19" stays whole in titles, a written-out address breaks after a slash
+  document.querySelectorAll("main :is(h1, h2, h3), main a, main a strong").forEach(function (el) {
+    const t = el.firstChild;
+    if (!t || t.nodeType !== 3) return;
+    if (/^https?:\/\//.test(t.data)) t.replaceWith.apply(t, t.data.match(/[^/]*\/+|[^/]+$/g).flatMap(function (part, i) { return i ? [document.createElement("wbr"), part] : [part]; }));
+    else if (/COVID-19/.test(t.data)) t.data = t.data.replace(/COVID-19/g, "COVID-\u206019");
+  });
+
+  // The notes list shows topics that at least two notes share; the rest stay on the notes themselves
+  const topics = document.querySelectorAll(".quarto-listing-category .category");
+  topics.forEach(function (c) {
+    if (/\(1\)\s*$/.test(c.textContent)) c.classList.add("single");
+    // Quarto makes them plain boxes; here they also work from the keyboard
+    c.tabIndex = 0;
+    c.setAttribute("role", "button");
+    const state = function () { c.setAttribute("aria-pressed", c.classList.contains("active")); };
+    state();
+    new MutationObserver(state).observe(c, { attributes: true, attributeFilter: ["class"] });
+    c.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); c.click(); } });
+  });
+
+  // Titles before names, dates and short names of agencies stay on one line
+  const keep = /\b(doc\.|prof\.|Mgr\.|PhDr\.|GA|R|Cited|\d{1,2}|\d+ times|January|February|March|April|May|June|July|August|September|October|November|December) (?=(?:UK|ČR|package|\d+ times|January|February|March|April|May|June|July|August|September|October|November|December|\d{4})\b|(?<=\. )[A-ZČŘŠŽ])/g;
+  const walk = document.createTreeWalker(document.querySelector("main") || document.body, NodeFilter.SHOW_TEXT, function (n) { return n.parentElement.closest("pre, code, script, style, svg, math, textarea") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; });
+  for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+    const t = n.data.replace(keep, "$1\u00a0").replace(/\b(HUN|Neo)-(?=REN|Auth)/g, "$1-\u2060");
+    if (t !== n.data) n.data = t;
+  }
+
+  // Keep brackets and punctuation on the same line as the formula they belong to
+  document.querySelectorAll('main math[display="inline"]').forEach(function (m) {
+    const before = m.previousSibling, after = m.nextSibling;
+    const open = before && before.nodeType === 3 && /\($/.test(before.data);
+    const close = after && after.nodeType === 3 && (after.data.match(/^[),.;:]+/) || [])[0];
+    if (!open && !close) return;
+    const span = document.createElement("span");
+    span.className = "formula";
+    m.replaceWith(span);
+    if (open) { before.data = before.data.slice(0, -1); span.append("("); }
+    span.append(m);
+    if (close) { after.data = after.data.slice(close.length); span.append(close); }
+  });
+
+  // "More notes" at the end of each note, read from the notes list
+  const post = location.pathname.match(/\/blog\/posts\/([^/]+)\//);
+  if (post) {
+    fetch("../../index.html").then(function (r) { return r.ok ? r.text() : Promise.reject(); }).then(function (html) {
+      const doc = new DOMParser().parseFromString(html, "text/html");
+      const others = Array.from(doc.querySelectorAll(".quarto-post")).map(function (p) {
+        const a = p.querySelector(".listing-title a");
+        return { href: a.getAttribute("href").replace("../blog/", "../../"), title: a.textContent.trim(), date: p.querySelector(".listing-date").textContent.trim() };
+      }).filter(function (n) { return !n.href.includes("/" + post[1] + "/"); }).slice(0, 3);
+      if (!others.length) return;
+      const nav = document.createElement("nav");
+      nav.className = "more-notes";
+      nav.setAttribute("aria-labelledby", "more-notes");
+      nav.innerHTML = '<h2 id="more-notes">More notes</h2><ul class="list">' + others.map(function (n) {
+        return '<li><a href="' + esc(n.href) + '">' + esc(n.title) + "</a><small>" + esc(n.date) + "</small></li>";
+      }).join("") + '</ul><a class="more" href="../../index.html">All notes</a>';
+      document.getElementById("quarto-document-content").appendChild(nav);
+    }).catch(function () {}); // the note is complete without this list
+  }
+
+  // The contents list steps aside while a full-width chart passes it
+  const side = document.getElementById("quarto-margin-sidebar"), wide = document.querySelectorAll("main .wk, main .explorer");
+  if (side && wide.length) {
+    const check = function () {
+      const list = side.querySelector("#TOC");
+      if (!list) return;
+      const a = list.getBoundingClientRect();
+      side.classList.toggle("list-hidden", Array.from(wide).some(function (w) {
+        const b = w.getBoundingClientRect();
+        return b.right > a.left && b.top < a.bottom + 16 && b.bottom > a.top - 16;
+      }));
+    };
+    addEventListener("scroll", check, { passive: true });
+    addEventListener("resize", check);
+    check();
   }
 
   // Abstract and BibTeX under each publication
@@ -171,12 +435,16 @@ document.addEventListener("DOMContentLoaded", function () {
     if (bars) {
       const counts = {};
       items.forEach(function (el) { counts[el.dataset.year] = (counts[el.dataset.year] || 0) + 1; });
-      Object.keys(counts).filter(function (y) { return /^\d{4}$/.test(y); }).sort().forEach(function (y) {
+      const years = Object.keys(counts).filter(function (y) { return /^\d{4}$/.test(y); }).map(Number);
+      // Years without a publication keep their place, so the axis is a true timeline
+      for (let n = Math.min.apply(null, years); n <= Math.max.apply(null, years); n++) {
+        const y = String(n), c = counts[y] || 0;
         const b = document.createElement("button");
         b.type = "button";
-        b.setAttribute("aria-label", y + ": " + counts[y] + (counts[y] === 1 ? " publication" : " publications"));
+        b.setAttribute("aria-label", y + ": " + c + (c === 1 ? " publication" : " publications"));
         b.setAttribute("aria-pressed", "false");
-        b.innerHTML = '<i style="height:' + counts[y] * 13 + 'px"></i>' + y;
+        b.disabled = !c;
+        b.innerHTML = "<b>" + (c || "") + '</b><i style="height:' + c * 16 + 'px"></i><span><span class="century">' + y.slice(0, 2) + "</span>" + y.slice(2) + "</span>";
         b.addEventListener("click", function () {
           year = year === y ? null : y;
           Array.from(bars.children).forEach(function (x) {
@@ -186,12 +454,16 @@ document.addEventListener("DOMContentLoaded", function () {
           apply();
         });
         bars.appendChild(b);
-      });
+      }
     }
 
     types.forEach(function (t) {
       t.addEventListener("click", function () {
         type = t.dataset.typeFilter;
+        if (type === "all" && bars) { // All clears the year too
+          year = null;
+          Array.from(bars.children).forEach(function (x) { x.classList.remove("active"); x.setAttribute("aria-pressed", "false"); });
+        }
         types.forEach(function (x) {
           x.classList.toggle("active", x === t);
           x.setAttribute("aria-pressed", String(x === t));
@@ -201,5 +473,5 @@ document.addEventListener("DOMContentLoaded", function () {
     });
     input.addEventListener("input", apply);
   }
-});
+})();
 </script>

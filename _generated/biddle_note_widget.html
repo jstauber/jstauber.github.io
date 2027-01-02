@@ -3,7 +3,7 @@
 
 <div class="explorer">
   <div class="tabs" role="group" aria-label="Scenario">
-    <button type="button" class="active" data-bn="scenario" data-value="sc1">120,000 Russian troops</button>
+    <button type="button" class="active" data-bn="scenario" data-value="sc1">120,000 troops</button>
     <button type="button" data-bn="scenario" data-value="sc2">200,000 with conscripts</button>
   </div>
   <h3 id="bn-title"></h3>
@@ -46,11 +46,11 @@ document.addEventListener("DOMContentLoaded", function () {
     const sc = payload.scenarios[state.scenario];
     const bins = sc.bin_centers_k;
     const curves = sc.curves[state.day][state.depth];
-    const W = Math.max(280, wrap.clientWidth), H = 320, left = 44, right = 66, top = 12, bottom = 52;
+    const W = Math.max(280, wrap.clientWidth), H = 320, left = 44, right = 98, top = 12, bottom = 52;
     const X = function (i) { return left + (i / (bins.length - 1)) * (W - left - right); };
     const Y = function (v) { return top + (1 - v / 100) * (H - top - bottom); };
     const end = function (vals) { return vals[vals.length - 1]; };
-    let svg = '<svg width="' + W + '" height="' + H + '" role="img" aria-label="Chance of a breakthrough by number of NATO defenders">';
+    let svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="Chance of a breakthrough by number of NATO defenders">';
 
     [0, 10, 25, 50, 75, 100].forEach(function (v) {
       const mark = v === 10 || v === 50;
@@ -69,6 +69,7 @@ document.addEventListener("DOMContentLoaded", function () {
       const d = 18 - (ys[j] - ys[j - 1]);
       if (d > 0) { ys[j] += d / 2; ys[j - 1] -= d / 2; }
     }
+    svg += '<text x="' + (W - right + 8) + '" y="' + Math.max(14, Math.min.apply(null, ys) - 18) + '">Concealment</text>';
     series.forEach(function (s, j) {
       const vals = curves[s[0]];
       svg += '<polyline fill="none" stroke="var(' + s[1] + ')" stroke-width="' + s[2] + '" stroke-linejoin="round" points="' +

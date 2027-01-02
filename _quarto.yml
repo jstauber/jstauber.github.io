@@ -10,8 +10,10 @@ project:
     - references.bib
     - robots.txt
     - assets/og-card.png
+    - assets/all-states.json
     - assets/favicon.svg
     - assets/brand/*
+    - assets/fonts/*
     - assets/profile.webp
     - assets/profile.jpg
     - assets/jakub-stauber-portrait.jpg
@@ -58,12 +60,17 @@ website:
       - href: about.qmd
         text: Contact
   page-footer:
-    left: "Jakub Stauber, Charles University"
+    left: "Jakub Stauber"
     right:
+      - text: "Institute of Political Studies, Charles University"
+        href: https://ips.fsv.cuni.cz/
       - text: "ORCID"
         href: https://orcid.org/0000-0002-5548-5178
       - text: "Google Scholar"
         href: https://scholar.google.com/citations?user=vny-okEAAAAJ&hl=en
+
+language:
+  listing-page-field-categories: "Topics"
 
 format:
   html:
@@ -71,6 +78,7 @@ format:
       light: cosmo
       dark: darkly
     css: assets/site.css
+    html-math-method: mathml
     toc: true
     smooth-scroll: true
     link-external-newwindow: false

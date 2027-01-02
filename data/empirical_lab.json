@@ -5,7 +5,7 @@
       "chart_type": "line",
       "unit_suffix": "%",
       "headline": "In our simulations, 120,000 Russian troops break through the Suwałki Gap within 28 days in 55% of runs. Against at least 80,000 well-concealed European NATO troops, they do in 22%.",
-      "caption": "Chance of a Russian breakthrough by day of the campaign. From <a href=\"https://doi.org/10.1080/09662839.2025.2523031\">“Don’t count on the U.S.”</a>, with Jan Kofroň, <em>European Security</em>, 2026. You can <a href=\"blog/posts/2025-08-10-suwalki-gap-monte-carlo-deterrence/index.html\">try the simulation yourself</a>.",
+      "caption": "Chance of a Russian breakthrough by day of the campaign, without immediate US ground reinforcements. From <a href=\"https://doi.org/10.1080/09662839.2025.2523031\">“Don’t count on the U.S.”</a>, with Jan Kofroň, <em>European Security</em>, 2026. You can <a href=\"blog/posts/2025-08-10-suwalki-gap-monte-carlo-deterrence/index.html\">try the simulation yourself</a>.",
       "source_file": "pol_invasion_war_simulation_biddle.r",
       "source_url": "https://osf.io/bj5m8/",
       "sha256": "9fa184dcdc1d268e",
@@ -55,7 +55,7 @@
         },
         {
           "id": "SC1_ALL",
-          "label": "120,000 Russian troops, all runs",
+          "label": "120,000 Russian troops, 50,000–⁠100,000 NATO",
           "values": [
             0.0,
             1.3,
@@ -118,7 +118,7 @@
     "unga": {
       "chart_type": "line",
       "headline": "In 2024, Czechia voted closer to the United States in the UN General Assembly than in any other year since 2004.",
-      "caption": "Estimated distance from the US voting position, 2004–2024. Lower means closer.",
+      "caption": "Estimated distance from the US voting position, 2004–2024. 0 is the US position, so lower means closer.",
       "source_file": "ideal_UNGA_2004_2025.csv",
       "source_url": "https://osf.io/6j9ts/",
       "sha256": "3821e84e574adb83",
@@ -158,9 +158,10 @@
         0,
         2,
         4,
-        6
+        6,
+        8
       ],
-      "max_y": 6.5,
+      "max_y": 9.0,
       "default_id": "CZE",
       "items": [
         {

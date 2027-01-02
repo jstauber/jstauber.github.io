@@ -45,8 +45,10 @@ page-layout: full
 
   <section class="section">
     <h2>Thesis supervision</h2>
+    <div class="indent">
     <p>I supervise and review Bachelor’s and Master’s theses in Czech and English on political parties and how they become institutions, quantitative political analysis, computational text analysis, and European security and defence spending.</p>
     <p>If you’d like me to supervise your thesis, write to <a href="mailto:jakub.stauber@fsv.cuni.cz">jakub.stauber@fsv.cuni.cz</a> with a short outline of your research question, data source and method. My office is C513 at the Jinonice Campus.</p>
+    </div>
   </section>
 </div>
 ```
