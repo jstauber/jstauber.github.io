@@ -163,19 +163,19 @@ For short texts, then, price is rarely the reason to run your own model any more
 
 ## Which model for which job
 
-**Rented models**
+### Rented models
 
 - **Claude Haiku 5.5 and GPT-6 Luna: large, simple labelling jobs.** Both cost the same. OpenAI's [page for Luna](https://developers.openai.com/api/docs/models/gpt-6-luna) lists a single model name and no dated snapshot, so write down the date of every run.
 - **Claude Opus 5.6 and Sonnet 5.6, GPT-6.2 Sol and GPT-6.3 Astra, Gemini 4: long documents and difficult codebooks.** The Claude pair is one week old ([21 December](https://claude.com/changelog/claude-opus-5-6-and-sonnet-5-6)). Check the terms before sending interviews or other personal data: "Claude Opus 5.6 requires 30-day data retention unless your organization is eligible to use it with zero data retention" ([Anthropic, migration guide](https://platform.claude.com/docs/en/models/opus-5-6/migration-guide)).
 
-**Open models you can download**
+### Open models you can download
 
 - **[Gemma 4](https://huggingface.co/google/gemma-4-E4B-it) (Google): the easiest start.** Five sizes, from phone to workstation, under the Apache 2.0 licence. The card promises "[o]ut-of-the-box support for 35+ languages, pre-trained on 140+ languages".
 - **[Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) (Alibaba, December): more capable, still Apache 2.0.** It activates only 3 of its 35 billion parameters at a time, which keeps it fast. The card does not list languages or describe the training data.
 - **[Mistral 5 Nano Preview](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview) (Mistral, 17 December): the one to watch for Central Europe.** Its card lists Czech, Slovak, Polish and Hungarian among roughly 50 languages, and says it "gives researchers a frontier-class model they can run and fine-tune locally". "Locally" here means a data-centre graphics card, an H100 or H200. Its licence asks companies with revenue above one billion dollars, and those that resell access to the model, for a separate contract. The card also warns that it "can be sensitive to prompt formatting".
 - **[DeepSeek-V4.1-Flash-1214](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214) (DeepSeek, 14 December): open, but not for your own machine.** It has about 763 billion parameters under the MIT licence. The dated name is good practice: you can cite exactly what you used.
 
-**Open data too**
+### Open data too
 
 Most "open" models share the finished file and say little about what they were trained on. Two European projects go further, which matters if you need to know whether your texts were in the training data:
 

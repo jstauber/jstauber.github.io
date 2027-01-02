@@ -106,7 +106,7 @@ page-layout: full
         <div class="when">2027–2029</div>
         <div>
           <h3>DISSOFT: Disruptive Actions and State Soft Power: Evidence from Global News–Large Language Models Analysis</h3>
-          <div class="about">Czech Science Foundation (GA ČR 27-26627S). Team member. Principal investigator: doc. Michal Parízek, Ph.D. (Charles University)</div>
+          <div class="about">Czech Science Foundation (<span class="nowrap">GA ČR 27-26627S</span>). Team member. Principal investigator: doc. Michal Parízek, Ph.D. (Charles University)</div>
         </div>
       </div>
       <div class="row-item">

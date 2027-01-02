@@ -74,25 +74,28 @@ document.addEventListener("DOMContentLoaded", function () {
 
       // Labels sit beside the line ends, pushed apart where they would overlap
       const items = ds.items.slice().sort(function (a, b) { return last(b) - last(a); });
-      const gap = Math.min(44, (H - 20) / items.length);
-      let ys = items.map(function (i) { return Y(last(i)); });
-      for (let n = 0; n < 60; n++) {
-        for (let j = 1; j < ys.length; j++) {
-          const d = gap - (ys[j] - ys[j - 1]);
-          if (d > 0) { ys[j] += d / 2; ys[j - 1] -= d / 2; }
-        }
-      }
-      const over = Math.max(0, ys[ys.length - 1] - (H - 16));
+      keys.innerHTML = items.map(function (i) {
+        return '<button type="button" data-id="' + esc(i.id) + '" class="' + ["", "ref", "on"][rank(i)] + '"><b>' +
+          show(last(i)) + "</b><span>" + esc(i.label) + "</span></button>";
+      }).join("");
       if (!phone) {
-        // A thin line joins each label to the end of its series
+        const labels = Array.from(keys.children);
+        const heights = labels.map(function (b) { return b.offsetHeight; });
+        const ys = items.map(function (i) { return Y(last(i)); });
+        for (let n = 0; n < 60; n++) {
+          for (let j = 1; j < ys.length; j++) {
+            const d = heights[j - 1] + 8 - (ys[j] - ys[j - 1]);
+            if (d > 0) { ys[j] += d / 2; ys[j - 1] -= d / 2; }
+          }
+        }
+        const over = Math.max(0, ys[ys.length - 1] + heights[ys.length - 1] - H);
+        labels.forEach(function (b, j) { b.style.top = ys[j] - over + "px"; });
+        // A thin line joins a label to its series where the label had to move
         svg.insertAdjacentHTML("beforeend", items.map(function (i, j) {
-          return '<path fill="none" stroke="var(--color-border)" d="M' + (X(x1) + 8) + "," + Y(last(i)) + "L" + (W + 7) + "," + (ys[j] - over) + '"/>';
+          if (Math.abs(ys[j] - over - Y(last(i))) < 3) return "";
+          return '<path fill="none" stroke="var(--color-line)" d="M' + (X(x1) + 8) + "," + Y(last(i)) + "L" + (W + 8) + "," + (ys[j] - over) + '"/>';
         }).join(""));
       }
-      keys.innerHTML = items.map(function (i, j) {
-        return '<button type="button" data-id="' + esc(i.id) + '" class="' + ["", "ref", "on"][rank(i)] + '"' +
-          (phone ? "" : ' style="top:' + (ys[j] - over) + 'px"') + "><b>" + show(last(i)) + "</b><span>" + esc(i.label) + "</span></button>";
-      }).join("");
 
       // Pointing at the chart shows the values for that day or year in the labels
       svg.insertAdjacentHTML("beforeend", '<g hidden><line class="rule" y1="' + top + '" y2="' + (H - bottom) + '"/><text class="at" y="0" text-anchor="middle"></text></g>');
@@ -215,6 +218,20 @@ document.addEventListener("DOMContentLoaded", function () {
     note.setAttribute("aria-hidden", "true");
     note.textContent = text.charAt(0).toUpperCase() + text.slice(1);
     img.closest(".thumbnail").appendChild(note);
+  });
+
+  // Keep brackets and punctuation on the same line as the formula they belong to
+  document.querySelectorAll(".math.inline").forEach(function (m) {
+    const before = m.previousSibling, after = m.nextSibling;
+    const open = before && before.nodeType === 3 && /\($/.test(before.data);
+    const close = after && after.nodeType === 3 && (after.data.match(/^[),.;:]+/) || [])[0];
+    if (!open && !close) return;
+    const span = document.createElement("span");
+    span.className = "nowrap";
+    m.replaceWith(span);
+    if (open) { before.data = before.data.slice(0, -1); span.append("("); }
+    span.append(m);
+    if (close) { after.data = after.data.slice(close.length); span.append(close); }
   });
 
   // "More notes" at the end of each note, read from the notes list
