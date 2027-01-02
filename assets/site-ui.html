@@ -316,6 +316,14 @@
   const topics = document.querySelectorAll(".quarto-listing-category .category");
   topics.forEach(function (c) { if (/\(1\)\s*$/.test(c.textContent)) c.classList.add("single"); });
 
+  // Titles before names, dates and short names of agencies stay on one line
+  const keep = /\b(doc\.|prof\.|Mgr\.|PhDr\.|GA|R|Cited|\d{1,2}|\d+ times|January|February|March|April|May|June|July|August|September|October|November|December) (?=(?:UK|ČR|package|\d+ times|January|February|March|April|May|June|July|August|September|October|November|December|\d{4})\b|(?<=\. )[A-ZČŘŠŽ])/g;
+  const walk = document.createTreeWalker(document.querySelector("main") || document.body, NodeFilter.SHOW_TEXT, function (n) { return n.parentElement.closest("pre, code, script, style, svg, math, textarea") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; });
+  for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+    const t = n.data.replace(keep, "$1\u00a0").replace(/\b(HUN|Neo)-(?=REN|Auth)/g, "$1-\u2060");
+    if (t !== n.data) n.data = t;
+  }
+
   // Keep brackets and punctuation on the same line as the formula they belong to
   document.querySelectorAll('main math[display="inline"]').forEach(function (m) {
     const before = m.previousSibling, after = m.nextSibling;

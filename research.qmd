@@ -88,22 +88,13 @@ page-layout: full
 
   <section class="section projects">
     <h2>Past projects</h2>
-    <article class="row-item" id="glowin">
-      <div class="when">2021–2024</div>
+    <article class="row-item">
+      <div class="when">2024–2025</div>
       <div>
-        <h3>GLOWIN: Global Flows of Political Information</h3>
-        <p class="soft">Charles University PRIMUS Programme. Led by Michal Parízek</p>
-        <p>The first map of how political information flows between countries. It measured how far politically relevant news in the mass media travels across borders.</p>
-        <div class="act"><a href="https://glowin.cuni.cz/">Project website</a><a href="https://osf.io/2x9r3/">Dataset</a></div>
-      </div>
-    </article>
-    <article class="row-item" id="authlib-syri">
-      <div class="when">2022–2025</div>
-      <div>
-        <h3>SYRI: National Institute for Research on Socioeconomic Impacts of Diseases and Systemic Risks</h3>
-        <p class="soft">Masaryk University, Charles University and the Czech Academy of Sciences. My work package, on polarization and populism, was led by Petra Guasti</p>
-        <p>Research on risks that follow sudden events such as the COVID-19 pandemic, the war in Ukraine, inflation and climate change, and on ways to reduce them.</p>
-        <div class="act"><a href="https://www.syri.institute/">Institute website</a><a href="https://doi.org/10.1177/14789299251410829">Our 2026 article</a><a href="blog/posts/2026-11-15-covid-polarization-party-preferences/index.html">Note about the article</a></div>
+        <h3>Identifying News Slant in Crisis Communication Using Artificial Intelligence</h3>
+        <p class="soft">International Visegrad Fund. Led by Orsolya Ring</p>
+        <p>We built machine-learning tools that measure news slant and the framing of crises in Czech, Hungarian, Polish and Slovak news.</p>
+        <div class="act"><a href="http://v4dashboard.poltextlab.com/">Open the dashboard</a></div>
       </div>
     </article>
     <article class="row-item">
@@ -115,13 +106,22 @@ page-layout: full
         <div class="act"><a href="https://www.authlib.eu/">Project website</a></div>
       </div>
     </article>
-    <article class="row-item">
-      <div class="when">2024–2025</div>
+    <article class="row-item" id="authlib-syri">
+      <div class="when">2022–2025</div>
       <div>
-        <h3>Identifying News Slant in Crisis Communication Using Artificial Intelligence</h3>
-        <p class="soft">International Visegrad Fund. Led by Orsolya Ring</p>
-        <p>We built machine-learning tools that measure news slant and the framing of crises in Czech, Hungarian, Polish and Slovak news.</p>
-        <div class="act"><a href="http://v4dashboard.poltextlab.com/">Open the dashboard</a></div>
+        <h3>SYRI: National Institute for Research on Socioeconomic Impacts of Diseases and Systemic Risks</h3>
+        <p class="soft">Masaryk University, Charles University and the Czech Academy of Sciences. My work package, on polarization and populism, was led by Petra Guasti</p>
+        <p>Research on risks that follow sudden events such as the COVID-19 pandemic, the war in Ukraine, inflation and climate change, and on ways to reduce them.</p>
+        <div class="act"><a href="https://www.syri.institute/">Institute website</a><a href="https://doi.org/10.1177/14789299251410829">Our 2026 article</a><a href="blog/posts/2026-11-15-covid-polarization-party-preferences/index.html">Note about the article</a></div>
+      </div>
+    </article>
+    <article class="row-item" id="glowin">
+      <div class="when">2021–2024</div>
+      <div>
+        <h3>GLOWIN: Global Flows of Political Information</h3>
+        <p class="soft">Charles University PRIMUS Programme. Led by Michal Parízek</p>
+        <p>The first map of how political information flows between countries. It measured how far politically relevant news in the mass media travels across borders.</p>
+        <div class="act"><a href="https://glowin.cuni.cz/">Project website</a><a href="https://osf.io/2x9r3/">Dataset</a></div>
       </div>
     </article>
     <article class="row-item">
