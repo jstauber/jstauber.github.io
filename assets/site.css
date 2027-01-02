@@ -300,6 +300,7 @@ main:has(.wrap) #title-block-header { padding-top: 24px; }
   min-height: 44px;
 }
 
+.tabs button:hover { color: var(--color-ink); }
 .tabs button.active {
   color: var(--color-ink);
   text-decoration: underline;
@@ -534,6 +535,8 @@ figcaption, .place figcaption { font-size: 14px; color: var(--color-ink-muted); 
 .year-bars button.active { color: var(--color-accent); font-weight: 600; }
 .year-bars button.active b { font-weight: 600; }
 .year-bars button.active i { background: var(--color-accent); border-color: var(--color-accent); }
+.year-bars button:not(:disabled, .active):hover { color: var(--color-ink); }
+.year-bars button:not(:disabled, .active):hover i { background: var(--color-ink-muted); border-color: var(--color-ink-muted); }
 
 #year-bars:empty { min-height: 126px; }
 .lead + .filter-bar { margin-top: 40px; }
@@ -932,7 +935,12 @@ footer.footer .nav-footer > div { padding: 0; }
   #quarto-header, footer.footer, .no-print, .more-notes, #TOC, #quarto-margin-sidebar, .filter-bar, [data-type-filter], .year-bars, .act button { display: none !important; }
   /* Dots and bars are data: print them even when the browser leaves backgrounds out */
   .wk *, .bars i::before { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .wk, .explorer, .row-item, .pub, blockquote, table, .author { break-inside: avoid; }
+  .wk, .explorer, .row-item, .pub, .year + .year, main pre:not(.sourceCode), blockquote, table, .author { break-inside: avoid; }
+  .year { display: block; } /* browsers break a grid badly across pages */
+  .year > h2 { float: left; width: var(--col); padding-top: 9pt; }
+  .year > div { margin-left: var(--col); }
+  .explorer svg { width: 100%; height: auto; }
+  .explorer svg text { font-size: 17px; }
   main .wk.figure { zoom: .74; } /* so that a chart seldom needs a page of its own */
   main .wk.figure figcaption { font-size: 12.5pt; }
   main pre > code.sourceCode { white-space: pre-wrap !important; overflow-wrap: anywhere; }
@@ -948,7 +956,7 @@ footer.footer .nav-footer > div { padding: 0; }
   body:has(.cv-print-name) #title-block-header { display: none; }
   main, .page-columns .content { padding-top: 0 !important; margin-top: 0 !important; }
   #quarto-content { padding-top: 0 !important; }
-  .lead { font-size: 11.5pt; max-width: none; margin: 0 0 8pt; }
+  .lead { font-size: 11.5pt; max-width: none; margin: 4pt 0 8pt; }
   .row-item p, .row-item .about { max-width: none; }
   .section { margin-top: 15pt; }
   .section > h2 { margin-bottom: 6pt; }

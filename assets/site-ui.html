@@ -460,6 +460,10 @@
     types.forEach(function (t) {
       t.addEventListener("click", function () {
         type = t.dataset.typeFilter;
+        if (type === "all" && bars) { // All clears the year too
+          year = null;
+          Array.from(bars.children).forEach(function (x) { x.classList.remove("active"); x.setAttribute("aria-pressed", "false"); });
+        }
         types.forEach(function (x) {
           x.classList.toggle("active", x === t);
           x.setAttribute("aria-pressed", String(x === t));
