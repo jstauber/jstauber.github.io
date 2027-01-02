@@ -120,7 +120,7 @@ page-layout: full
         <div class="when">Ongoing</div>
         <div>
           <h3>CAPS-Lab Prague: Computational &amp; AI Political Science Lab</h3>
-          <div class="about">Institute of Political Studies, Charles University. Lab member. <a href="https://caps-lab-prague.github.io/" target="_blank" rel="noopener">caps-lab-prague.github.io</a></div>
+          <div class="about">Institute of Political Studies, Charles University. Lab member. <a href="https://caps-lab-prague.github.io/" target="_blank" rel="noopener" class="nowrap">caps-lab-prague.github.io</a></div>
         </div>
       </div>
       <div class="row-item">
