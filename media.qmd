@@ -8,12 +8,11 @@ page-layout: full
 
 ```{=html}
 <div class="wrap">
-  <p class="lead">I comment on Czech and Central European politics, elections and European security, mostly for Czech Television. To arrange an interview, write to <a href="mailto:jakub.stauber@fsv.cuni.cz">jakub.stauber@fsv.cuni.cz</a>.</p>
+  <p class="lead">I comment on Czech and Central European politics, elections and European security, mostly for Czech Television. To arrange an interview in Czech or English, write to <a href="mailto:jakub.stauber@fsv.cuni.cz">jakub.stauber@fsv.cuni.cz</a>. For articles and broadcasts, you can use <a href="assets/jakub-stauber-portrait.jpg" download="Jakub-Stauber-Charles-University.jpg">this portrait</a>.</p>
 ```
 
 {{< include _generated/media_list.html >}}
 
 ```{=html}
-  <p class="source">For articles and broadcasts, you can use <a href="assets/jakub-stauber-portrait.jpg" download="Jakub-Stauber-Charles-University.jpg">this portrait</a>.</p>
 </div>
 ```

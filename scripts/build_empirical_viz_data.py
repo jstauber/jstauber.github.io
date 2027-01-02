@@ -238,7 +238,7 @@ def build_unga_panel() -> dict[str, Any]:
     return {
         "chart_type": "line",
         "headline": headline,
-        "caption": f"Estimated distance from the US voting position, {full_years[0]}–{full_years[-1]}. Lower means closer.",
+        "caption": f"Estimated distance from the US voting position, {full_years[0]}–{full_years[-1]}. 0 is the US position, so lower means closer.",
         "source_file": "ideal_UNGA_2004_2025.csv",
         "source_url": "https://osf.io/6j9ts/",
         "sha256": sha256[:16],
@@ -480,7 +480,8 @@ def build_biddle_simulation() -> tuple[dict[str, Any], dict[str, Any]]:
     sha_xlsx = hashlib.sha256(xlsx_path.read_bytes()).hexdigest()[:16]
 
     print("[INFO] Running exact 250,000-draw Biddle Monte Carlo simulations (Scenarios 1 & 2, seed=2024)...")
-    sc1 = simulate_biddle_scenario(120000.0, 50000.0, 100000.0, 1984.0, 1998.0, nsim=250000, seed=2024)
+    b1 = (50000.0, 100000.0)  # NATO troops in the first scenario
+    sc1 = simulate_biddle_scenario(120000.0, *b1, 1984.0, 1998.0, nsim=250000, seed=2024)
     sc2 = simulate_biddle_scenario(200000.0, 50000.0, 150000.0, 1980.0, 1995.0, nsim=250000, seed=2024)
     equip_rows = parse_military_balance_xlsx(xlsx_path)
 
@@ -497,7 +498,7 @@ def build_biddle_simulation() -> tuple[dict[str, Any], dict[str, Any]]:
         },
         {
             "id": "SC1_ALL",
-            "label": "120,000 Russian troops, all runs",
+            "label": f"120,000 Russian troops, {b1[0]:,.0f}–\u2060{b1[1]:,.0f} NATO",
             "values": sc1["all_pct"],
             "latest": sc1["all_pct"][-1],
             "note": (
@@ -546,7 +547,7 @@ def build_biddle_simulation() -> tuple[dict[str, Any], dict[str, Any]]:
             f"they do in {sc1['ideal_strong_pct'][-1]:.0f}%."
         ),
         "caption": (
-            "Chance of a Russian breakthrough by day of the campaign. From "
+            "Chance of a Russian breakthrough by day of the campaign, without immediate US ground reinforcements. From "
             '<a href="https://doi.org/10.1080/09662839.2025.2523031">“Don’t count on the U.S.”</a>, '
             "with Jan Kofroň, <em>European Security</em>, 2026. "
             'You can <a href="blog/posts/2025-08-10-suwalki-gap-monte-carlo-deterrence/index.html">try the simulation yourself</a>.'
@@ -654,7 +655,7 @@ document.addEventListener("DOMContentLoaded", function () {{
     const sc = payload.scenarios[state.scenario];
     const bins = sc.bin_centers_k;
     const curves = sc.curves[state.day][state.depth];
-    const W = Math.max(280, wrap.clientWidth), H = 320, left = 44, right = 66, top = 12, bottom = 52;
+    const W = Math.max(280, wrap.clientWidth), H = 320, left = 44, right = 98, top = 12, bottom = 52;
     const X = function (i) {{ return left + (i / (bins.length - 1)) * (W - left - right); }};
     const Y = function (v) {{ return top + (1 - v / 100) * (H - top - bottom); }};
     const end = function (vals) {{ return vals[vals.length - 1]; }};
@@ -677,6 +678,7 @@ document.addEventListener("DOMContentLoaded", function () {{
       const d = 18 - (ys[j] - ys[j - 1]);
       if (d > 0) {{ ys[j] += d / 2; ys[j - 1] -= d / 2; }}
     }}
+    svg += '<text x="' + (W - right + 8) + '" y="' + Math.max(14, Math.min.apply(null, ys) - 18) + '">Concealment</text>';
     series.forEach(function (s, j) {{
       const vals = curves[s[0]];
       svg += '<polyline fill="none" stroke="var(' + s[1] + ')" stroke-width="' + s[2] + '" stroke-linejoin="round" points="' +
