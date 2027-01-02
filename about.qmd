@@ -15,7 +15,7 @@ page-layout: full
   <div>
     <p class="big"><a href="mailto:jakub.stauber@fsv.cuni.cz">jakub.stauber@fsv.cuni.cz</a></p>
     <p>I’m an assistant professor at the Department of Political Science, Institute of Political Studies, Charles University. I studied political science at the University of West Bohemia in Pilsen and at Charles University, joined the institute in 2018 and finished my Ph.D. in 2020.</p>
-    <p>I’m a member of <a href="https://caps-lab-prague.github.io/">CAPS-Lab Prague</a> and of the DISSOFT and UniBridge-AI project teams. Earlier I worked on GLOWIN, SYRI and AuthLIB. You can read more about all of them under <a href="research.html">Research</a>.</p>
+    <p>I’m a member of <a href="https://caps-lab-prague.github.io/">CAPS-Lab Prague</a> and of the DISSOFT and <span class="nowrap">UniBridge-AI</span> project teams. Earlier I worked on GLOWIN, SYRI and AuthLIB. You can read more about all of them under <a href="research.html">Research</a>.</p>
     <p>Journalists can reach me by email in Czech or English. I comment on Czech and Central European party politics, elections, polarization and European defence spending. You can use <a href="assets/jakub-stauber-portrait.jpg" download="Jakub-Stauber-Charles-University.jpg">this portrait</a> with an article or broadcast.</p>
     <dl>
       <dt>Office</dt>

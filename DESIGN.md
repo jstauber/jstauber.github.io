@@ -10,7 +10,7 @@ The site should read as one researcher's own page: a person, a finding, a list o
 - Red (`--color-accent`) marks data: the series or value a chart is about. It is never used for links, buttons, headings or decoration. The one exception is the outlier in the boxplot mark.
 - Links are underlined text. There are no button boxes, cards, shadows, gradients, badges or rounded corners. The chosen filter, tab or opened abstract has a thicker underline. (The one shade is at the edge of code that scrolls sideways on phones.)
 - A thin line separates list items. A black line starts a new block, such as a chart or a year.
-- Text lines stay under about 75 characters.
+- Text lines stay under about 75 characters. In Literata `60ch` is about that long, because its zero is wide; text in a note stops at 640 px, and only figures, code and tables use the full column.
 - Header, page and footer share one left and one right edge, up to 1128 px wide. Lists of work use the date column `--col`.
 
 ## Brand
