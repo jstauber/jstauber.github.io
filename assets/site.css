@@ -815,6 +815,7 @@ footer.footer .nav-footer > div { padding: 0; }
   .wk .wk-bars .wk-lab { padding: 14px 0 0; }
   .wk .wk-barrow { min-height: 26px; }
   .quarto-post .listing-categories .listing-category { line-height: 1.9; }
+  .tabs { column-gap: 14px; font-size: 16px; }
   .explorer .tabs { gap: 0 15px; font-size: 16px; }
   .contact dl { grid-template-columns: 76px minmax(0, 1fr); }
   .data-figure { grid-column: 1; max-width: none; margin: 14px 0 12px; }

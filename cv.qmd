@@ -20,14 +20,14 @@ page-layout: full
         <div class="when">Since Sept 2020</div>
         <div>
           <h3>Assistant Professor (Odborný asistent)</h3>
-          <div class="about">Department of Political Science, Institute of Political Studies, Faculty of Social Sciences, Charles University (FSV UK), Prague</div>
+          <div class="about">Department of Political Science, Institute of Political Studies, Faculty of Social Sciences, Charles University (FSV&nbsp;UK), Prague</div>
         </div>
       </div>
       <div class="row-item">
         <div class="when">2018–2020</div>
         <div>
           <h3>Assistant / Lecturer (Asistent)</h3>
-          <div class="about">Department of Political Science, Institute of Political Studies, Faculty of Social Sciences, Charles University (FSV UK), Prague</div>
+          <div class="about">Department of Political Science, Institute of Political Studies, Faculty of Social Sciences, Charles University (FSV&nbsp;UK), Prague</div>
         </div>
       </div>
   </section>
@@ -38,14 +38,14 @@ page-layout: full
         <div class="when">2014–2020</div>
         <div>
           <h3>Ph.D. in Political Science</h3>
-          <div class="about">Faculty of Social Sciences, Charles University (FSV UK), Prague. Dissertation: <em>Vzorce institucionalizace politických stran v České republice</em> (<em>Patterns of Institutionalization of Political Parties in the Czech Republic</em>; supervisor: PhDr. Michel Perottino, Ph.D.)</div>
+          <div class="about">Faculty of Social Sciences, Charles University (FSV&nbsp;UK), Prague. Dissertation: <em>Vzorce institucionalizace politických stran v České republice</em> (<em>Patterns of Institutionalization of Political Parties in the Czech Republic</em>; supervisor: PhDr. Michel Perottino, Ph.D.)</div>
         </div>
       </div>
       <div class="row-item">
         <div class="when">2012–2014</div>
         <div>
           <h3>Mgr. (M.A.) in Political Science</h3>
-          <div class="about">Faculty of Social Sciences, Charles University (FSV UK), Prague. Master’s thesis: <em>Nové politické strany pohledem teorie institucionalizace: případ strany Věci veřejné</em></div>
+          <div class="about">Faculty of Social Sciences, Charles University (FSV&nbsp;UK), Prague. Master’s thesis: <em>Nové politické strany pohledem teorie institucionalizace: případ strany Věci veřejné</em></div>
         </div>
       </div>
       <div class="row-item">
