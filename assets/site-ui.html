@@ -1,5 +1,6 @@
 <script>
-document.addEventListener("DOMContentLoaded", function () {
+// The content stands above this script, so it can be drawn before the first paint
+(function () {
   // Umami: event names only, because event properties count against the free quota
   function track(name) {
     if (window.umami && typeof window.umami.track === "function") window.umami.track(name);
@@ -339,5 +340,5 @@ document.addEventListener("DOMContentLoaded", function () {
     });
     input.addEventListener("input", apply);
   }
-});
+})();
 </script>

@@ -12,6 +12,7 @@ project:
     - assets/og-card.png
     - assets/favicon.svg
     - assets/brand/*
+    - assets/fonts/*
     - assets/profile.webp
     - assets/profile.jpg
     - assets/jakub-stauber-portrait.jpg
