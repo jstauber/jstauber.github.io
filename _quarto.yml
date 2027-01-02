@@ -78,6 +78,7 @@ format:
       light: cosmo
       dark: darkly
     css: assets/site.css
+    html-math-method: mathml
     toc: true
     smooth-scroll: true
     link-external-newwindow: false

@@ -17,11 +17,11 @@ The site should read as one researcher's own page: a person, a finding, a list o
 
 - The mark is three outlined boxplots with one red outlier, the same as on social media. It shows no real data and never gets numbers or labels.
 - Its proportions are fixed. Below about 60 px use `mark-small.svg`, which has heavier lines. Each drawing has a `-dark` version.
-- It stands small next to the name in the header, in the browser tab and on the link preview. Large, it appears only on a page without a chart or photo, such as "Page not found".
+- It stands small next to the name in the header, in the browser tab and on the link preview. Large, it stands once on a page: in the black band at the end, and on a page without a chart or photo, such as "Page not found".
 - The line is "Data-driven political science". It stands under the name on the homepage and on the link preview.
 - Link previews are 1200 by 630 px, white with a black base that carries the small mark, the name and the address, as on the social cards. The site uses `assets/og-card.png`; each note has its own `card.png` with its main finding, set under `open-graph` and `twitter-card`.
 
-- Every page ends on a full-width black band (`--color-base`) with the small mark, the name and the profile links: the same base as on the social cards. It is the only dark surface in light mode.
+- Every page ends on a full-width black band (`--color-base`) with the name, the profile links and the large mark on the right: the same base as on the social cards. It is the only dark surface in light mode.
 
 ## Writing
 
@@ -59,7 +59,7 @@ Post charts use the CSS variables from `assets/site.css`. Keep the names `--colo
 - Monospace is for code, file names and variable names, not for numbers.
 - Charts (`.wk`, `.explorer`) take the full page width from 992 px up, under a headline of up to 28 px; the text beside them keeps its narrow column. The contents list hides while a chart passes it.
 - Bold inside a note is for the words that open a paragraph or list item, not for names, journals or numbers within it.
-- Code stands between two thin rules, in black and grey. On phones code and output scroll, with a shade at the edge that has more; references in BibTeX wrap. Long formulas get smaller and scroll inside their own line.
+- Code stands between two thin rules, in black and grey. On phones code and output scroll, with a shade at the edge that has more; references in BibTeX wrap. Formulas are MathML, set in STIX Two Math (self-hosted), so they need no outside script. Long formulas get smaller and scroll inside their own line.
 - Tables and Quarto callouts are styled in `assets/site.css`: no boxes, colours or icons.
 
 ## Notes list

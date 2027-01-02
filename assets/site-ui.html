@@ -298,7 +298,7 @@
   });
 
   // Keep brackets and punctuation on the same line as the formula they belong to
-  document.querySelectorAll(".math.inline").forEach(function (m) {
+  document.querySelectorAll('main math[display="inline"]').forEach(function (m) {
     const before = m.previousSibling, after = m.nextSibling;
     const open = before && before.nodeType === 3 && /\($/.test(before.data);
     const close = after && after.nodeType === 3 && (after.data.match(/^[),.;:]+/) || [])[0];
