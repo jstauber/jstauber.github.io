@@ -7,7 +7,7 @@ The site should read as one researcher's own page: a person, a finding, a list o
 - White background, black text. Dark mode swaps the same tokens.
 - One typeface, Literata, for headings, text and chart labels. A real monospace font is used only for code. Literata is served from `assets/fonts/`, not from Google.
 - Red (`--color-accent`) marks data: the series or value a chart is about. It is never used for links, buttons, headings or decoration. The one exception is the outlier in the boxplot mark.
-- Links are underlined text. There are no button boxes, cards, shadows, gradients, badges or rounded corners. The chosen filter, tab or opened abstract has a thicker underline. (The one shade is at the edge of code output that scrolls sideways on phones.)
+- Links are underlined text. There are no button boxes, cards, shadows, gradients, badges or rounded corners. The chosen filter, tab or opened abstract has a thicker underline. (The one shade is at the edge of code that scrolls sideways on phones.)
 - A thin line separates list items. A black line starts a new block, such as a chart or a year.
 - Text lines stay under about 75 characters.
 - Header, page and footer share one left and one right edge, up to 1128 px wide. Lists of work use the date column `--col`.
@@ -52,7 +52,7 @@ Post charts use the CSS variables from `assets/site.css`. Keep the names `--colo
 - A note opens with title, standfirst, then date and topics on one line. Text stands on the left edge of the page, the contents list on the right edge. "More notes" at the end is added by `assets/site-ui.html`.
 - Use `###` headings for parts of a section, not a line of bold text.
 - Monospace is for code, file names and variable names, not for numbers.
-- Code stands between two thin rules, in black and grey. On phones it wraps, and its output scrolls. Long formulas get smaller and scroll inside their own line.
+- Code stands between two thin rules, in black and grey. On phones code and output scroll, with a shade at the edge that has more; references in BibTeX wrap. Long formulas get smaller and scroll inside their own line.
 - Tables and Quarto callouts are styled in `assets/site.css`: no boxes, colours or icons.
 
 ## Notes list

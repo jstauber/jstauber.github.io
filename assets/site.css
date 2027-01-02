@@ -532,7 +532,6 @@ body.quarto-dark .filter-bar input::-webkit-search-cancel-button { filter: grays
 .inline-links a { padding: 9px 0; min-width: 28px; }
 
 /* Notes: list and posts */
-main > p:first-of-type { max-width: 70ch; }
 
 /* The notes list uses the same frame as the other pages, with the topics below it */
 .page-columns main#quarto-document-content:has(.quarto-listing-default),
@@ -647,6 +646,10 @@ main:not(:has(.wrap)) pre, main:not(:has(.wrap)) pre code { padding: 0; color: v
 main:not(:has(.wrap)) section > pre, main:not(:has(.wrap)) .cell-output { margin: 0 0 24px; overflow-x: auto; }
 div.sourceCode + pre, div.sourceCode + .cell-output { margin-top: -8px !important; }
 
+/* References wrap; program code keeps its lines */
+pre.bibtex > code.sourceCode, pre.bibtex > code.sourceCode > span { white-space: pre-wrap !important; overflow-wrap: anywhere !important; }
+pre.bibtex > code.sourceCode > span { display: inline-block; padding-left: 4ch; text-indent: -4ch; }
+
 /* One rule is enough where a listing or a table is followed by a chart or a section rule */
 .sourceCode:has(+ .wk), :has(+ .wk) > div.sourceCode { border-bottom: 0; margin-bottom: 0; }
 
@@ -670,6 +673,8 @@ div.sourceCode + pre, div.sourceCode + .cell-output { margin-top: -8px !importan
 main:not(:has(.wrap)) table:not(.data-table) { margin: 24px 0; font-size: 16px; }
 main:not(:has(.wrap)) table:not(.data-table) caption { caption-side: top; text-align: left; color: var(--color-ink-muted); font-size: 14px; padding: 0 0 8px; }
 main:not(:has(.wrap)) table:not(.data-table) :is(th, td) { padding: 8px 16px 8px 0; border-color: var(--color-border); color: var(--color-ink); background: none; }
+main:not(:has(.wrap)) table:not(.data-table) :is(th, td):last-child { padding-right: 0; }
+main:not(:has(.wrap)) table:not(.data-table) col { width: auto !important; } /* columns follow their text, not the dashes in the Markdown */
 main:not(:has(.wrap)) table:not(.data-table) th { font-weight: 600; }
 main:not(:has(.wrap)) table:not(.data-table) thead { border-color: var(--color-ink); }
 div.callout.callout-style-default, div.callout { border: 0 !important; border-left: 2px solid var(--color-ink) !important; border-radius: 0; margin: 24px 0; padding: 2px 0 2px 20px; }
@@ -715,7 +720,7 @@ main:not(:has(.wrap)) li { margin-bottom: 6px; }
 
 mjx-container:not([display="true"]) { line-height: 0; }
 @media (min-width: 360px) { mjx-container:not([display="true"]), mjx-container:not([display="true"]) * { white-space: nowrap !important; } }
-.nowrap:has(> .math:not(:has(mjx-container))) { white-space: normal; } /* before the formula is typeset */
+.formula:has(mjx-container) { white-space: nowrap; }
 .math.display { max-width: 100%; overflow-x: auto; }
 mjx-container[display="true"] { max-width: 100%; overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
 
@@ -792,18 +797,16 @@ footer.footer .nav-footer > div { padding: 0; }
   .explorer .choice { margin-top: 12px; }
   main:not(:has(.wrap)) section :is(ul, ol) { padding-left: 22px; }
   main:not(:has(.wrap)) section li :is(ul, ol) { padding-left: 18px; }
-  main:not(:has(.wrap)) section pre > code.sourceCode { white-space: pre-wrap; overflow-wrap: anywhere; }
-  main:not(:has(.wrap)) pre > code.sourceCode > span { display: inline-block; padding-left: 6ch; text-indent: -6ch; }
   main:not(:has(.wrap)) pre, main:not(:has(.wrap)) pre code { font-size: 12.5px; }
   main:not(:has(.wrap)) section > pre:not(.sourceCode), main:not(:has(.wrap)) section > pre:not(.sourceCode) code { font-size: 11.5px; }
-  /* Shade at the edge of output that scrolls sideways */
-  main:not(:has(.wrap)) section > pre:not(.sourceCode) {
+  /* Shade at the edge of code and output that scroll sideways */
+  main:not(:has(.wrap)) section pre:not(.bibtex) {
+    overflow-x: auto;
     background: linear-gradient(90deg, var(--color-bg) 30%, transparent) 0 0 / 40px 100% no-repeat local,
       linear-gradient(270deg, var(--color-bg) 30%, transparent) 100% 0 / 40px 100% no-repeat local,
       linear-gradient(90deg, var(--color-border), transparent) 0 0 / 14px 100% no-repeat scroll,
-      linear-gradient(270deg, var(--color-border), transparent) 100% 0 / 14px 100% no-repeat scroll;
+      linear-gradient(270deg, var(--color-border), transparent) 100% 0 / 14px 100% no-repeat scroll !important;
   }
-  main:not(:has(.wrap)) section > pre:not(.sourceCode) code { background: none; }
   mjx-container[display="true"] { font-size: 82% !important; }
   .wk .wk-bars .wk-lab { padding: 14px 0 0; }
   .wk .wk-barrow { min-height: 26px; }

@@ -240,7 +240,7 @@
     const close = after && after.nodeType === 3 && (after.data.match(/^[),.;:]+/) || [])[0];
     if (!open && !close) return;
     const span = document.createElement("span");
-    span.className = "nowrap";
+    span.className = "formula";
     m.replaceWith(span);
     if (open) { before.data = before.data.slice(0, -1); span.append("("); }
     span.append(m);
