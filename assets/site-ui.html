@@ -41,9 +41,12 @@
       const own = function () { return all.glowin.find(function (s) { return s[0] === selected; }); };
       plot.insertAdjacentHTML("beforeend", '<figure><svg viewBox="-1.01 -1.01 2.02 2.02" role="img" aria-label="' + all.glowin.length +
         ' states as circles, sized by their share of the news">' + all.glowin.map(function (s) {
-          const size = Math.min(s[5] * .36, s[5] * 1.62 / (s[1].length * .56));
+          const fit = function (n) { return Math.min(s[5] * .36, s[5] * 1.62 / (n * .56)); };
+          const words = s[1].split(" "), two = words.length === 2 && fit(s[1].length) * small <= 11; // a long name goes on two lines
+          const size = fit(two ? Math.max(words[0].length, words[1].length) : s[1].length);
           return '<circle data-id="' + esc(s[0]) + '" class="' + (s[0] === selected ? "on" : "") + '" cx="' + s[3] + '" cy="' + s[4] + '" r="' + s[5] + '"/>' +
-            (size * small > 11 && s[0] !== selected ? '<text x="' + s[3] + '" y="' + (s[4] + size * .34) + '" style="font-size:' + size.toFixed(3) + 'px">' + esc(s[1]) + "</text>" : "");
+            (size * small > 11 && s[0] !== selected ? '<text x="' + s[3] + '" y="' + (s[4] + size * (two ? -.2 : .34)) + '" style="font-size:' + size.toFixed(3) + 'px">' +
+              (two ? esc(words[0]) + '<tspan x="' + s[3] + '" dy="1.08em">' + esc(words[1]) + "</tspan>" : esc(s[1])) + "</text>" : "");
         }).join("") + "</svg><figcaption>" + esc(label(own())) + "</figcaption></figure>");
       const figure = plot.lastChild;
       const say = function (e) {

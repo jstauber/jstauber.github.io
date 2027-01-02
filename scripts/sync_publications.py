@@ -588,6 +588,9 @@ def render_publication(pub: dict[str, Any], idx: int, compact: bool = False) -> 
     title_html = f'<a href="{html.escape(link)}">{title}</a>' if link else title
 
     where = f"<em>{venue}</em>" if venue else ""
+    # In a book chapter only the book's title is italic, not the editors and the publisher
+    if book := re.match(r"(In: .*?\(eds?\)) (.+)\. ([^.:]+: .+)$", venue):
+        where = f"{book[1]} <em>{book[2]}</em>. {book[3]}"
     if vol:
         where += f" {vol}({issue})" if issue else f" {vol}"
     if pages:

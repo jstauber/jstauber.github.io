@@ -50,7 +50,7 @@ where weapon-age indices $T_R = (\tau_R - 1900)/10$ and $T_B = (\tau_B - 1900)/1
 1. **Scenario 1 — Russian Contract / Professional Forces ($R = 120,000$):**
    - **Defender strength:** $B \sim \text{Uniform}(50,000,\; 100,000)$ troops.
    - **Weapon introduction dates:** $\tau_R \sim \text{Uniform}(1984, 1998)$ vs. $\tau_B \sim \text{Uniform}(1992, 2002)$.
-   - **Pooled breakthrough rate (Figure 1):** 16.5% at Day 7 $\rightarrow$ 39.8% at Day 14 $\rightarrow$ 50.8% at Day 21 $\rightarrow$ 55.0% at Day 28. When European NATO allies deploy $\ge 80,000$ troops (~10 allied combat brigades reinforcing Polish forces) with ideal tactical concealment ($f_e \le 0.235$), breakthrough risk drops sharply to 12.0% at Day 14 and 21.6% at Day 28 across all depths (and in the 95k defender bin falls to 6.1% at Day 14 for $d = 20\text{ km}$ and 8.8% at Day 28 for $d = 30\text{ km}$).
+   - **Pooled breakthrough rate (Figure 1):** 16.5% at Day 7, 39.8% at Day 14, 50.8% at Day 21 and 55.0% at Day 28. When European NATO allies deploy $\ge 80,000$ troops (~10 allied combat brigades reinforcing Polish forces) with ideal tactical concealment ($f_e \le 0.235$), breakthrough risk drops sharply to 12.0% at Day 14 and 21.6% at Day 28 across all depths (and in the 95k defender bin falls to 6.1% at Day 14 for $d = 20\text{ km}$ and 8.8% at Day 28 for $d = 30\text{ km}$).
 
 2. **Scenario 2 — Russia Mobilizes Conscripts ($R = 200,000$):**
    - **Defender strength:** $B \sim \text{Uniform}(50,000,\; 150,000)$ troops; $\tau_R \sim \text{Uniform}(1980, 1995)$ (reflecting older reserve equipment).

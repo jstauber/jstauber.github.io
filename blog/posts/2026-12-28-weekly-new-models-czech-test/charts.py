@@ -81,7 +81,7 @@ for r in summary:
 body.append('<div></div><div class="wk-axis">' + "".join(
     f'<span style="left:{v}%">{v}</span>' for v in (0, 20, 40, 60, 80, 100)) + "</div></div>")
 save("_fig-czech.html", figure(
-    "Sentences out of 100 where the model matches the human label", "\n".join(body),
+    "Three small models match the human label on 70 to 77 of 100 Czech sentences", "\n".join(body),
     "100 sentences from the Czech parliament; labels are negative, neutral or positive. Bars are 95% Wilson intervals. "
     f"The vertical line marks {CODERS}: how often the two human coders agreed with each other on these sentences before "
     'they talked it over. Human labels: <a href="https://huggingface.co/datasets/classla/ParlaSent">ParlaSent</a>. '
