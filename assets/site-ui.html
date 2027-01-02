@@ -209,6 +209,9 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
+  // Titles in the notes list follow the page title directly, so screen readers get them as level 2
+  document.querySelectorAll(".quarto-post .listing-title").forEach(function (h) { h.setAttribute("aria-level", "2"); });
+
   // A chart used as a cover says what it shows; photos need no caption
   document.querySelectorAll(".quarto-post .thumbnail img").forEach(function (img) {
     const text = (img.alt.match(/^[\w ]*chart: (.+)$/i) || [])[1];

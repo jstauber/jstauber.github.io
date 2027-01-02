@@ -281,6 +281,32 @@ main:has(.wrap) #title-block-header { padding-top: 24px; }
   text-underline-offset: .35em;
 }
 
+/* Search window: black, white and grey like the pages, no icons */
+.aa-DetachedOverlay { background: rgb(0 0 0 / .32) !important; }
+.aa-DetachedContainer--modal { max-width: 760px !important; border-radius: 0 !important; }
+.aa-DetachedContainer { background: var(--color-bg) !important; box-shadow: none !important; border: 1px solid var(--color-ink) !important; }
+.aa-DetachedFormContainer { background: var(--color-bg) !important; border-bottom: 1px solid var(--color-ink) !important; padding: 6px 20px 6px 14px !important; }
+.aa-DetachedFormContainer .aa-Form { background: none !important; border: 0 !important; outline: 0 !important; box-shadow: none !important; height: 44px; }
+.aa-DetachedFormContainer .aa-Input { color: var(--color-ink) !important; font-size: 19px !important; }
+.aa-DetachedFormContainer :is(.aa-Label, .aa-LoadingIndicator, .aa-ClearButton) :is(svg) { color: var(--color-ink) !important; }
+.aa-DetachedCancelButton { color: var(--color-ink) !important; font-size: 15px !important; text-decoration: underline; text-decoration-color: var(--color-line); text-underline-offset: .2em; min-height: 44px; }
+.aa-DetachedCancelButton:hover { box-shadow: none !important; text-decoration-color: currentColor; }
+.aa-DetachedContainer .aa-Panel, .aa-DetachedOverlay .aa-Item .search-item { background: var(--color-bg) !important; color: var(--color-ink) !important; }
+.aa-DetachedOverlay .aa-SourceHeader .search-result-header { background: none !important; color: var(--color-ink-muted); padding: 10px 20px 8px !important; font-size: 15px !important; }
+.aa-DetachedOverlay .aa-Item .search-item i.bi { display: none; }
+.aa-DetachedOverlay .aa-Item .search-result-doc { border-top: 1px solid var(--color-border) !important; padding: 8px 20px 4px; }
+.aa-DetachedOverlay .aa-Item .search-result-title-container { background: none !important; color: inherit !important; padding: 4px 0 !important; }
+.aa-DetachedOverlay .aa-Item .search-result-title { font-size: 17px; font-weight: 600; line-height: 1.35; margin: 0 !important; }
+.aa-DetachedOverlay .aa-Item .search-result-text-container { background: none !important; margin: 0 !important; padding: 0 0 8px !important; }
+.aa-DetachedOverlay .aa-Item :is(.search-result-doc-section, .search-result-more) { padding: 4px 20px 10px 40px !important; }
+.aa-DetachedOverlay .aa-Item .search-result-more { font-size: 15px !important; }
+.aa-DetachedOverlay .search-result-section { font-size: 15px !important; font-weight: 600; }
+.aa-DetachedOverlay .search-result-text { font-size: 15px; font-weight: 400 !important; line-height: 1.5 !important; max-height: 3em !important; color: var(--color-ink-muted) !important; }
+.aa-DetachedOverlay .aa-Item :is(.search-result-section, .search-result-title) { color: var(--color-ink) !important; }
+.aa-DetachedOverlay li.aa-Item[aria-selected="true"] .search-item { background: var(--color-surface) !important; }
+.aa-DetachedOverlay li.aa-Item[aria-selected="true"] :is(.search-result-title, .search-result-section) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.aa-DetachedOverlay .aa-Item mark.search-match { background: none !important; color: var(--color-ink) !important; font-weight: 600; padding: 0; }
+
 /* Page not found: words on the left, the mark at the bottom right, as on the social cards */
 .lost { display: grid; grid-template-columns: minmax(0, 1fr) 264px; gap: 48px 72px; align-items: end; border-bottom: 1px solid var(--color-ink); padding-bottom: 28px; }
 .lost > div:first-child { align-self: start; }
@@ -390,7 +416,7 @@ figcaption, .place figcaption { font-size: 14px; color: var(--color-ink-muted); 
 
 .pub > .topic { margin-top: 2px; max-width: 70ch; }
 
-.drawer { background: var(--color-surface); padding: 16px 18px; margin-top: 8px; font-size: 15px; }
+.drawer { border-left: 2px solid var(--color-border); padding: 2px 0 2px 20px; margin: 12px 0 8px; font-size: 16px; }
 .drawer pre { margin: 0 0 8px; padding: 0; background: none; border: 0; color: inherit; font-size: 13px; white-space: pre-wrap; overflow-wrap: anywhere; }
 .drawer p { max-width: 70ch; }
 
@@ -755,6 +781,17 @@ footer.footer .nav-footer > div { padding: 0; }
   .year-bars { gap: 4px; }
   .year-bars button { font-size: 13px; }
   .year-bars .century { display: none; }
+}
+
+@media (max-width: 370px) {
+  .navbar .navbar-brand, .navbar .navbar-brand:hover { font-size: 17px; }
+  .navbar .navbar-title { gap: 7px; }
+  .navbar .navbar-title::before { width: 24px; height: 24px; }
+  #quarto-header .navbar-container > .navbar-brand-container { max-width: none; }
+  #quarto-header .navbar-toggler { width: 38px; }
+  .navbar .quarto-color-scheme-toggle, #quarto-search .aa-DetachedSearchButton { min-width: 32px; }
+  #quarto-header .navbar-container { gap: 0; }
+  .intro { grid-template-columns: minmax(0, 1fr) 92px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
