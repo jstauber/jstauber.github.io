@@ -66,6 +66,9 @@ website:
       - text: "Google Scholar"
         href: https://scholar.google.com/citations?user=vny-okEAAAAJ&hl=en
 
+language:
+  listing-page-field-categories: "Topics"
+
 format:
   html:
     theme:

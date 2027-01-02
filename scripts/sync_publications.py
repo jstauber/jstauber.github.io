@@ -655,7 +655,7 @@ def generate_html_fragments(catalog: dict[str, Any]) -> None:
     cv_html = f"""
 <div class="row-item">
   <div class="when">Citations</div>
-  <div class="about">OpenAlex: {summary['total_citations']} citations, h-index {summary['h_index']}. Google Scholar: 117+ citations, h-index 6. Web of Science: 32+ citations, h-index 4.</div>
+  <div class="about">OpenAlex: {summary['total_citations']} citations, <span class="nowrap">h-index {summary['h_index']}</span>. Google Scholar: 117+ citations, <span class="nowrap">h-index 6</span>. Web of Science: 32+ citations, <span class="nowrap">h-index 4</span>.</div>
 </div>
 """
     (GEN_DIR / "cv_bibliometrics.html").write_text(wrap_raw_html(cv_html), encoding="utf-8")

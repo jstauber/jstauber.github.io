@@ -47,6 +47,6 @@ In **[United Nations General Assembly Voting Alignment with the United States, 2
 
 ---
 
-*Interactive visualizations generated directly from both raw CSV files are available on the [Homepage Empirical Data Lab](../../../index.html), and BibTeX citations can be copied on the [Publications & Open Data](../../../publications.html) page.*
+*Interactive visualizations generated directly from both raw CSV files are available on the [homepage](../../../index.html), and BibTeX citations can be copied on the [Publications and data](../../../publications.html) page.*
 
 {{< include ../../../_generated/author_colophon.html >}}
