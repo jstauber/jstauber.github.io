@@ -123,6 +123,71 @@ document.addEventListener("DOMContentLoaded", function () {
     draw();
   }
 
+  // Small charts beside the open datasets on the Research page, from the same JSON
+  if (labData) {
+    const sets = JSON.parse(labData.textContent).datasets;
+    const captions = {
+      biddle: "Chance of a Russian breakthrough",
+      unga: "Distance from the US in UN votes; lower is closer",
+      glowin: "Share of global news visibility"
+    };
+    // Lines without room for a label are named in the caption
+    const legend = function (ds) {
+      if (!ds.reference_id) return "";
+      return [ds.reference_id, ds.default_id].map(function (id) {
+        const i = ds.items.find(function (x) { return x.id === id; });
+        return ". " + Math.round(i.values[i.values.length - 1]) + ds.unit_suffix + ": " + esc(i.label);
+      }).join("");
+    };
+    document.querySelectorAll("[data-figure]").forEach(function (el) {
+      const ds = sets[el.dataset.figure];
+      const suffix = ds.unit_suffix || "";
+      const colors = { on: "var(--color-accent)", ref: "var(--color-ink)", "": "var(--color-line)" };
+      const role = function (i) { return i.id === ds.default_id ? "on" : i.id === ds.reference_id ? "ref" : ""; };
+      let H, out = "";
+      if (ds.chart_type === "bar") {
+        const rows = ds.items.slice(0, 4).concat(ds.items.filter(function (i, n) { return n > 3 && i.id === ds.default_id; }));
+        H = rows.length * 26;
+        rows.forEach(function (i, n) {
+          const y = n * 26, w = (i.value / rows[0].value) * 104;
+          out += '<text x="0" y="' + (y + 15) + '" class="' + role(i) + '">' + esc(i.label) + "</text>" +
+            '<rect x="112" y="' + (y + 4) + '" width="' + w + '" height="14" fill="' + colors[role(i)] + '"/>' +
+            '<text x="' + (120 + w) + '" y="' + (y + 15) + '" class="' + role(i) + '">' + i.value.toFixed(1) + "%</text>";
+        });
+      } else {
+        H = 150;
+        const xs = ds.x, x0 = xs[0], x1 = xs[xs.length - 1], R = 210, B = 124;
+        const X = function (v) { return ((v - x0) / (x1 - x0)) * R; };
+        const Y = function (v) { return B - (v / ds.max_y) * (B - 8); };
+        out += '<line x1="0" x2="' + R + '" y1="' + B + '" y2="' + B + '" stroke="var(--color-border)"/>' +
+          '<text x="0" y="' + (H - 6) + '">' + (ds.x_prefix ? ds.x_prefix + " " : "") + x0 + "</text>" +
+          '<text x="' + R + '" y="' + (H - 6) + '" text-anchor="end">' + x1 + "</text>";
+        ["", "ref", "on"].forEach(function (r) {
+          ds.items.filter(function (i) { return role(i) === r; }).forEach(function (i) {
+            const end = i.values[i.values.length - 1];
+            out += '<polyline fill="none" stroke="' + colors[r] + '" stroke-width="' + (r ? 2.25 : 1.25) + '" stroke-linejoin="round" points="' +
+              i.values.map(function (v, j) { return X(xs[j]) + "," + Y(v); }).join(" ") + '"/>';
+            if (r) out += '<circle cx="' + R + '" cy="' + Y(end) + '" r="3.5" fill="' + colors[r] + '"/>' +
+              '<text class="' + r + '" x="' + (R + 9) + '" y="' + (Y(end) + 4) + '">' + (suffix ? Math.round(end) + suffix : esc(i.label)) + "</text>";
+          });
+        });
+      }
+      el.innerHTML = '<svg viewBox="0 0 272 ' + H + '" role="img" aria-label="' + esc(ds.headline) + '">' + out + "</svg>" +
+        "<figcaption>" + captions[el.dataset.figure] + legend(ds) + "</figcaption>";
+    });
+  }
+
+  // A chart used as a cover says what it shows; photos need no caption
+  document.querySelectorAll(".quarto-post .thumbnail img").forEach(function (img) {
+    const text = (img.alt.match(/^[\w ]*chart: (.+)$/i) || [])[1];
+    if (!text) return;
+    const note = document.createElement("p");
+    note.className = "chart-note";
+    note.setAttribute("aria-hidden", "true");
+    note.textContent = text.charAt(0).toUpperCase() + text.slice(1);
+    img.closest(".thumbnail").appendChild(note);
+  });
+
   // Abstract and BibTeX under each publication
   document.addEventListener("click", function (e) {
     const toggle = e.target.closest("[data-drawer]");
@@ -171,12 +236,16 @@ document.addEventListener("DOMContentLoaded", function () {
     if (bars) {
       const counts = {};
       items.forEach(function (el) { counts[el.dataset.year] = (counts[el.dataset.year] || 0) + 1; });
-      Object.keys(counts).filter(function (y) { return /^\d{4}$/.test(y); }).sort().forEach(function (y) {
+      const years = Object.keys(counts).filter(function (y) { return /^\d{4}$/.test(y); }).map(Number);
+      // Years without a publication keep their place, so the axis is a true timeline
+      for (let n = Math.min.apply(null, years); n <= Math.max.apply(null, years); n++) {
+        const y = String(n), c = counts[y] || 0;
         const b = document.createElement("button");
         b.type = "button";
-        b.setAttribute("aria-label", y + ": " + counts[y] + (counts[y] === 1 ? " publication" : " publications"));
+        b.setAttribute("aria-label", y + ": " + c + (c === 1 ? " publication" : " publications"));
         b.setAttribute("aria-pressed", "false");
-        b.innerHTML = '<i style="height:' + counts[y] * 13 + 'px"></i>' + y;
+        b.disabled = !c;
+        b.innerHTML = "<b>" + (c || "") + '</b><i style="height:' + c * 13 + 'px"></i><span><span class="century">' + y.slice(0, 2) + "</span>" + y.slice(2) + "</span>";
         b.addEventListener("click", function () {
           year = year === y ? null : y;
           Array.from(bars.children).forEach(function (x) {
@@ -186,7 +255,7 @@ document.addEventListener("DOMContentLoaded", function () {
           apply();
         });
         bars.appendChild(b);
-      });
+      }
     }
 
     types.forEach(function (t) {

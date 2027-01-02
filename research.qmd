@@ -6,11 +6,13 @@ toc: false
 page-layout: full
 ---
 
+{{< include _generated/empirical_data_script.html >}}
+
 ```{=html}
 <div class="wrap">
   <p class="lead">Current and past projects, and the datasets that came out of them.</p>
 
-  <section class="section">
+  <section class="section projects current">
     <h2>Current projects</h2>
     <article class="row-item" id="caps-lab">
       <div class="when">Ongoing</div>
@@ -25,7 +27,7 @@ page-layout: full
       <div class="when">2027–2029</div>
       <div>
         <h3>DISSOFT: Disruptive Actions and State Soft Power</h3>
-        <p class="soft">Czech Science Foundation, GA ČR 27-26627S. Led by Michal Parízek</p>
+        <p class="soft">Czech Science Foundation, <span style="white-space: nowrap">GA ČR 27-26627S</span>. Led by Michal Parízek</p>
         <p>How do disruptive actions, such as Russia’s invasion of Ukraine or US tariffs, change the way a state’s soft power is seen around the world? We use language models to analyse global news coverage. I’m a member of the team.</p>
         <div class="act"><a href="https://caps-lab-prague.github.io/news/posts/2026-11-dissoft-grant/index.html">Project announcement</a></div>
       </div>
@@ -51,6 +53,7 @@ page-layout: full
         <p>R scripts for Stephen Biddle’s (2004) model of force employment, run 500,000 times, with equipment data for European NATO armies from <em>The Military Balance 2024</em>.</p>
         <div class="act"><a href="https://osf.io/bj5m8/">Data and code</a><a href="blog/posts/2025-08-10-suwalki-gap-monte-carlo-deterrence/index.html">Try the simulation</a></div>
       </div>
+      <figure class="data-figure" data-figure="biddle"></figure>
     </article>
     <article class="row-item">
       <div class="when">2026</div>
@@ -60,6 +63,7 @@ page-layout: full
         <p>How closely each UN member state votes with the United States, estimated for every year from roll-call votes with a Bayesian ideal-point model (R package <code>pscl</code>). The data also mark NATO membership.</p>
         <div class="act"><a href="https://osf.io/6j9ts/">Data and code</a><a href="blog/posts/2026-08-10-open-datasets-glowin-unga/index.html">Guide to the variables</a></div>
       </div>
+      <figure class="data-figure" data-figure="unga"></figure>
     </article>
     <article class="row-item">
       <div class="when">2025</div>
@@ -78,10 +82,11 @@ page-layout: full
         <p>How visible each state was in the online news of the other 146 between 2018 and 2021, from more than 3.4 million articles in over 2,200 outlets and 63 languages. Mentions were counted with dictionaries, supervised machine learning and generative AI.</p>
         <div class="act"><a href="https://osf.io/2x9r3/">Data</a><a href="blog/posts/2026-08-10-open-datasets-glowin-unga/index.html">Guide to the variables</a></div>
       </div>
+      <figure class="data-figure" data-figure="glowin"></figure>
     </article>
   </section>
 
-  <section class="section">
+  <section class="section projects">
     <h2>Past projects</h2>
     <article class="row-item" id="glowin">
       <div class="when">2021–2024</div>

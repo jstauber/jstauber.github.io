@@ -64,17 +64,12 @@ listing:
 :::
 
 ```{=html}
-      <h2>In the media</h2>
-```
-
-{{< include _generated/recent_media.html >}}
-
-```{=html}
-      <a class="more" href="media.html">All appearances</a>
+      <a class="more" href="blog/index.html">All notes</a>
     </div>
   </section>
 
-  <section>
+  <section class="split">
+    <div>
     <h2>What I work on</h2>
     <div class="topics">
       <div>
@@ -89,6 +84,16 @@ listing:
         <h3>Defence and security</h3>
         <p>What drives military spending in Europe, whether NATO could hold the Suwałki Gap, and how states align in UN votes.</p>
       </div>
+    </div>
+    </div>
+    <div class="side">
+      <h2>In the media</h2>
+```
+
+{{< include _generated/recent_media.html >}}
+
+```{=html}
+      <a class="more" href="media.html">All appearances</a>
     </div>
   </section>
 

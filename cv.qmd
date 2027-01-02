@@ -9,7 +9,7 @@ page-layout: full
 ```{=html}
 <div class="wrap">
   <p class="lead print-only"><strong>Mgr. Jakub Stauber, Ph.D.</strong><br>jakub.stauber@fsv.cuni.cz, jakubstauber.com</p>
-  <p class="lead">Assistant professor at the Department of Political Science, Institute of Political Studies, Charles University. Jinonice Campus, Room C513, U Kříže 8, 158 00 Prague 5.</p>
+  <p class="lead">Assistant professor at the Department of Political Science, Institute of Political Studies, Charles University. Jinonice Campus, Room C513, U&nbsp;Kříže&nbsp;8, 158 00 Prague 5.</p>
   <p class="no-print"><button type="button" class="text-button" data-umami-event="cv-print-pdf" onclick="window.print()">Print or save as PDF</button></p>
 
   <section class="section" aria-labelledby="cv-appointments">

@@ -19,7 +19,7 @@ page-layout: full
     <p>Journalists can reach me by email in Czech or English. I comment on Czech and Central European party politics, elections, polarization and European defence spending. You can use <a href="assets/jakub-stauber-portrait.jpg" download="Jakub-Stauber-Charles-University.jpg">this portrait</a> with an article or broadcast.</p>
     <dl>
       <dt>Office</dt>
-      <dd>Room C513, Building C, Jinonice Campus<br>U Kříže 8, 158 00 Prague 5, Czechia</dd>
+      <dd>Room C513, Building C, Jinonice Campus<br>U&nbsp;Kříže&nbsp;8, 158 00 Prague 5, Czechia</dd>
       <dt>Profiles</dt>
       <dd class="inline-links">
         <a href="https://orcid.org/0000-0002-5548-5178">ORCID</a>

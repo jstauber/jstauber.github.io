@@ -10,6 +10,7 @@ The site should read as one researcher's own page: a person, a finding, a list o
 - Links are underlined text. There are no button boxes, cards, shadows, gradients, badges or rounded corners.
 - A thin line separates list items. A black line starts a new block, such as a chart or a year.
 - Text lines stay under about 75 characters.
+- Header, page and footer share one left and one right edge, up to 1128 px wide. Lists of work use the date column `--col`.
 
 ## Brand
 
@@ -40,10 +41,16 @@ The site should read as one researcher's own page: a person, a finding, a list o
 - Label lines directly instead of using a legend where space allows.
 - No chart number is typed by hand. `scripts/build_empirical_viz_data.py` writes the data and the sentences with numbers.
 - Charts must work at 390 px wide, in dark mode and with a keyboard.
+- A time axis keeps its empty years. On Publications, 2016 and 2022 show as gaps.
+- Open datasets on Research carry a small chart of their own data: `<figure class="data-figure" data-figure="biddle">`, drawn by `assets/site-ui.html` from the same JSON as the homepage. Never name a line by "black" in text, because it is white in dark mode.
 
 ## Blog posts
 
 Post charts use the CSS variables from `assets/site.css`. Keep the names `--color-*`, `--space-*` and `--font-*`: older posts depend on them. `--font-mono` is the chart label font (Literata); `--font-code` is monospace. Covers have a white background.
+
+## Notes list
+
+The newest note opens the list with a large cover; the rest are rows. Topics stand below the list. When a cover is a chart, start `image-alt` with the chart type and a colon ("Dot chart: how often …"): the part after the colon becomes its caption. Chart covers are hidden on phones, where their labels are too small.
 
 ## Where things are
 
