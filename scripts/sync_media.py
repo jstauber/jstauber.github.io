@@ -266,7 +266,8 @@ def display_date(iso: str) -> str:
 
 
 def display_outlet(it: dict[str, Any]) -> str:
-    return html.escape(it.get("outlet", "").replace(" — ", ", "))
+    # keep "Studio 6" on one line
+    return html.escape(it.get("outlet", "").replace(" — ", ", ").replace("Studio 6", "Studio\u00a06"))
 
 
 def render_html_includes(catalog: dict[str, Any]) -> None:

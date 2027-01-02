@@ -612,7 +612,6 @@ div.list.quarto-listing-default { padding: 0; margin: 0; }
 
 /* Chart covers have a white margin of their own: pull it outside the column so the chart lines up with its caption */
 .quarto-post .thumbnail:has(.chart-note) img { background: #fff; width: 110%; max-width: none; margin: 0 -5%; aspect-ratio: 1280 / 610; object-fit: cover; object-position: 50% 53%; } /* leaves out the empty top and bottom of the cover */
-@media (max-width: 1127px) { .quarto-post .thumbnail:has(.chart-note) img { width: calc(100% + 40px); margin: 0 -20px; } }
 .quarto-post .thumbnail:has(.map-note) img { width: 100% !important; margin: 0 !important; aspect-ratio: 8 / 5; }
 body.quarto-dark .quarto-post .thumbnail:has(.chart-note) img { filter: url(#dark-chart); }
 .chart-note { position: relative; font-size: 14px; line-height: 1.45; color: var(--color-ink-muted); margin: 6px 0 0; }
@@ -699,6 +698,10 @@ pre.bibtex > code.sourceCode > span { display: inline-block; padding-left: 4ch; 
 /* A chart in a note leads: it takes the page's full width, under its own headline. The contents list steps aside (site-ui.html). */
 @media (min-width: 992px) {
   #quarto-content:has(> #quarto-margin-sidebar > #TOC) main :is(.wk, .explorer) { position: relative; z-index: 1; width: min(100vw - 67px, 1128px); margin-top: 56px; margin-bottom: 56px; background: var(--color-bg); }
+}
+/* No scrollbar takes room on tablets, so charts reach the same right edge as the footer */
+@media (min-width: 992px) and (pointer: coarse) {
+  #quarto-content:has(> #quarto-margin-sidebar > #TOC) main :is(.wk, .explorer) { width: min(100vw - 52px, 1128px); }
 }
 main .wk .wk-title { font-size: clamp(21px, 2.1vw, 28px); line-height: 1.22; letter-spacing: -.012em; font-weight: 600; font-variation-settings: "opsz" 72; max-width: 30em; margin-bottom: 20px; text-wrap: balance; }
 main .wk figcaption { font-size: 15px; max-width: 60ch; }
@@ -935,7 +938,7 @@ footer.footer .nav-footer > div { padding: 0; }
   #quarto-header, footer.footer, .no-print, .more-notes, #TOC, #quarto-margin-sidebar, .filter-bar, [data-type-filter], .year-bars, .act button { display: none !important; }
   /* Dots and bars are data: print them even when the browser leaves backgrounds out */
   .wk *, .bars i::before { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .wk, .explorer, .row-item, .pub, .year + .year, main pre:not(.sourceCode), blockquote, table, .author { break-inside: avoid; }
+  .wk, .explorer, .row-item, .pub, main pre:not(.sourceCode), blockquote, table, .author { break-inside: avoid; }
   .year { display: block; } /* browsers break a grid badly across pages */
   .year > h2 { float: left; width: var(--col); padding-top: 9pt; }
   .year > div { margin-left: var(--col); }
