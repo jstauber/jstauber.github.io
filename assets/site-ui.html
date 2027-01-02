@@ -43,11 +43,11 @@
     }
 
     function drawLines(ds) {
-      plot.className = "plot";
+      const phone = window.matchMedia("(max-width: 760px)").matches;
+      plot.className = phone ? "plot stacked" : "plot";
       plot.innerHTML = '<svg role="img"></svg><div class="keys"></div>';
       const svg = plot.firstChild;
       const keys = plot.lastChild;
-      const phone = window.matchMedia("(max-width: 760px)").matches;
       const W = svg.clientWidth, H = svg.clientHeight, left = 40, top = 10, bottom = 30, right = 6;
       const xs = ds.x, x0 = xs[0], x1 = xs[xs.length - 1];
       const X = function (v) { return left + ((v - x0) / (x1 - x0)) * (W - left - right); };
