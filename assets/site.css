@@ -109,6 +109,7 @@ a, a:visited {
   text-underline-offset: .2em;
 }
 
+main a { overflow-wrap: break-word; }
 a:hover { color: inherit; text-decoration-color: currentColor; }
 
 :focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; }
@@ -710,10 +711,12 @@ main:not(:has(.wrap)) li { margin-bottom: 6px; }
 /* More notes, at the end of each note */
 .more-notes { margin-top: 64px; padding-top: 22px; border-top: 1px solid var(--color-ink); }
 .more-notes h2 { font-size: 21px; margin: 0 0 14px !important; }
-.author + .more-notes, .more-notes + .author { margin-top: 48px; }
+.author + .more-notes { margin-top: 48px; }
 
 mjx-container:not([display="true"]) { line-height: 0; }
-mjx-container:not([display="true"]), mjx-container:not([display="true"]) * { white-space: nowrap !important; }
+@media (min-width: 360px) { mjx-container:not([display="true"]), mjx-container:not([display="true"]) * { white-space: nowrap !important; } }
+.nowrap:has(> .math:not(:has(mjx-container))) { white-space: normal; } /* before the formula is typeset */
+.math.display { max-width: 100%; overflow-x: auto; }
 mjx-container[display="true"] { max-width: 100%; overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
 
 .explorer { border-top: 1px solid var(--color-ink); border-bottom: 1px solid var(--color-border); padding: 16px 0 24px; margin: 32px 0; }

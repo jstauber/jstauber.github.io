@@ -12,7 +12,7 @@ page-layout: full
 <div class="wrap">
   <p class="lead">Current and past projects, and the datasets that came out of them.</p>
 
-  <section class="section projects current">
+  <section class="section projects">
     <h2>Current projects</h2>
     <article class="row-item" id="caps-lab">
       <div class="when">Ongoing</div>

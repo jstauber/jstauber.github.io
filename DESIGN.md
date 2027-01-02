@@ -5,9 +5,9 @@ The site should read as one researcher's own page: a person, a finding, a list o
 ## Look
 
 - White background, black text. Dark mode swaps the same tokens.
-- One typeface, Literata, for headings, text and chart labels. A real monospace font is used only for code.
+- One typeface, Literata, for headings, text and chart labels. A real monospace font is used only for code. Literata is served from `assets/fonts/`, not from Google.
 - Red (`--color-accent`) marks data: the series or value a chart is about. It is never used for links, buttons, headings or decoration. The one exception is the outlier in the boxplot mark.
-- Links are underlined text. There are no button boxes, cards, shadows, gradients, badges or rounded corners.
+- Links are underlined text. There are no button boxes, cards, shadows, gradients, badges or rounded corners. The chosen filter, tab or opened abstract has a thicker underline. (The one shade is at the edge of code output that scrolls sideways on phones.)
 - A thin line separates list items. A black line starts a new block, such as a chart or a year.
 - Text lines stay under about 75 characters.
 - Header, page and footer share one left and one right edge, up to 1128 px wide. Lists of work use the date column `--col`.
@@ -42,24 +42,37 @@ The site should read as one researcher's own page: a person, a finding, a list o
 - No chart number is typed by hand. `scripts/build_empirical_viz_data.py` writes the data and the sentences with numbers.
 - Charts must work at 390 px wide, in dark mode and with a keyboard.
 - A time axis keeps its empty years. On Publications, 2016 and 2022 show as gaps.
+- Labels stand at the end of their line, on the same height. Where they would collide they move apart and a thin line joins each to its series. Pointing at a homepage chart shows that day's or year's values in the labels.
 - Open datasets on Research carry a small chart of their own data: `<figure class="data-figure" data-figure="biddle">`, drawn by `assets/site-ui.html` from the same JSON as the homepage. Never name a line by "black" in text, because it is white in dark mode.
 
 ## Blog posts
 
-Post charts use the CSS variables from `assets/site.css`. Keep the names `--color-*`, `--space-*` and `--font-*`: older posts depend on them. `--font-mono` is the chart label font (Literata); `--font-code` is monospace. Covers have a white background.
+Post charts use the CSS variables from `assets/site.css`. Keep the names `--color-*`, `--space-*` and `--font-*`: older posts depend on them. `--font-mono` is the chart label font (Literata); `--font-code` is monospace. Covers have a white background; in dark mode a filter in `assets/site-ui.html` turns it into the dark palette, red included.
+
+- A note opens with title, standfirst, then date and topics on one line. Text stands on the left edge of the page, the contents list on the right edge. "More notes" at the end is added by `assets/site-ui.html`.
+- Use `###` headings for parts of a section, not a line of bold text.
+- Monospace is for code, file names and variable names, not for numbers.
+- Code stands between two thin rules, in black and grey. On phones it wraps, and its output scrolls. Long formulas get smaller and scroll inside their own line.
+- Tables and Quarto callouts are styled in `assets/site.css`: no boxes, colours or icons.
 
 ## Notes list
 
 The newest note opens the list with a large cover; the rest are rows. Topics stand below the list. When a cover is a chart, start `image-alt` with the chart type and a colon ("Dot chart: how often …"): the part after the colon becomes its caption. Chart covers are hidden on phones, where their labels are too small.
+
+## Loading and printing
+
+- Nothing may jump while a page loads. Anything drawn by a script needs its height reserved in `assets/site.css`, as `#plot:empty` does.
+- The CV, publications and notes print on A4 without menus, filters and buttons. Dots and bars in charts must still print.
 
 ## Where things are
 
 | File | What it does |
 | --- | --- |
 | `assets/site.css` | All styles and tokens |
-| `assets/site-ui.html` | Homepage charts, list filters, abstracts, BibTeX copy, analytics events |
+| `assets/site-ui.html` | Homepage and Research charts, "More notes", list filters, abstracts, BibTeX copy, analytics events |
+| `assets/fonts/` | Literata and its licence |
 | `assets/brand/` | The boxplot mark and the phone home-screen icon |
-| `assets/seo-head.html` | Font link and metadata |
+| `assets/seo-head.html` | Font preload and metadata |
 | `assets/latest-notes.ejs` | "Latest notes" list on the homepage |
 | `scripts/sync_publications.py` | Publication lists, summary sentence, CV citation row |
 | `scripts/sync_media.py` | Media lists |

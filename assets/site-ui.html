@@ -149,6 +149,13 @@
         draw();
       });
     });
+    // On paper the chart keeps its drawn size and is scaled to the page (A4 inside the margins is about 650 px)
+    window.addEventListener("beforeprint", function () {
+      const w = plot.offsetWidth;
+      plot.style.width = w + "px";
+      plot.style.zoom = Math.min(1, 640 / w);
+    });
+    window.addEventListener("afterprint", function () { plot.style.width = plot.style.zoom = ""; });
     let width = window.innerWidth;
     window.addEventListener("resize", function () {
       if (window.innerWidth === width) return;
