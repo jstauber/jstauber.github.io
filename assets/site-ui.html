@@ -71,7 +71,8 @@
       plot.innerHTML = '<svg role="img"></svg><div class="keys"></div>';
       const svg = plot.firstChild;
       const keys = plot.lastChild;
-      const W = svg.clientWidth, H = svg.clientHeight, left = 40, top = 10, bottom = 30, right = 6;
+      const ends = phone && ds.items.length < 6;
+      const W = svg.clientWidth, H = svg.clientHeight, left = 40, top = 10, bottom = 30, right = ends ? 42 : 6;
       const xs = ds.x, x0 = xs[0], x1 = xs[xs.length - 1];
       const X = function (v) { return left + ((v - x0) / (x1 - x0)) * (W - left - right); };
       const Y = function (v) { return top + (1 - v / ds.max_y) * (H - top - bottom); };
@@ -125,6 +126,20 @@
         svg.insertAdjacentHTML("beforeend", items.map(function (i, j) {
           if (Math.abs(ys[j] - over - Y(last(i))) < 3) return "";
           return '<path fill="none" stroke="var(--color-line)" d="M' + (X(x1) + 8) + "," + Y(last(i)) + "L" + (W + 8) + "," + (ys[j] - over) + '"/>';
+        }).join(""));
+      }
+
+      // On phones the labels stand in a list below, so a few lines can carry their numbers at the end
+      if (ends) {
+        const ys = items.map(function (i) { return Y(last(i)); });
+        for (let n = 0; n < 60; n++) {
+          for (let j = 1; j < ys.length; j++) {
+            const d = 16 - (ys[j] - ys[j - 1]);
+            if (d > 0) { ys[j] += d / 2; ys[j - 1] -= d / 2; }
+          }
+        }
+        svg.insertAdjacentHTML("beforeend", items.map(function (i, j) {
+          return '<text class="end ' + ["", "ref", "on"][rank(i)] + '" x="' + (W - right + 10) + '" y="' + (ys[j] + 5) + '">' + show(last(i)) + "</text>";
         }).join(""));
       }
 
@@ -296,6 +311,10 @@
     if (/^https?:\/\//.test(t.data)) t.replaceWith.apply(t, t.data.match(/[^/]*\/+|[^/]+$/g).flatMap(function (part, i) { return i ? [document.createElement("wbr"), part] : [part]; }));
     else if (/COVID-19/.test(t.data)) t.data = t.data.replace(/COVID-19/g, "COVID-\u206019");
   });
+
+  // The notes list shows topics that at least two notes share; the rest stay on the notes themselves
+  const topics = document.querySelectorAll(".quarto-listing-category .category");
+  topics.forEach(function (c) { if (/\(1\)\s*$/.test(c.textContent)) c.classList.add("single"); });
 
   // Keep brackets and punctuation on the same line as the formula they belong to
   document.querySelectorAll('main math[display="inline"]').forEach(function (m) {
