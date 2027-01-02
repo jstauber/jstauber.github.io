@@ -80,6 +80,10 @@ h1, h2, h3, h4,
   text-wrap: balance;
 }
 
+/* Large sizes use the display cut of Literata, as on social media */
+h1, .quarto-title h1.title, h2, .h2, .tagline, .keys .on b, .keys .ref b, .quarto-listing-default .quarto-post:first-child .listing-title { font-variation-settings: "opsz" 72; }
+:is(.year, .more-notes, .sidebar, #TOC) > h2 { font-variation-settings: normal; }
+
 h1, .quarto-title h1.title {
   font-size: clamp(38px, 5vw, 56px);
   line-height: 1.08;
@@ -88,9 +92,9 @@ h1, .quarto-title h1.title {
 }
 
 h2, .h2 {
-  font-size: 27px;
-  line-height: 1.25;
-  letter-spacing: -.005em;
+  font-size: 28px;
+  line-height: 1.22;
+  letter-spacing: -.012em;
   margin: 0;
   padding: 0;
   border: 0;
@@ -356,14 +360,15 @@ main:has(.wrap) #title-block-header { padding-top: 24px; }
 .study .tabs { margin-bottom: 14px; }
 
 .study h2 {
-  font-size: clamp(25px, 2.8vw, 34px);
-  line-height: 1.22;
-  min-height: 2.44em;
+  font-size: clamp(27px, 2.75vw, 38px);
+  line-height: 1.14;
+  letter-spacing: -.016em;
+  min-height: 2.28em;
 }
 
 #plot:empty { min-height: 400px; margin-top: 32px; }
 #chart-source { min-height: 3.2em; }
-.plot { display: grid; grid-template-columns: minmax(0, 1fr) 300px; margin-top: 32px; height: 400px; }
+.plot { display: grid; grid-template-columns: minmax(0, 1fr) 330px; margin-top: 32px; height: 400px; }
 .plot svg { display: block; width: 100%; height: 400px; overflow: visible; }
 .plot .rule { stroke: var(--color-ink-muted); }
 .plot .at { fill: var(--color-ink); font-weight: 600; }
@@ -378,18 +383,30 @@ main:has(.wrap) #title-block-header { padding-top: 24px; }
   left: 12px;
   right: 0;
   display: grid;
-  grid-template-columns: 52px 1fr;
+  grid-template-columns: 78px 1fr;
   gap: 8px;
+  align-items: center;
   font-size: 15px;
   line-height: 1.25;
-  transform: translateY(-9px); /* the first line of the label stands at the line end */
+  transform: translateY(-50%); /* the middle of the label stands at the line end */
 }
 
 .keys b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.stacked .keys :is(.on, .ref) b { font-size: 30px; line-height: 1; letter-spacing: -.02em; }
+.plot:not(.stacked) .keys :is(.on, .ref) b { font-size: 38px; line-height: 34px; letter-spacing: -.02em; }
 .keys button.ref { color: var(--color-ink); }
 .plot button.on { color: var(--color-accent); font-weight: 600; }
 
-.plot.bars { display: block; height: auto; }
+:is(.plot, .data-figure) .all { fill: none; stroke: var(--color-line); stroke-width: 1; opacity: .42; }
+
+.plot.bars { grid-template-columns: minmax(0, 1fr) 430px; gap: 56px; height: auto; }
+.bars figure { margin: 0; }
+.bars figure svg { height: auto; aspect-ratio: 1; }
+.bars circle { fill: transparent; stroke: var(--color-ink); stroke-width: .005; cursor: pointer; }
+.bars circle:hover { fill: var(--color-border); }
+.bars circle.on { fill: var(--color-accent); stroke: var(--color-accent); }
+.bars figure text { font-size: .06px; font-weight: 600; fill: var(--color-ink); text-anchor: middle; pointer-events: none; }
+.bars figcaption { text-align: center; font-size: 15px; }
 
 .bars button {
   display: grid;
@@ -579,6 +596,7 @@ div.list.quarto-listing-default { padding: 0; margin: 0; }
 /* Chart covers have a white margin of their own: pull it outside the column so the chart lines up with its caption */
 .quarto-post .thumbnail:has(.chart-note) img { background: #fff; width: 110%; max-width: none; margin: 0 -5%; aspect-ratio: 1280 / 610; object-fit: cover; object-position: 50% 53%; } /* leaves out the empty top and bottom of the cover */
 @media (max-width: 1127px) { .quarto-post .thumbnail:has(.chart-note) img { width: calc(100% + 40px); margin: 0 -20px; } }
+.quarto-post .thumbnail:has(.map-note) img { width: 100% !important; margin: 0 !important; aspect-ratio: 8 / 5; }
 body.quarto-dark .quarto-post .thumbnail:has(.chart-note) img { filter: url(#dark-chart); }
 .chart-note { position: relative; font-size: 14px; line-height: 1.45; color: var(--color-ink-muted); margin: 6px 0 0; }
 
@@ -793,7 +811,8 @@ footer.footer .nav-footer > div { padding: 0; }
   .study { padding-top: 12px; margin-bottom: 64px; }
   .study .tabs { gap: 0 20px; margin-bottom: 12px; font-size: 16px; }
   #plot:empty { min-height: 540px; margin-top: 20px; }
-  .plot.bars { margin-top: 20px; }
+  .plot.bars { display: block; margin-top: 20px; }
+  .bars figure { max-width: 400px; margin: 28px auto 0; }
   .bars button { grid-template-columns: 120px minmax(0, 1fr); font-size: 15px; min-height: 44px; }
   .bars i::before { width: calc(var(--v) * .66); }
 
@@ -886,7 +905,7 @@ footer.footer .nav-footer > div { padding: 0; }
   body { background: #fff !important; color: #000 !important; font-size: 10.5pt; padding-top: 0 !important; }
   .wrap, main:has(.wrap) #title-block-header { max-width: none; }
   h1, .quarto-title h1.title { font-size: 26pt; }
-  h2 { font-size: 15pt; break-after: avoid; }
+  h2 { font-size: 15pt; break-after: avoid; font-variation-settings: normal; }
   h3 { font-size: 11.5pt; }
   .print-only { display: block; }
   .cv-print-name { font-size: 20pt; font-weight: 600; line-height: 1.2; margin: 0 0 4pt; }

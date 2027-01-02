@@ -6,6 +6,7 @@ The site should read as one researcher's own page: a person, a finding, a list o
 
 - White background, black text. Dark mode swaps the same tokens.
 - One typeface, Literata, for headings, text and chart labels. A real monospace font is used only for code. Literata is served from `assets/fonts/`, not from Google.
+- From about 25 px up, headings and the large numbers in charts use the display cut (`font-variation-settings: "opsz" 72`): thinner hairlines, tighter spacing. Smaller headings keep the text cut, because the hairlines get too thin.
 - Red (`--color-accent`) marks data: the series or value a chart is about. It is never used for links, buttons, headings or decoration. The one exception is the outlier in the boxplot mark.
 - Links are underlined text. There are no button boxes, cards, shadows, gradients, badges or rounded corners. The chosen filter, tab or opened abstract has a thicker underline. (The one shade is at the edge of code that scrolls sideways on phones.)
 - A thin line separates list items. A black line starts a new block, such as a chart or a year.
@@ -18,7 +19,7 @@ The site should read as one researcher's own page: a person, a finding, a list o
 - Its proportions are fixed. Below about 60 px use `mark-small.svg`, which has heavier lines. Each drawing has a `-dark` version.
 - It stands small next to the name in the header, in the browser tab and on the link preview. Large, it appears only on a page without a chart or photo, such as "Page not found".
 - The line is "Data-driven political science". It stands under the name on the homepage and on the link preview.
-- The link preview (`assets/og-card.png`, 1200 by 630 px) follows the landscape social card. Notes with their own cover keep it.
+- Link previews are 1200 by 630 px, white with a black base that carries the small mark, the name and the address, as on the social cards. The site uses `assets/og-card.png`; each note has its own `card.png` with its main finding, set under `open-graph` and `twitter-card`.
 
 ## Writing
 
@@ -38,6 +39,8 @@ The site should read as one researcher's own page: a person, a finding, a list o
 ## Charts
 
 - One series in red, one in black where a comparison needs it, the rest in `--color-line`.
+- Where a dataset covers every state, show every state: 193 thin lines behind the UN chart, 147 circles beside the news bars. They come from `assets/all-states.json`, which the same script writes, and load after the page. The charts must read well without them.
+- In the homepage charts the red and black series carry large numbers at the line ends; the rest stay small.
 - Label lines directly instead of using a legend where space allows.
 - No chart number is typed by hand. `scripts/build_empirical_viz_data.py` writes the data and the sentences with numbers.
 - Charts must work at 390 px wide, in dark mode and with a keyboard.
@@ -57,7 +60,7 @@ Post charts use the CSS variables from `assets/site.css`. Keep the names `--colo
 
 ## Notes list
 
-The newest note opens the list with a large cover; the rest are rows. Topics stand below the list. When a cover is a chart, start `image-alt` with the chart type and a colon ("Dot chart: how often …"): the part after the colon becomes its caption; say what red and grey mean if the cover has no labels. Covers are 1280 by 800 px, and the list leaves out the top 100 px and bottom 90 px of a chart. Chart covers are hidden on phones, where their labels are too small.
+The newest note opens the list with a large cover; the rest are rows. Topics stand below the list. When a cover is a chart, start `image-alt` with the chart type and a colon ("Dot chart: how often …"): the part after the colon becomes its caption; say what red and grey mean if the cover has no labels. Covers are 1280 by 800 px, and the list leaves out the top 100 px and bottom 90 px of a chart. A cover whose text starts with "Map:" is shown whole. Chart covers are hidden on phones, where their labels are too small.
 
 ## Loading and printing
 

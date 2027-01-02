@@ -5,6 +5,10 @@ author: "Jakub Stauber"
 date: "2026-12-28"
 image: cover.png
 image-alt: "Dot chart: how often three open models match human sentiment labels on 100 Czech parliamentary sentences"
+open-graph:
+  image: card.png
+twitter-card:
+  image: card.png
 categories: [Weekly, Models, LLMs, Text Annotation]
 ---
 

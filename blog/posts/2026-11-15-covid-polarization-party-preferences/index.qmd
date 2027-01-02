@@ -6,9 +6,9 @@ date: "2026-11-01"
 image: thumb.webp
 image-alt: "Plenary hall of the Chamber of Deputies of the Parliament of the Czech Republic in Prague"
 open-graph:
-  image: cover.jpg
+  image: card.png
 twitter-card:
-  image: cover.jpg
+  image: card.png
 categories: [Political Parties, Polarization, Panel Survey, Czechia, SYRI]
 ---
 

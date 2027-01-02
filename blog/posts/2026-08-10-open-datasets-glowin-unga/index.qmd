@@ -3,12 +3,12 @@ title: "Open Datasets on Global News Visibility (GLOWIN) and UN General Assembly
 description: "Overview and variable guide for two open-access datasets on OSF: cross-sectional international news visibility across 147 states (GLOWIN V1) and country-year Bayesian IRT estimates of UNGA roll-call voting distance from the United States."
 author: "Jakub Stauber"
 date: "2026-08-10"
-image: thumb.webp
-image-alt: "United Nations General Assembly Hall during a plenary session in New York"
+image: chart.png
+image-alt: "Line chart: distance from the US in UN votes, 2004–2024, one line for each state and Czechia in red"
 open-graph:
-  image: cover.jpg
+  image: card.png
 twitter-card:
-  image: cover.jpg
+  image: card.png
 categories: [Open Data, NLP, International Relations, R]
 ---
 

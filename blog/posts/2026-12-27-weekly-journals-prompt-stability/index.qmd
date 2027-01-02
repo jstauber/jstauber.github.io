@@ -5,6 +5,10 @@ author: "Jakub Stauber"
 date: "2026-12-27"
 image: cover.png
 image-alt: "Dot chart: share of pro-Trump labels under 72 wordings of one prompt. Red wordings still ask for the stance, grey ones ask something else"
+open-graph:
+  image: card.png
+twitter-card:
+  image: card.png
 categories: [Weekly, Journals, LLMs, Text Annotation]
 ---
 

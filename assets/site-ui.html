@@ -32,14 +32,37 @@
     const source = document.getElementById("chart-source");
     let mode = "biddle";
     let selected = datasets[mode].default_id;
+    let all = null; // every state, loaded after the page
+
+    // Every state as a circle beside the bars; the area shows its share
+    function drawCircles() {
+      const small = Math.min(plot.clientWidth, window.matchMedia("(max-width: 760px)").matches ? 400 : 430) / 2.02; // px per unit: names below 11 px are left out
+      const label = function (s) { return s[1] + ", " + s[2] + "%"; };
+      const own = function () { return all.glowin.find(function (s) { return s[0] === selected; }); };
+      plot.insertAdjacentHTML("beforeend", '<figure><svg viewBox="-1.01 -1.01 2.02 2.02" role="img" aria-label="' + all.glowin.length +
+        ' states as circles, sized by their share of the news">' + all.glowin.map(function (s) {
+          const size = Math.min(s[5] * .36, s[5] * 1.62 / (s[1].length * .56));
+          return '<circle data-id="' + esc(s[0]) + '" class="' + (s[0] === selected ? "on" : "") + '" cx="' + s[3] + '" cy="' + s[4] + '" r="' + s[5] + '"/>' +
+            (size * small > 11 && s[0] !== selected ? '<text x="' + s[3] + '" y="' + (s[4] + size * .34) + '" style="font-size:' + size.toFixed(3) + 'px">' + esc(s[1]) + "</text>" : "");
+        }).join("") + "</svg><figcaption>" + esc(label(own())) + "</figcaption></figure>");
+      const figure = plot.lastChild;
+      const say = function (e) {
+        const id = e.target.dataset && e.target.dataset.id;
+        const s = id && all.glowin.find(function (x) { return x[0] === id; });
+        figure.lastChild.textContent = label(s || own());
+      };
+      figure.firstChild.addEventListener("pointerover", say);
+      figure.firstChild.addEventListener("pointerleave", say);
+    }
 
     function drawBars(ds) {
       const top = Math.max.apply(null, ds.items.map(function (i) { return i.value; }));
       plot.className = "plot bars";
-      plot.innerHTML = ds.items.map(function (i) {
+      plot.innerHTML = "<div>" + ds.items.map(function (i) {
         return '<button type="button" data-id="' + esc(i.id) + '" class="' + (i.id === selected ? "on" : "") + '"><span>' +
           esc(i.label) + '</span><i style="--v:' + (i.value / top) * 100 + '%">' + i.value.toFixed(1) + "%</i></button>";
-      }).join("");
+      }).join("") + "</div>";
+      if (all) drawCircles();
     }
 
     function drawLines(ds) {
@@ -55,7 +78,7 @@
       const last = function (i) { return i.values[i.values.length - 1]; };
       const show = function (v) { return ds.unit_suffix ? Math.round(v) + ds.unit_suffix : v.toFixed(1); };
       const rank = function (i) { return i.id === selected ? 2 : i.id === ds.reference_id ? 1 : 0; };
-      const colors = ["--color-line", "--color-ink", "--color-accent"], widths = [1.25, 2.25, 3.5];
+      const colors = [all && all[mode] ? "--color-ink-subtle" : "--color-line", "--color-ink", "--color-accent"], widths = [1.25, 2.25, 3.5];
       let out = "";
 
       ds.y_ticks.forEach(function (t) {
@@ -66,6 +89,9 @@
         out += '<text x="' + X(t) + '" y="' + (H - 6) + '" text-anchor="' + (t === x0 ? "start" : t === x1 ? "end" : "middle") + '">' +
           (t === x0 && ds.x_prefix ? ds.x_prefix + " " : "") + t + "</text>";
       });
+      if (all && all[mode]) {
+        out += statesPath(all[mode], xs, X, Y);
+      }
       ds.items.slice().sort(function (a, b) { return rank(a) - rank(b); }).forEach(function (i) {
         const r = rank(i), col = "var(" + colors[r] + ")";
         out += '<polyline fill="none" stroke="' + col + '" stroke-width="' + widths[r] + '" stroke-linejoin="round" points="' +
@@ -87,11 +113,11 @@
         const ys = items.map(function (i) { return Y(last(i)); });
         for (let n = 0; n < 60; n++) {
           for (let j = 1; j < ys.length; j++) {
-            const d = heights[j - 1] + 8 - (ys[j] - ys[j - 1]);
+            const d = (heights[j - 1] + heights[j]) / 2 + 7 - (ys[j] - ys[j - 1]);
             if (d > 0) { ys[j] += d / 2; ys[j - 1] -= d / 2; }
           }
         }
-        const over = Math.max(0, ys[ys.length - 1] + heights[ys.length - 1] - H);
+        const over = Math.max(0, ys[ys.length - 1] + heights[ys.length - 1] / 2 - H);
         labels.forEach(function (b, j) { b.style.top = ys[j] - over + "px"; });
         // A thin line joins a label to its series where the label had to move
         svg.insertAdjacentHTML("beforeend", items.map(function (i, j) {
@@ -140,7 +166,8 @@
       if (!b) return;
       selected = b.dataset.id;
       draw();
-      plot.querySelector('[data-id="' + selected + '"]').focus({ preventScroll: true });
+      const button = plot.querySelector('button[data-id="' + selected + '"]');
+      if (button) button.focus({ preventScroll: true });
     });
     tabs.forEach(function (t) {
       t.addEventListener("click", function () {
@@ -163,6 +190,27 @@
       draw();
     });
     draw();
+    loadStates().then(function (data) {
+      all = data;
+      if (mode !== "biddle") draw();
+    }).catch(function () {}); // the charts are complete without the other states
+  }
+
+  // One thin line for every state; years without a value leave a gap
+  function statesPath(states, xs, X, Y) {
+    return '<path class="all" d="' + states.map(function (v) {
+      let pen = "M";
+      return v.map(function (y, j) {
+        if (y === null) { pen = "M"; return ""; }
+        const step = pen + X(xs[j]).toFixed(1) + "," + Y(y).toFixed(1);
+        pen = "L";
+        return step;
+      }).join("");
+    }).join("") + '"/>';
+  }
+
+  function loadStates() {
+    return fetch("assets/all-states.json").then(function (r) { return r.ok ? r.json() : Promise.reject(); });
   }
 
   // Small charts beside the open datasets on the Research page, from the same JSON
@@ -170,7 +218,7 @@
     const sets = JSON.parse(labData.textContent).datasets;
     const captions = {
       biddle: "Chance of a Russian breakthrough",
-      unga: "Distance from the US in UN votes; lower is closer",
+      unga: "Distance from the US in UN votes, one line for each state; lower is closer",
       glowin: "Share of global news visibility"
     };
     // Lines without room for a label are named in the caption
@@ -186,7 +234,7 @@
       const suffix = ds.unit_suffix || "";
       const colors = { on: "var(--color-accent)", ref: "var(--color-ink)", "": "var(--color-line)" };
       const role = function (i) { return i.id === ds.default_id ? "on" : i.id === ds.reference_id ? "ref" : ""; };
-      let H, out = "";
+      let H, lineX, lineY, out = "";
       if (ds.chart_type === "bar") {
         const rows = ds.items.slice(0, 4).concat(ds.items.filter(function (i, n) { return n > 3 && i.id === ds.default_id; }));
         H = rows.length * 26;
@@ -199,8 +247,8 @@
       } else {
         H = 150;
         const xs = ds.x, x0 = xs[0], x1 = xs[xs.length - 1], R = 210, B = 124;
-        const X = function (v) { return ((v - x0) / (x1 - x0)) * R; };
-        const Y = function (v) { return B - (v / ds.max_y) * (B - 8); };
+        const X = lineX = function (v) { return ((v - x0) / (x1 - x0)) * R; };
+        const Y = lineY = function (v) { return B - (v / ds.max_y) * (B - 8); };
         out += '<line x1="0" x2="' + R + '" y1="' + B + '" y2="' + B + '" stroke="var(--color-border)"/>' +
           '<text x="0" y="' + (H - 6) + '">' + (ds.x_prefix ? ds.x_prefix + " " : "") + x0 + "</text>" +
           '<text x="' + R + '" y="' + (H - 6) + '" text-anchor="end">' + x1 + "</text>";
@@ -216,6 +264,12 @@
       }
       el.innerHTML = '<svg viewBox="0 0 272 ' + H + '" role="img" aria-label="' + esc(ds.headline) + '">' + out + "</svg>" +
         "<figcaption>" + captions[el.dataset.figure] + legend(ds) + "</figcaption>";
+      if (el.dataset.figure === "unga") {
+        loadStates().then(function (data) {
+          el.querySelector("line").insertAdjacentHTML("afterend", statesPath(data.unga, ds.x, lineX, lineY));
+          el.querySelectorAll("polyline").forEach(function (l, n, lines) { if (n < lines.length - 1) l.remove(); }); // only Czechia is named here
+        }).catch(function () {}); // the chart is complete without the other states
+      }
     });
   }
 
@@ -224,10 +278,10 @@
 
   // A chart used as a cover says what it shows; photos need no caption
   document.querySelectorAll(".quarto-post .thumbnail img").forEach(function (img) {
-    const text = (img.alt.match(/^[\w ]*chart: (.+)$/i) || [])[1];
+    const text = (img.alt.match(/^[\w ]*(?:chart|map): (.+)$/i) || [])[1];
     if (!text) return;
     const note = document.createElement("p");
-    note.className = "chart-note";
+    note.className = "chart-note" + (/^map/i.test(img.alt) ? " map-note" : "");
     note.setAttribute("aria-hidden", "true");
     note.textContent = text.charAt(0).toUpperCase() + text.slice(1);
     img.closest(".thumbnail").appendChild(note);

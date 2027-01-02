@@ -10,6 +10,7 @@ project:
     - references.bib
     - robots.txt
     - assets/og-card.png
+    - assets/all-states.json
     - assets/favicon.svg
     - assets/brand/*
     - assets/fonts/*
