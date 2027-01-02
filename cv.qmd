@@ -45,7 +45,7 @@ page-layout: full
         <div class="when">2012–2014</div>
         <div>
           <h3>Mgr. (M.A.) in Political Science</h3>
-          <div class="about">Faculty of Social Sciences, Charles University (FSV UK), Prague. Master's thesis: <em>Nové politické strany pohledem teorie institucionalizace: případ strany Věci veřejné</em></div>
+          <div class="about">Faculty of Social Sciences, Charles University (FSV UK), Prague. Master’s thesis: <em>Nové politické strany pohledem teorie institucionalizace: případ strany Věci veřejné</em></div>
         </div>
       </div>
       <div class="row-item">
@@ -204,7 +204,7 @@ page-layout: full
         <div class="about">Political parties and party systems, party institutionalization and personalization, political polarization, Central and Eastern European politics, NATO and European military expenditures.</div>
       </div>
       <div class="row-item">
-        <div class="when">Methods &amp; Code</div>
+        <div class="when">Methods and code</div>
         <div class="about">Quantitative methods (panel regression, Bayesian IRT scaling via pscl, Monte Carlo simulation), natural language processing (NLP, machine learning, and Large Language Models on multilingual political/news corpora), R (tidyverse, Quarto), Git, OSF, and Figshare.</div>
       </div>
 ```

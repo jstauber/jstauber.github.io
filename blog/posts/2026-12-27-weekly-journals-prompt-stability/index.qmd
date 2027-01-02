@@ -4,7 +4,7 @@ description: "How much do LLM labels depend on prompt wording? A paper that meas
 author: "Jakub Stauber"
 date: "2026-12-27"
 image: cover.png
-image-alt: "Dot chart: 72 wordings of one prompt give very different shares of pro-Trump labels for the same 100 tweets"
+image-alt: "Dot chart: share of pro-Trump labels under 72 wordings of one prompt. Red wordings still ask for the stance, grey ones ask something else"
 categories: [Weekly, Journals, LLMs, Text Annotation]
 ---
 

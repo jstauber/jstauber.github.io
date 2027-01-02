@@ -142,13 +142,13 @@ code.sourceCode span:is(.kw, .cf, .fu) { font-weight: 600; }
 
 .navbar {
   background: var(--color-bg);
-  max-width: 1176px;
+  max-width: 1180px;
   margin: 0 auto;
   padding: 16px 32px 16px 24px;
   font-size: 16px;
 }
 
-#quarto-header > nav.navbar { padding-left: 24px; padding-right: 24px; }
+#quarto-header > nav.navbar { padding-left: 26px; padding-right: 26px; }
 .navbar .navbar-brand-container { margin: 0; padding: 0; }
 .navbar .navbar-container { padding: 0; }
 
@@ -271,6 +271,9 @@ main:has(.wrap) #title-block-header { padding-top: 24px; }
 
 .act button:hover, .text-button:hover { text-decoration-color: currentColor; }
 .more { display: inline-block; margin-top: 14px; padding: 6px 0; }
+.split .more { margin-top: 24px; }
+.split .pub-list > :last-child, .split .list li:last-child { padding-bottom: 0; }
+#listing-latest-notes { padding-bottom: 0 !important; }
 
 /* A row of choices: chart tabs and list filters */
 .tabs { display: flex; flex-wrap: wrap; gap: 0 28px; }
@@ -537,7 +540,7 @@ body.quarto-dark .filter-bar input::-webkit-search-cancel-button { filter: grays
 .page-columns main#quarto-document-content:has(.quarto-listing-default),
 .page-columns:has(.quarto-listing-default) > #quarto-margin-sidebar {
   grid-column: screen-start / screen-end;
-  width: calc(100% - 48px);
+  width: calc(100% - 52px);
   max-width: 1128px;
   margin: 17px auto 0;
   padding-left: 0;
@@ -573,8 +576,8 @@ div.list.quarto-listing-default { padding: 0; margin: 0; }
 .quarto-post .listing-title { font-size: 21px; line-height: 1.35; margin: 0; }
 
 /* Chart covers have a white margin of their own: pull it outside the column so the chart lines up with its caption */
-.quarto-post .thumbnail:has(.chart-note) img { background: #fff; width: 110%; max-width: none; margin: -2% -5% -3%; }
-@media (max-width: 1127px) { .quarto-post .thumbnail:has(.chart-note) img { width: calc(100% + 40px); margin: -2% -20px -3%; } }
+.quarto-post .thumbnail:has(.chart-note) img { background: #fff; width: 110%; max-width: none; margin: 0 -5%; aspect-ratio: 1280 / 610; object-fit: cover; object-position: 50% 53%; } /* leaves out the empty top and bottom of the cover */
+@media (max-width: 1127px) { .quarto-post .thumbnail:has(.chart-note) img { width: calc(100% + 40px); margin: 0 -20px; } }
 body.quarto-dark .quarto-post .thumbnail:has(.chart-note) img { filter: url(#dark-chart); }
 .chart-note { position: relative; font-size: 14px; line-height: 1.45; color: var(--color-ink-muted); margin: 6px 0 0; }
 
@@ -691,7 +694,7 @@ div.callout .callout-body-container > :last-child { margin-bottom: 0; }
     grid-template-columns: minmax(0, 760px) minmax(0, 232px);
     justify-content: space-between;
     column-gap: 48px;
-    width: calc(100% - 48px);
+    width: calc(100% - 52px);
     max-width: 1128px;
     margin: 0 auto;
   }
@@ -749,6 +752,7 @@ footer.footer .nav-footer .footer-items .nav-link { padding: 0; }
   .quarto-listing-default .quarto-post { grid-template-columns: 156px minmax(0, 1fr) 200px; }
   .quarto-post .body { padding-right: 32px; }
   #quarto-header > nav.navbar { padding: 8px 26px; }
+  main:has(.quarto-listing-default) #title-block-header.quarto-title-block { padding-top: 25px; }
   #quarto-header .navbar-container { gap: 0 10px; }
   #quarto-header .navbar-container > .navbar-brand-container { order: 1; margin: 0 auto 0 0 !important; }
   #quarto-header .quarto-navbar-tools { order: 2; margin: 0; }
@@ -762,8 +766,8 @@ footer.footer .nav-footer .footer-items .nav-link { padding: 0; }
 footer.footer .nav-footer { padding-left: 0; padding-right: 0; }
 footer.footer .nav-footer > div { padding: 0; }
 
-@media (max-width: 1176px) {
-  footer.footer .nav-footer { margin-left: 24px; margin-right: 24px; }
+@media (max-width: 1180px) {
+  footer.footer .nav-footer { margin-left: 26px; margin-right: 26px; }
 }
 
 @media (max-width: 760px) {
@@ -811,8 +815,7 @@ footer.footer .nav-footer > div { padding: 0; }
   .wk .wk-bars .wk-lab { padding: 14px 0 0; }
   .wk .wk-barrow { min-height: 26px; }
   .quarto-post .listing-categories .listing-category { line-height: 1.9; }
-  .explorer .tabs { gap: 0 15px; }
-  .explorer .choice .tabs { font-size: 16px; }
+  .explorer .tabs { gap: 0 15px; font-size: 16px; }
   .contact dl { grid-template-columns: 76px minmax(0, 1fr); }
   .data-figure { grid-column: 1; max-width: none; margin: 14px 0 12px; }
 
@@ -820,7 +823,7 @@ footer.footer .nav-footer > div { padding: 0; }
   .page-columns:has(.quarto-listing-default) > #quarto-margin-sidebar { width: auto; margin: 17px 26px 0; }
   .page-columns:has(.quarto-listing-default) > #quarto-margin-sidebar { margin-bottom: 48px; }
   .quarto-post .thumbnail:has(.chart-note) { display: none; } /* chart labels are too small to read here */
-  main:has(.quarto-listing-default) #title-block-header.quarto-title-block { padding-top: 24px; }
+  main:has(.quarto-listing-default) #title-block-header.quarto-title-block { padding-top: 25px; }
   .quarto-listing-default .quarto-post,
   .quarto-listing-default .quarto-post:first-child { grid-template: "image" auto "date" auto "body" auto / minmax(0, 1fr); padding: 20px 0 28px; }
   .quarto-post .body { padding: 0; }

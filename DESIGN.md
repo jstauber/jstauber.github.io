@@ -57,7 +57,7 @@ Post charts use the CSS variables from `assets/site.css`. Keep the names `--colo
 
 ## Notes list
 
-The newest note opens the list with a large cover; the rest are rows. Topics stand below the list. When a cover is a chart, start `image-alt` with the chart type and a colon ("Dot chart: how often …"): the part after the colon becomes its caption. Chart covers are hidden on phones, where their labels are too small.
+The newest note opens the list with a large cover; the rest are rows. Topics stand below the list. When a cover is a chart, start `image-alt` with the chart type and a colon ("Dot chart: how often …"): the part after the colon becomes its caption; say what red and grey mean if the cover has no labels. Covers are 1280 by 800 px, and the list leaves out the top 100 px and bottom 90 px of a chart. Chart covers are hidden on phones, where their labels are too small.
 
 ## Loading and printing
 

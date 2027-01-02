@@ -556,7 +556,7 @@ def build_biddle_note_widget_html(note_payload: dict[str, Any]) -> str:
 
 <div class="explorer">
   <div class="tabs" role="group" aria-label="Scenario">
-    <button type="button" class="active" data-bn="scenario" data-value="sc1">120,000 Russian troops</button>
+    <button type="button" class="active" data-bn="scenario" data-value="sc1">120,000 troops</button>
     <button type="button" data-bn="scenario" data-value="sc2">200,000 with conscripts</button>
   </div>
   <h3 id="bn-title"></h3>

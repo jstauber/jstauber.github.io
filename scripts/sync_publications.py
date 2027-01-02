@@ -569,7 +569,7 @@ def merge_catalog() -> dict[str, Any]:
 
 
 def render_publication(pub: dict[str, Any], idx: int, compact: bool = False) -> str:
-    title = html.escape(pub.get("title", ""))
+    title = re.sub(r"\b(\d{4})-(\d{4})\b", r"\1–\2", html.escape(pub.get("title", "")))
     year = pub.get("year") or "Forthcoming"
     venue = html.escape(pub.get("venue") or "")
     vol = html.escape(str(pub.get("volume") or ""))
