@@ -233,6 +233,14 @@
     img.closest(".thumbnail").appendChild(note);
   });
 
+  // Line breaks: "COVID-19" stays whole in titles, a written-out address breaks after a slash
+  document.querySelectorAll("main :is(h1, h2, h3), main a, main a strong").forEach(function (el) {
+    const t = el.firstChild;
+    if (!t || t.nodeType !== 3) return;
+    if (/^https?:\/\//.test(t.data)) t.replaceWith.apply(t, t.data.match(/[^/]*\/+|[^/]+$/g).flatMap(function (part, i) { return i ? [document.createElement("wbr"), part] : [part]; }));
+    else if (/COVID-19/.test(t.data)) t.data = t.data.replace(/COVID-19/g, "COVID-\u206019");
+  });
+
   // Keep brackets and punctuation on the same line as the formula they belong to
   document.querySelectorAll(".math.inline").forEach(function (m) {
     const before = m.previousSibling, after = m.nextSibling;
